@@ -663,20 +663,16 @@
               <label for="edit-englishSecurityNotice">English Security Notice</label>
               <textarea id="edit-englishSecurityNotice" rows="3"></textarea>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="edit-tiktokUsername">TikTok Branding Username</label>
-                <input id="edit-tiktokUsername" type="text" placeholder="sojib_music" />
-              </div>
-              <div class="field">
-                <label for="edit-tiktokProfileUrl">Exact TikTok Profile URL (https://...)</label>
-                <input id="edit-tiktokProfileUrl" type="url" placeholder="https://www.tiktok.com/@..." />
+            <div class="field">
+              <label>DEVELOPER BRANDING (LOCKED — NON-EDITABLE)</label>
+              <div class="mono-pill" style="width:100%;justify-content:space-between;padding:10px 12px;">
+                <span>TikTok: @sojib_music</span>
+                <span>FIXED IN APP</span>
               </div>
             </div>
             <div class="field">
-              <label>BRANDING &amp; KIOSK MANAGEMENT POLICIES</label>
+              <label>KIOSK MANAGEMENT POLICIES</label>
               <div class="checkbox-grid">
-                <label class="checkbox-item"><input id="edit-showBrandingInNormalMode" type="checkbox" checked /> Show TikTok Branding (User App)</label>
                 <label class="checkbox-item"><input id="edit-kioskEnabled" type="checkbox" checked /> Enable Kiosk Lock Task</label>
                 <label class="checkbox-item"><input id="edit-disableStatusBarInKiosk" type="checkbox" checked /> Disable Status Bar in Kiosk</label>
                 <label class="checkbox-item"><input id="edit-allowWifiPanelInKiosk" type="checkbox" checked /> Allow Wi-Fi Panel in Lock</label>
@@ -804,7 +800,7 @@
       footerText: "SECURED BY EXPART ROOT",
       emergencyContact: "999",
       tiktokUsername: "sojib_music",
-      tiktokProfileUrl: "",
+      tiktokProfileUrl: "https://www.tiktok.com/@sojib_music",
       showBrandingInNormalMode: true,
       kioskEnabled: true,
       disableStatusBarInKiosk: true,
@@ -1074,8 +1070,7 @@
       const keys = [
         "mainHeading", "bengaliMainMessage", "bengaliSecondaryMessage",
         "passwordLabel", "unlockButtonText", "wifiButtonText",
-        "emergencyCallText", "footerText", "englishSecurityNotice", "emergencyContact",
-        "tiktokUsername", "tiktokProfileUrl"
+        "emergencyCallText", "footerText", "englishSecurityNotice", "emergencyContact"
       ];
       keys.forEach((k) => {
         const input = el(`edit-${k}`);
@@ -1085,7 +1080,7 @@
         }
       });
       const boolKeys = [
-        "showBrandingInNormalMode", "kioskEnabled", "disableStatusBarInKiosk",
+        "kioskEnabled", "disableStatusBarInKiosk",
         "allowWifiPanelInKiosk", "allowEmergencyDialerInKiosk", "autoReLockOnBoot"
       ];
       boolKeys.forEach((k) => {
@@ -1109,10 +1104,6 @@
     }
 
     function readSettingsForm() {
-      const tiktokUrl = el("edit-tiktokProfileUrl").value.trim();
-      if (tiktokUrl && !tiktokUrl.startsWith("https://")) {
-        throw new Error("TikTok Profile URL must start with https://");
-      }
       return {
         appTitle: "EXPART ROOT",
         mainHeading: el("edit-mainHeading").value.trim() || DEFAULT_SETTINGS.mainHeading,
@@ -1126,9 +1117,9 @@
         footerText: el("edit-footerText").value.trim() || DEFAULT_SETTINGS.footerText,
         emergencyContact: el("edit-emergencyContact").value.trim() || "999",
         themeAccentHex: "#FF1E38",
-        tiktokUsername: el("edit-tiktokUsername").value.trim() || "sojib_music",
-        tiktokProfileUrl: tiktokUrl,
-        showBrandingInNormalMode: el("edit-showBrandingInNormalMode")?.checked !== false,
+        tiktokUsername: "sojib_music",
+        tiktokProfileUrl: "https://www.tiktok.com/@sojib_music",
+        showBrandingInNormalMode: true,
         kioskEnabled: el("edit-kioskEnabled")?.checked !== false,
         disableStatusBarInKiosk: el("edit-disableStatusBarInKiosk")?.checked !== false,
         allowWifiPanelInKiosk: el("edit-allowWifiPanelInKiosk")?.checked !== false,
