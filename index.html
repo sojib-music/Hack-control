@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXPART ROOT — Admin Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0b0d11;
+      --card: #12151b;
+      --elevated: #1a1e26;
+      --border: #262b36;
+      --red: #ff1e38;
+      --red-dim: #2a0910;
+      --green: #00e676;
+      --green-dim: rgba(0, 230, 118, 0.14);
+      --amber: #ffb300;
+      --amber-dim: rgba(255, 179, 0, 0.14);
+      --cyan: #00d2ff;
+      --cyan-dim: rgba(0, 210, 255, 0.14);
+      --text: #f4f6fa;
+      --muted: #9ba4b5;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Space Grotesk", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    }
+
+    .hidden { display: none !important; }
+
+    .auth-gate {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, rgba(255, 30, 56, 0.2), #000 60%);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .daemon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--green);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .shield-emblem {
+      width: 82px;
+      height: 82px;
+      margin: 18px auto 12px;
+      border-radius: 50%;
+      background: var(--red-dim);
+      border: 2px solid var(--red);
+      color: var(--red);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(255, 30, 56, 0.35);
+    }
+
+    .subtitle {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--red);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .auth-desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 14px 0 20px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 22px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-cluster { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-weight: 700; font-size: 18px; letter-spacing: 0.7px; }
+    .brand-sub { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--red); }
+
+    .session-cluster { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+    .mono-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mono-pill.red { background: var(--red-dim); border-color: var(--red); color: #ff6b7c; }
+    .mono-pill.green { background: var(--green-dim); border-color: var(--green); color: var(--green); }
+    .mono-pill.amber { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+
+    .main-grid {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .stat-value.green { color: var(--green); }
+    .stat-value.amber { color: var(--amber); }
+    .stat-value.red { color: var(--red); }
+    .stat-value.cyan { color: var(--cyan); }
+
+    .panel-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 14px;
+      font-family: "JetBrains Mono", monospace;
+      letter-spacing: 0.6px;
+    }
+
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .device-search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .device-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    .device-item {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+    .device-item:hover { border-color: var(--cyan); }
+    .device-item.selected {
+      border-color: var(--red);
+      box-shadow: 0 0 14px rgba(255, 30, 56, 0.22);
+    }
+
+    .device-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .device-id-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .device-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kv-box {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .kv-key { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); }
+    .kv-val { font-family: "JetBrains Mono", monospace; font-size: 12px; margin-top: 3px; word-break: break-word; }
+
+    .command-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .inline-form { margin-top: 10px; }
+    .inline-form label, .field label {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .input-row { display: flex; gap: 8px; }
+
+    input:not([type="checkbox"]), textarea {
+      width: 100%;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: "Space Grotesk", "Noto Sans Bengali", sans-serif;
+      font-size: 14px;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--red); }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.08s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-full { width: 100%; padding: 14px; }
+    .btn-sm { padding: 5px 9px; font-size: 11px; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-green { background: var(--green); color: #000; }
+    .btn-amber { background: var(--amber); color: #000; }
+    .btn-cyan { background: var(--cyan); color: #000; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    .customizer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+    }
+    .editor-fields { display: flex; flex-direction: column; gap: 10px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .live-preview-frame {
+      background: #060709;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .preview-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .phone-preview {
+      background: radial-gradient(circle at top, rgba(255, 30, 56, 0.28), #000 58%);
+      border: 1px solid rgba(255, 30, 56, 0.5);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .preview-shield { font-size: 34px; margin-bottom: 6px; }
+    .prev-heading { color: var(--red); font-weight: 700; font-size: 20px; letter-spacing: 1.5px; }
+    .prev-bn-main { font-family: "Noto Sans Bengali", sans-serif; font-weight: 700; font-size: 19px; margin-top: 8px; }
+    .prev-bn-sub { font-family: "Noto Sans Bengali", sans-serif; font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .prev-box {
+      background: var(--card);
+      border: 1px solid rgba(255, 30, 56, 0.4);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: left;
+    }
+    .prev-pass-lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--red); }
+    .prev-input {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px;
+      margin: 6px 0 10px;
+      color: var(--muted);
+    }
+    .prev-btn-red {
+      background: var(--red);
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .prev-util-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .prev-util {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+    }
+    .prev-util.red { border-color: var(--red); color: var(--red); }
+    .prev-notice { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .prev-footer { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--red); font-weight: 700; margin-top: 10px; }
+
+    .log-list { display: flex; flex-direction: column; gap: 8px; max-height: 290px; overflow-y: auto; }
+    .log-row {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .sub-section-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      margin: 14px 0 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .error-box, .feedback-bar {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      background: var(--red-dim);
+      border: 1px solid var(--red);
+      color: var(--text);
+    }
+
+    .feedback-bar.success {
+      background: var(--green-dim);
+      border-color: var(--green);
+      color: var(--text);
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 640px) {
+      .main-grid { padding: 12px; }
+      .field-row { grid-template-columns: 1fr; }
+      .input-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ADMIN AUTH GATE -->
+  <div id="auth-gate" class="auth-gate">
+    <div class="auth-card">
+      <div class="daemon-badge">
+        <span class="pulse-dot"></span>
+        <span>DAEMON ONLINE // FASTBOOT_V2.7</span>
+      </div>
+      <div class="shield-emblem">
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <h1>EXPART ROOT</h1>
+      <div class="subtitle">ADMIN CONTROL CENTER // PROJECT l2-fdd35</div>
+      <p class="auth-desc">
+        Sign in with your verified Google Administrator account to view registered device IDs, send remote lock/unlock commands, configure lock-screen Bengali text, and audit security events.
+      </p>
+      <button id="btn-google-login" class="btn btn-red btn-full">SIGN IN WITH GOOGLE</button>
+      <p id="auth-error" class="error-box hidden"></p>
+    </div>
+  </div>
+
+  <!-- ADMIN CONSOLE SHELL -->
+  <div id="admin-shell" class="admin-shell hidden">
+    <header class="topbar">
+      <div class="brand-cluster">
+        <span class="pulse-dot"></span>
+        <div>
+          <div class="brand-title">EXPART ROOT CONTROL CENTER</div>
+          <div class="brand-sub">STANDALONE ADMIN CONSOLE // l2-fdd35</div>
+        </div>
+      </div>
+      <div class="session-cluster">
+        <span id="admin-role-badge" class="mono-pill green">VERIFIED ADMIN</span>
+        <span id="admin-email" class="mono-pill"></span>
+        <button id="btn-logout" class="btn btn-outline">SIGN OUT</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- A. DASHBOARD STATS -->
+      <section class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">TOTAL REGISTERED</div>
+          <div id="stat-total" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">ONLINE DEVICES</div>
+          <div id="stat-online" class="stat-value green">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">OFFLINE DEVICES</div>
+          <div id="stat-offline" class="stat-value amber">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">LOCKED DEVICES</div>
+          <div id="stat-locked" class="stat-value red">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">UNLOCKED DEVICES</div>
+          <div id="stat-unlocked" class="stat-value cyan">0</div>
+        </div>
+      </section>
+
+      <!-- B. DEVICE ID DIRECTORY + C. TARGET DEVICE REMOTE CONTROL -->
+      <section class="panel-two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>DEVICE DIRECTORY (BY DEVICE ID)</h2>
+            <span id="device-count-badge" class="mono-pill">0 NODES</span>
+          </div>
+
+          <div class="device-search-row">
+            <input id="device-search-input" type="text" placeholder="Search Device ID (dev_...), model, or email..." />
+            <button id="btn-select-by-id" class="btn btn-cyan">OPEN ID</button>
+          </div>
+
+          <div id="device-list" class="device-list">
+            <p class="muted">Waiting for devices to connect from EXPART ROOT Android app...</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>TARGET DEVICE CONTROL</h2>
+            <span id="selected-device-badge" class="mono-pill">NO DEVICE SELECTED</span>
+          </div>
+
+          <div id="selected-device-details" class="telemetry-grid">
+            <p class="muted">Select a Device ID from the directory to view telemetry and lock/unlock that device.</p>
+          </div>
+
+          <div class="command-actions">
+            <button id="cmd-lock" class="btn btn-red" disabled>LOCK THIS DEVICE</button>
+            <button id="cmd-unlock" class="btn btn-green" disabled>UNLOCK THIS DEVICE</button>
+            <button id="cmd-req-release" class="btn btn-amber" disabled>REQUEST RELEASE</button>
+            <button id="cmd-confirm-release" class="btn btn-outline" disabled>CONFIRM RELEASE</button>
+          </div>
+
+          <div class="inline-form">
+            <label for="input-new-password">SET / UPDATE UNLOCK PASSWORD (PBKDF2-SHA256)</label>
+            <div class="input-row">
+              <input id="input-new-password" type="password" placeholder="Min 6 chars..." />
+              <button id="cmd-update-password" class="btn btn-red" disabled>UPDATE PASSWORD</button>
+            </div>
+          </div>
+
+          <div class="inline-form">
+            <label for="input-warning-msg">QUICK UPDATE LOCK MESSAGE (BENGALI)</label>
+            <div class="input-row">
+              <input id="input-warning-msg" type="text" placeholder="এই ফোনের মালিক আপনি নন!" />
+              <button id="cmd-update-warning" class="btn btn-outline" disabled>UPDATE MESSAGE</button>
+            </div>
+          </div>
+
+          <div class="inline-form">
+            <label for="input-emergency-contact">EMERGENCY CONTACT NUMBER</label>
+            <div class="input-row">
+              <input id="input-emergency-contact" type="text" placeholder="999" />
+              <button id="cmd-update-emergency" class="btn btn-outline" disabled>UPDATE CONTACT</button>
+            </div>
+          </div>
+
+          <div id="command-feedback" class="feedback-bar hidden"></div>
+
+          <div class="sub-section-title">LIVE COMMAND QUEUE FOR SELECTED DEVICE ID</div>
+          <div id="device-commands-list" class="log-list" style="max-height: 180px;">
+            <p class="muted">No commands dispatched to this device yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. DYNAMIC TEXT EDITOR & POLICY -->
+      <section class="card">
+        <div class="card-header">
+          <h2>DYNAMIC LOCK SCREEN TEXT &amp; KIOSK POLICY EDITOR</h2>
+          <div class="header-actions">
+            <button id="btn-reset-settings" class="btn btn-outline">RESET DEFAULT</button>
+            <button id="btn-save-settings" class="btn btn-outline">SAVE DRAFT</button>
+            <button id="btn-publish-settings" class="btn btn-red">PUBLISH TO ALL DEVICES</button>
+          </div>
+        </div>
+
+        <div class="customizer-grid">
+          <div class="editor-fields">
+            <div class="field">
+              <label for="edit-mainHeading">Main Heading</label>
+              <input id="edit-mainHeading" type="text" />
+            </div>
+            <div class="field">
+              <label for="edit-bengaliMainMessage">Bengali Main Message</label>
+              <input id="edit-bengaliMainMessage" type="text" />
+            </div>
+            <div class="field">
+              <label for="edit-bengaliSecondaryMessage">Bengali Secondary Message</label>
+              <input id="edit-bengaliSecondaryMessage" type="text" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="edit-passwordLabel">Password Label</label>
+                <input id="edit-passwordLabel" type="text" />
+              </div>
+              <div class="field">
+                <label for="edit-unlockButtonText">Unlock Button Text</label>
+                <input id="edit-unlockButtonText" type="text" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="edit-wifiButtonText">Wi-Fi Button Text</label>
+                <input id="edit-wifiButtonText" type="text" />
+              </div>
+              <div class="field">
+                <label for="edit-emergencyCallText">Emergency Call Text</label>
+                <input id="edit-emergencyCallText" type="text" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="edit-footerText">Footer Branding</label>
+                <input id="edit-footerText" type="text" />
+              </div>
+              <div class="field">
+                <label for="edit-emergencyContact">Default Emergency Contact</label>
+                <input id="edit-emergencyContact" type="text" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="edit-englishSecurityNotice">English Security Notice</label>
+              <textarea id="edit-englishSecurityNotice" rows="3"></textarea>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="edit-tiktokUsername">TikTok Branding Username</label>
+                <input id="edit-tiktokUsername" type="text" placeholder="sojib_music" />
+              </div>
+              <div class="field">
+                <label for="edit-tiktokProfileUrl">Exact TikTok Profile URL (https://...)</label>
+                <input id="edit-tiktokProfileUrl" type="url" placeholder="https://www.tiktok.com/@..." />
+              </div>
+            </div>
+            <div class="field">
+              <label>BRANDING &amp; KIOSK MANAGEMENT POLICIES</label>
+              <div class="checkbox-grid">
+                <label class="checkbox-item"><input id="edit-showBrandingInNormalMode" type="checkbox" checked /> Show TikTok Branding (User App)</label>
+                <label class="checkbox-item"><input id="edit-kioskEnabled" type="checkbox" checked /> Enable Kiosk Lock Task</label>
+                <label class="checkbox-item"><input id="edit-disableStatusBarInKiosk" type="checkbox" checked /> Disable Status Bar in Kiosk</label>
+                <label class="checkbox-item"><input id="edit-allowWifiPanelInKiosk" type="checkbox" checked /> Allow Wi-Fi Panel in Lock</label>
+                <label class="checkbox-item"><input id="edit-allowEmergencyDialerInKiosk" type="checkbox" checked /> Allow Emergency Call in Lock</label>
+                <label class="checkbox-item"><input id="edit-autoReLockOnBoot" type="checkbox" checked /> Auto Re-Lock After Reboot</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIVE LOCK SCREEN PREVIEW -->
+          <div class="live-preview-frame">
+            <div class="preview-label">LIVE LOCK SCREEN PREVIEW</div>
+            <div class="phone-preview">
+              <div class="preview-shield">🛡️</div>
+              <div id="prev-mainHeading" class="prev-heading">DEVICE LOCKED</div>
+              <div id="prev-bengaliMainMessage" class="prev-bn-main">এই ফোনের মালিক আপনি নন!</div>
+              <div id="prev-bengaliSecondaryMessage" class="prev-bn-sub">ফোনের মালিকের অনুমতি ছাড়া ব্যবহার করা যাবে না।</div>
+              <div class="prev-box">
+                <div id="prev-passwordLabel" class="prev-pass-lbl">ADMIN PASSWORD</div>
+                <div class="prev-input">••••••••</div>
+                <div id="prev-unlockButtonText" class="prev-btn-red">UNLOCK DEVICE</div>
+                <div class="prev-util-row">
+                  <span id="prev-wifiButtonText" class="prev-util">WI-FI NETWORKS</span>
+                  <span id="prev-emergencyCallText" class="prev-util red">EMERGENCY CALL</span>
+                </div>
+              </div>
+              <div id="prev-englishSecurityNotice" class="prev-notice"></div>
+              <div id="prev-footerText" class="prev-footer">SECURED BY EXPART ROOT</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. NETWORK MANAGEMENT -->
+      <section class="card">
+        <div class="card-header">
+          <h2>NETWORK TELEMETRY (SELECTED DEVICE)</h2>
+          <span id="net-panel-badge" class="mono-pill">SELECT A DEVICE</span>
+        </div>
+        <div class="telemetry-grid">
+          <div class="kv-box"><div class="kv-key">WI-FI STATUS</div><div id="net-wifi" class="kv-val">—</div></div>
+          <div class="kv-box"><div class="kv-key">INTERNET STATUS</div><div id="net-internet" class="kv-val">—</div></div>
+          <div class="kv-box"><div class="kv-key">CONNECTION TYPE</div><div id="net-type" class="kv-val">—</div></div>
+          <div class="kv-box"><div class="kv-key">LAST CONNECTION / SYNC</div><div id="net-last-sync" class="kv-val">—</div></div>
+        </div>
+      </section>
+
+      <!-- F. SECURITY LOGS, DEVICE LOGS & RELEASE REQUESTS -->
+      <section class="panel-two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>SECURITY LOGS</h2>
+            <span id="logs-filter-badge" class="mono-pill">ALL DEVICES</span>
+          </div>
+          <div id="security-logs-list" class="log-list">
+            <p class="muted">No security events recorded yet.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>DEVICE LOGS &amp; RELEASE REQUESTS</h2>
+          </div>
+          <div id="device-logs-list" class="log-list" style="margin-bottom: 12px;">
+            <p class="muted">No device logs recorded yet.</p>
+          </div>
+          <div class="sub-section-title">RELEASE REQUESTS</div>
+          <div id="release-requests-list" class="log-list">
+            <p class="muted">No pending release requests.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      initializeFirestore,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      limit,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB_jG2ga1aU-WgZ2jTXntFv9n_kBWkZPNc",
+      authDomain: "l2-fdd35.firebaseapp.com",
+      databaseURL: "https://l2-fdd35-default-rtdb.firebaseio.com",
+      projectId: "l2-fdd35",
+      storageBucket: "l2-fdd35.firebasestorage.app",
+      messagingSenderId: "866990204327",
+      appId: "1:866990204327:web:8b883bfd-f913-44c4-bcd7-8222eecb369d"
+    };
+    const FIRESTORE_DATABASE_ID = "ai-studio-android-expartro-8b883bfd-f913-44c4-bcd7-8222eecb369d";
+    const OWNER_ADMIN_EMAIL = "sojib.music09@gmail.com";
+    const SESSION_TIMEOUT_MS = 60 * 60 * 1000; // 60 minutes inactivity timeout
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = initializeFirestore(app, {}, FIRESTORE_DATABASE_ID);
+
+    const DEFAULT_SETTINGS = {
+      appTitle: "EXPART ROOT",
+      mainHeading: "DEVICE LOCKED",
+      bengaliMainMessage: "এই ফোনের মালিক আপনি নন!",
+      bengaliSecondaryMessage: "ফোনের মালিকের অনুমতি ছাড়া ব্যবহার করা যাবে না।",
+      passwordLabel: "ADMIN PASSWORD",
+      unlockButtonText: "UNLOCK DEVICE",
+      wifiButtonText: "WI-FI NETWORKS",
+      emergencyCallText: "EMERGENCY CALL",
+      englishSecurityNotice: "This application operates under the device owner's authorized security policies. Unauthorized configuration changes may affect device operation. Consult the device owner or a qualified technician before making changes.",
+      footerText: "SECURED BY EXPART ROOT",
+      emergencyContact: "999",
+      tiktokUsername: "sojib_music",
+      tiktokProfileUrl: "",
+      showBrandingInNormalMode: true,
+      kioskEnabled: true,
+      disableStatusBarInKiosk: true,
+      allowWifiPanelInKiosk: true,
+      allowEmergencyDialerInKiosk: true,
+      autoReLockOnBoot: true,
+      settingsVersion: 1
+    };
+
+    let currentUser = null;
+    let devices = [];
+    let recentCommands = [];
+    let selectedDeviceId = null;
+    let searchFilter = "";
+    let currentSettings = { ...DEFAULT_SETTINGS };
+    let unsubscribers = [];
+    let inactivityTimer = null;
+
+    const el = (id) => document.getElementById(id);
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function clearListeners() {
+      unsubscribers.forEach((fn) => { try { fn(); } catch (_) {} });
+      unsubscribers = [];
+    }
+
+    function resetInactivityTimer() {
+      if (inactivityTimer) clearTimeout(inactivityTimer);
+      if (!currentUser) return;
+      inactivityTimer = setTimeout(async () => {
+        clearListeners();
+        await signOut(auth);
+        showAuthError("Session expired after 60 minutes of inactivity. Please sign in again.");
+      }, SESSION_TIMEOUT_MS);
+    }
+
+    ["click", "keydown", "mousemove", "touchstart"].forEach((evt) => {
+      window.addEventListener(evt, resetInactivityTimer, { passive: true });
+    });
+
+    function showAuthError(msg) {
+      const box = el("auth-error");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function showFeedback(msg, isSuccess = false) {
+      const bar = el("command-feedback");
+      bar.textContent = msg;
+      bar.classList.remove("hidden");
+      bar.classList.toggle("success", isSuccess);
+      setTimeout(() => bar.classList.add("hidden"), 5500);
+    }
+
+    async function verifyAdminAuthorization(user) {
+      if (!user) return { ok: false, reason: "Not signed in." };
+      const email = (user.email || "").toLowerCase();
+      if (email === OWNER_ADMIN_EMAIL && user.emailVerified === true) {
+        return { ok: true, role: "SUPER_ADMIN" };
+      }
+      try {
+        const adminSnap = await getDoc(doc(db, "admins", user.uid));
+        if (adminSnap.exists()) {
+          return { ok: true, role: adminSnap.data().role || "OPERATOR" };
+        }
+      } catch (err) {
+        return { ok: false, reason: `Admin verification check failed: ${err.message}` };
+      }
+      return {
+        ok: false,
+        reason: `Account ${user.email || user.uid} is not registered as an EXPART ROOT Administrator.`
+      };
+    }
+
+    async function derivePbkdf2Sha256(password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(password),
+        { name: "PBKDF2" },
+        false,
+        ["deriveBits"]
+      );
+      const bits = await crypto.subtle.deriveBits(
+        { name: "PBKDF2", salt, iterations: 10000, hash: "SHA-256" },
+        keyMaterial,
+        256
+      );
+      const toHex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      return { hashHex: toHex(bits), saltHex: toHex(salt.buffer) };
+    }
+
+    function isDeviceOnline(dev, nowMs) {
+      const ms = dev.lastSeen?.toMillis ? dev.lastSeen.toMillis() : 0;
+      return dev.networkStatus === "ONLINE" && (nowMs - ms) < 5 * 60 * 1000;
+    }
+
+    function renderDashboard() {
+      const now = Date.now();
+      const onlineCount = devices.filter((d) => isDeviceOnline(d, now)).length;
+      const lockedCount = devices.filter((d) => d.lockStatus === "LOCKED").length;
+
+      el("stat-total").textContent = String(devices.length);
+      el("stat-online").textContent = String(onlineCount);
+      el("stat-offline").textContent = String(Math.max(0, devices.length - onlineCount));
+      el("stat-locked").textContent = String(lockedCount);
+      el("stat-unlocked").textContent = String(Math.max(0, devices.length - lockedCount));
+      el("device-count-badge").textContent = `${devices.length} NODES`;
+
+      const term = searchFilter.trim().toLowerCase();
+      const filtered = term
+        ? devices.filter((d) =>
+            (d.deviceId || "").toLowerCase().includes(term) ||
+            (d.deviceName || "").toLowerCase().includes(term) ||
+            (d.model || "").toLowerCase().includes(term) ||
+            (d.ownerEmail || "").toLowerCase().includes(term)
+          )
+        : devices;
+
+      const list = el("device-list");
+      list.innerHTML = "";
+      if (filtered.length === 0) {
+        list.innerHTML = term
+          ? '<p class="muted">No device matches that ID, model, or email.</p>'
+          : '<p class="muted">No registered devices found yet. Open EXPART ROOT on the phone and tap CONNECT CLOUD to register its Device ID.</p>';
+      } else {
+        filtered.forEach((dev) => {
+          const online = isDeviceOnline(dev, now);
+          const locked = dev.lockStatus === "LOCKED";
+          const item = document.createElement("div");
+          item.className = `device-item ${dev.deviceId === selectedDeviceId ? "selected" : ""}`;
+          item.innerHTML = `
+            <div class="device-top">
+              <span>${escapeHtml(dev.deviceName || dev.model || "Android Device")}</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="mono-pill ${online ? "green" : "amber"}">${online ? "ONLINE" : "OFFLINE"}</span>
+                <span class="mono-pill ${locked ? "red" : ""}">${escapeHtml(dev.lockStatus || "UNLOCKED")}</span>
+              </div>
+            </div>
+            <div class="device-id-row">
+              <span class="mono-pill">ID: ${escapeHtml(dev.deviceId)}</span>
+              ${dev.ownerEmail ? `<span class="mono-pill">${escapeHtml(dev.ownerEmail)}</span>` : ""}
+            </div>
+            <div class="device-meta">
+              ${escapeHtml(dev.manufacturer)} • Android ${escapeHtml(dev.androidVersion)} • Battery ${escapeHtml(dev.batteryPercentage)}% (${escapeHtml(dev.chargingStatus)}) • ${escapeHtml(dev.deviceOwnerStatus)}
+            </div>
+          `;
+          item.onclick = () => {
+            selectedDeviceId = dev.deviceId;
+            renderDashboard();
+          };
+          list.appendChild(item);
+        });
+      }
+
+      renderSelectedDevice();
+      renderDeviceCommands();
+    }
+
+    function renderSelectedDevice() {
+      const dev = devices.find((d) => d.deviceId === selectedDeviceId);
+      const controls = ["cmd-lock", "cmd-unlock", "cmd-req-release", "cmd-confirm-release", "cmd-update-password", "cmd-update-warning", "cmd-update-emergency"];
+      controls.forEach((id) => { el(id).disabled = !dev; });
+
+      if (!dev) {
+        el("selected-device-badge").textContent = "NO DEVICE SELECTED";
+        el("net-panel-badge").textContent = "NO DEVICE SELECTED";
+        el("logs-filter-badge").textContent = "ALL DEVICES";
+        el("net-wifi").textContent = "—";
+        el("net-internet").textContent = "—";
+        el("net-type").textContent = "—";
+        el("net-last-sync").textContent = "—";
+        el("selected-device-details").innerHTML = '<p class="muted">Select a Device ID from the directory or enter a Device ID and click OPEN ID.</p>';
+        return;
+      }
+
+      el("selected-device-badge").textContent = `ID: ${dev.deviceId}`;
+      el("net-panel-badge").textContent = dev.deviceId;
+      el("logs-filter-badge").textContent = dev.deviceId;
+
+      const lastSeenStr = dev.lastSeen?.toDate ? dev.lastSeen.toDate().toLocaleString() : "Pending";
+      el("net-wifi").textContent = dev.wifiStatus || "UNKNOWN";
+      el("net-internet").textContent = dev.networkStatus || "OFFLINE";
+      el("net-type").textContent = dev.connectionType || "NONE";
+      el("net-last-sync").textContent = lastSeenStr;
+
+      const fields = [
+        ["DEVICE ID", dev.deviceId],
+        ["ACCOUNT EMAIL", dev.ownerEmail || dev.ownerUid],
+        ["MODEL", `${dev.manufacturer || ""} ${dev.model || ""}`.trim()],
+        ["ANDROID", `${dev.androidVersion} (SDK ${dev.sdkVersion})`],
+        ["BATTERY", `${dev.batteryPercentage}% (${dev.chargingStatus})`],
+        ["STORAGE", dev.storageInformation],
+        ["NETWORK", `${dev.networkStatus} (${dev.connectionType || "NONE"})`],
+        ["DEVICE OWNER", dev.deviceOwnerStatus],
+        ["LOCK STATUS", `${dev.lockStatus} (Kiosk: ${dev.kioskStatus || "INACTIVE"})`],
+        ["LAST SEEN", lastSeenStr]
+      ];
+      el("selected-device-details").innerHTML = fields.map(([k, v]) => `
+        <div class="kv-box">
+          <div class="kv-key">${escapeHtml(k)}</div>
+          <div class="kv-val">${escapeHtml(v)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderDeviceCommands() {
+      const container = el("device-commands-list");
+      if (!selectedDeviceId) {
+        container.innerHTML = '<p class="muted">Select a Device ID to view its live command queue.</p>';
+        return;
+      }
+      const list = recentCommands.filter((c) => c.deviceId === selectedDeviceId);
+      if (list.length === 0) {
+        container.innerHTML = '<p class="muted">No commands dispatched to this Device ID yet.</p>';
+        return;
+      }
+      container.innerHTML = list.slice(0, 10).map((cmd) => {
+        const statusColor = cmd.executionStatus === "EXECUTED" ? "green" : cmd.executionStatus === "PENDING" ? "amber" : "red";
+        const ts = cmd.createdAt?.toDate ? cmd.createdAt.toDate().toLocaleTimeString() : "just now";
+        return `
+          <div class="log-row">
+            <span class="mono-pill ${statusColor}">${escapeHtml(cmd.executionStatus)}</span>
+            <strong>${escapeHtml(cmd.commandType)}</strong> (v${escapeHtml(cmd.commandVersion)}) • ${escapeHtml(ts)}
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function dispatchCommand(commandType, extra = {}) {
+      const dev = devices.find((d) => d.deviceId === selectedDeviceId);
+      if (!dev || !currentUser) return;
+      const cmdId = `cmd_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const nextVersion = Math.max(Number(dev.commandVersion || 0) + 1, Date.now());
+      try {
+        await setDoc(doc(db, "commands", cmdId), {
+          ownerUid: dev.ownerUid,
+          commandId: cmdId,
+          deviceId: dev.deviceId,
+          commandType,
+          payloadText: extra.payloadText || "",
+          passwordHash: extra.passwordHash || "",
+          passwordSalt: extra.passwordSalt || "",
+          authorizedBy: currentUser.uid,
+          commandVersion: nextVersion,
+          verificationStatus: "AUTHORIZED",
+          executionStatus: "PENDING",
+          expiresAtMillis: Date.now() + 24 * 60 * 60 * 1000,
+          createdAt: serverTimestamp()
+        });
+        showFeedback(`Command ${commandType} sent to Device ID ${dev.deviceId}.`, true);
+      } catch (err) {
+        showFeedback(`Failed to send ${commandType}: ${err.message}`, false);
+      }
+    }
+
+    function bindEditorToPreview() {
+      const keys = [
+        "mainHeading", "bengaliMainMessage", "bengaliSecondaryMessage",
+        "passwordLabel", "unlockButtonText", "wifiButtonText",
+        "emergencyCallText", "footerText", "englishSecurityNotice", "emergencyContact",
+        "tiktokUsername", "tiktokProfileUrl"
+      ];
+      keys.forEach((k) => {
+        const input = el(`edit-${k}`);
+        if (input) {
+          input.value = currentSettings[k] ?? DEFAULT_SETTINGS[k];
+          input.oninput = () => updatePreview();
+        }
+      });
+      const boolKeys = [
+        "showBrandingInNormalMode", "kioskEnabled", "disableStatusBarInKiosk",
+        "allowWifiPanelInKiosk", "allowEmergencyDialerInKiosk", "autoReLockOnBoot"
+      ];
+      boolKeys.forEach((k) => {
+        const cb = el(`edit-${k}`);
+        if (cb) cb.checked = currentSettings[k] !== false;
+      });
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const previewKeys = [
+        "mainHeading", "bengaliMainMessage", "bengaliSecondaryMessage",
+        "passwordLabel", "unlockButtonText", "wifiButtonText",
+        "emergencyCallText", "footerText", "englishSecurityNotice"
+      ];
+      previewKeys.forEach((k) => {
+        const target = el(`prev-${k}`);
+        const source = el(`edit-${k}`);
+        if (target && source) target.textContent = source.value;
+      });
+    }
+
+    function readSettingsForm() {
+      const tiktokUrl = el("edit-tiktokProfileUrl").value.trim();
+      if (tiktokUrl && !tiktokUrl.startsWith("https://")) {
+        throw new Error("TikTok Profile URL must start with https://");
+      }
+      return {
+        appTitle: "EXPART ROOT",
+        mainHeading: el("edit-mainHeading").value.trim() || DEFAULT_SETTINGS.mainHeading,
+        bengaliMainMessage: el("edit-bengaliMainMessage").value.trim() || DEFAULT_SETTINGS.bengaliMainMessage,
+        bengaliSecondaryMessage: el("edit-bengaliSecondaryMessage").value.trim() || DEFAULT_SETTINGS.bengaliSecondaryMessage,
+        passwordLabel: el("edit-passwordLabel").value.trim() || DEFAULT_SETTINGS.passwordLabel,
+        unlockButtonText: el("edit-unlockButtonText").value.trim() || DEFAULT_SETTINGS.unlockButtonText,
+        wifiButtonText: el("edit-wifiButtonText").value.trim() || DEFAULT_SETTINGS.wifiButtonText,
+        emergencyCallText: el("edit-emergencyCallText").value.trim() || DEFAULT_SETTINGS.emergencyCallText,
+        englishSecurityNotice: el("edit-englishSecurityNotice").value.trim() || DEFAULT_SETTINGS.englishSecurityNotice,
+        footerText: el("edit-footerText").value.trim() || DEFAULT_SETTINGS.footerText,
+        emergencyContact: el("edit-emergencyContact").value.trim() || "999",
+        themeAccentHex: "#FF1E38",
+        tiktokUsername: el("edit-tiktokUsername").value.trim() || "sojib_music",
+        tiktokProfileUrl: tiktokUrl,
+        showBrandingInNormalMode: el("edit-showBrandingInNormalMode")?.checked !== false,
+        kioskEnabled: el("edit-kioskEnabled")?.checked !== false,
+        disableStatusBarInKiosk: el("edit-disableStatusBarInKiosk")?.checked !== false,
+        allowWifiPanelInKiosk: el("edit-allowWifiPanelInKiosk")?.checked !== false,
+        allowEmergencyDialerInKiosk: el("edit-allowEmergencyDialerInKiosk")?.checked !== false,
+        autoReLockOnBoot: el("edit-autoReLockOnBoot")?.checked !== false,
+        settingsVersion: Number(currentSettings.settingsVersion || 0) + 1,
+        updatedAt: serverTimestamp()
+      };
+    }
+
+    function subscribeAll() {
+      clearListeners();
+
+      unsubscribers.push(
+        onSnapshot(collection(db, "devices"), (snap) => {
+          devices = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          if (!selectedDeviceId && devices.length > 0) {
+            selectedDeviceId = devices[0].deviceId;
+          }
+          renderDashboard();
+        }, (err) => {
+          showFeedback(`Device directory sync error: ${err.message}`, false);
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(query(collection(db, "commands"), orderBy("createdAt", "desc"), limit(40)), (snap) => {
+          recentCommands = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderDeviceCommands();
+        }, (err) => {
+          showFeedback(`Command queue sync error: ${err.message}`, false);
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(doc(db, "app_settings", "global"), (snap) => {
+          if (snap.exists()) {
+            currentSettings = { ...DEFAULT_SETTINGS, ...snap.data() };
+          } else {
+            currentSettings = { ...DEFAULT_SETTINGS };
+          }
+          bindEditorToPreview();
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(query(collection(db, "security_events"), orderBy("createdAt", "desc"), limit(30)), (snap) => {
+          const container = el("security-logs-list");
+          if (snap.empty) {
+            container.innerHTML = '<p class="muted">No security events recorded yet.</p>';
+            return;
+          }
+          container.innerHTML = snap.docs.map((d) => {
+            const ev = d.data();
+            return `<div class="log-row">[${escapeHtml(ev.severity)}] ${escapeHtml(ev.eventType)} • ${escapeHtml(ev.deviceId)}<br><span class="muted">${escapeHtml(ev.description)}</span></div>`;
+          }).join("");
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(query(collection(db, "device_logs"), orderBy("createdAt", "desc"), limit(25)), (snap) => {
+          const container = el("device-logs-list");
+          if (snap.empty) {
+            container.innerHTML = '<p class="muted">No device logs recorded yet.</p>';
+            return;
+          }
+          container.innerHTML = snap.docs.map((d) => {
+            const log = d.data();
+            return `<div class="log-row">[LOG] ${escapeHtml(log.eventType)} • ${escapeHtml(log.deviceId)}<br><span class="muted">${escapeHtml(log.message)}</span></div>`;
+          }).join("");
+        })
+      );
+
+      unsubscribers.push(
+        onSnapshot(query(collection(db, "release_requests"), orderBy("createdAt", "desc"), limit(20)), (snap) => {
+          const container = el("release-requests-list");
+          if (snap.empty) {
+            container.innerHTML = '<p class="muted">No pending release requests.</p>';
+            return;
+          }
+          container.innerHTML = snap.docs.map((d) => {
+            const req = d.data();
+            return `<div class="log-row">[${escapeHtml(req.status)}] ${escapeHtml(req.deviceId)} • ${escapeHtml(req.reason)}</div>`;
+          }).join("");
+        })
+      );
+    }
+
+    el("device-search-input").oninput = (e) => {
+      searchFilter = e.target.value;
+      renderDashboard();
+    };
+
+    el("btn-select-by-id").onclick = () => {
+      const targetId = el("device-search-input").value.trim();
+      if (!targetId) return showFeedback("Enter a Device ID (e.g. dev_...) first.");
+      const match = devices.find((d) => d.deviceId.toLowerCase() === targetId.toLowerCase());
+      if (!match) {
+        return showFeedback(`Device ID "${targetId}" is not registered in Firestore yet.`);
+      }
+      selectedDeviceId = match.deviceId;
+      renderDashboard();
+      showFeedback(`Selected Device ID ${match.deviceId}. Ready for Lock/Unlock commands.`, true);
+    };
+
+    el("btn-google-login").onclick = async () => {
+      try {
+        el("auth-error").classList.add("hidden");
+        await signInWithPopup(auth, new GoogleAuthProvider());
+      } catch (err) {
+        showAuthError(err.message);
+      }
+    };
+
+    el("btn-logout").onclick = async () => {
+      clearListeners();
+      await signOut(auth);
+    };
+
+    el("cmd-lock").onclick = () => dispatchCommand("LOCK");
+    el("cmd-unlock").onclick = () => dispatchCommand("UNLOCK");
+    el("cmd-update-warning").onclick = () => {
+      const txt = el("input-warning-msg").value.trim();
+      if (!txt) return showFeedback("Enter a warning message first.");
+      dispatchCommand("UPDATE_WARNING", { payloadText: txt });
+    };
+    el("cmd-update-emergency").onclick = () => {
+      const num = el("input-emergency-contact").value.trim();
+      if (!num) return showFeedback("Enter an emergency phone number first.");
+      dispatchCommand("UPDATE_EMERGENCY_CONTACT", { payloadText: num });
+    };
+    el("cmd-update-password").onclick = async () => {
+      const pwd = el("input-new-password").value;
+      if (pwd.length < 6) return showFeedback("Password must be at least 6 characters.");
+      const { hashHex, saltHex } = await derivePbkdf2Sha256(pwd);
+      await dispatchCommand("UPDATE_PASSWORD", { passwordHash: hashHex, passwordSalt: saltHex });
+      el("input-new-password").value = "";
+    };
+    el("cmd-req-release").onclick = async () => {
+      const dev = devices.find((d) => d.deviceId === selectedDeviceId);
+      if (!dev || !currentUser) return;
+      const reqId = `rel_${Date.now()}`;
+      await setDoc(doc(db, "release_requests", reqId), {
+        ownerUid: dev.ownerUid,
+        deviceId: dev.deviceId,
+        requestedBy: currentUser.uid,
+        status: "REQUESTED",
+        reason: "Admin initiated release request",
+        confirmedBy: "",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      showFeedback(`Release request logged for ${dev.deviceId}. Click CONFIRM RELEASE to authorize.`, true);
+    };
+    el("cmd-confirm-release").onclick = async () => {
+      const dev = devices.find((d) => d.deviceId === selectedDeviceId);
+      if (!dev || !currentUser) return;
+      await updateDoc(doc(db, "devices", dev.deviceId), { releaseApproved: true, lastSeen: serverTimestamp() });
+      await dispatchCommand("RELEASE_DEVICE");
+    };
+
+    el("btn-reset-settings").onclick = () => {
+      currentSettings = { ...DEFAULT_SETTINGS };
+      bindEditorToPreview();
+      showFeedback("Reset form to default Bengali & English copy (click PUBLISH TO ALL DEVICES to push).", true);
+    };
+    el("btn-save-settings").onclick = () => {
+      try {
+        localStorage.setItem("expart_draft_settings", JSON.stringify(readSettingsForm()));
+        showFeedback("Draft saved locally in browser.", true);
+      } catch (err) {
+        showFeedback(err.message);
+      }
+    };
+    el("btn-publish-settings").onclick = async () => {
+      try {
+        await setDoc(doc(db, "app_settings", "global"), readSettingsForm());
+        showFeedback("Published Lock Screen, Branding & Kiosk Policies to Firestore.", true);
+      } catch (err) {
+        showFeedback(`Publish failed: ${err.message}`);
+      }
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        currentUser = null;
+        clearListeners();
+        el("admin-shell").classList.add("hidden");
+        el("auth-gate").classList.remove("hidden");
+        return;
+      }
+
+      const authCheck = await verifyAdminAuthorization(user);
+      if (!authCheck.ok) {
+        clearListeners();
+        await signOut(auth);
+        showAuthError(authCheck.reason);
+        return;
+      }
+
+      currentUser = user;
+      resetInactivityTimer();
+      el("auth-error").classList.add("hidden");
+      el("auth-gate").classList.add("hidden");
+      el("admin-shell").classList.remove("hidden");
+      el("admin-email").textContent = user.email || user.uid;
+      el("admin-role-badge").textContent = authCheck.role || "VERIFIED ADMIN";
+      bindEditorToPreview();
+      subscribeAll();
+    });
+  </script>
+</body>
+</html>
