@@ -776,6 +776,22 @@ app.post("/api/device/connect", async (req, res) => {
           appVersion: String(deviceInfo.appVersion || "1.0").slice(0, 40),
           commandVersion: deviceSnap.exists ? Number(deviceSnap.data().commandVersion || 0) : 0,
           configVersion: deviceSnap.exists ? Number(deviceSnap.data().configVersion || 0) : 0,
+          configurationVersion: deviceSnap.exists ? Number(deviceSnap.data().configurationVersion || deviceSnap.data().configVersion || 0) : 0,
+          backgroundServiceEnabled: typeof deviceInfo.backgroundServiceEnabled === "boolean"
+            ? deviceInfo.backgroundServiceEnabled
+            : deviceSnap.exists ? Boolean(deviceSnap.data().backgroundServiceEnabled) : false,
+          backgroundServiceRunning: typeof deviceInfo.backgroundServiceRunning === "boolean"
+            ? deviceInfo.backgroundServiceRunning
+            : false,
+          onlineStatus: "ONLINE",
+          lastHeartbeat: FieldValue.serverTimestamp(),
+          lastSyncTime: FieldValue.serverTimestamp(),
+          pendingSyncCount: Number(deviceInfo.pendingSyncCount || 0),
+          batteryOptimizationIgnored: Boolean(deviceInfo.batteryOptimizationIgnored),
+          serviceHealthError: "",
+          backgroundRequestId: deviceSnap.exists ? deviceSnap.data().backgroundRequestId || "" : "",
+          backgroundRequestAction: deviceSnap.exists ? deviceSnap.data().backgroundRequestAction || "" : "",
+          backgroundRequestStatus: deviceSnap.exists ? deviceSnap.data().backgroundRequestStatus || "" : "",
           passwordHash: deviceSnap.exists ? deviceSnap.data().passwordHash || "" : "",
           passwordSalt: deviceSnap.exists ? deviceSnap.data().passwordSalt || "" : "",
           releaseApproved: deviceSnap.exists ? Boolean(deviceSnap.data().releaseApproved) : false,
@@ -934,6 +950,8 @@ app.post("/api/device/disconnect", async (req, res) => {
     await Promise.all([
       devSnap.ref.update({
         connectionStatus: "DISCONNECTED",
+        onlineStatus: "OFFLINE",
+        backgroundServiceRunning: false,
         disconnectedAt: FieldValue.serverTimestamp(),
         lastSeen: FieldValue.serverTimestamp(),
       }),
@@ -978,6 +996,8 @@ app.post("/api/commands/dispatch", async (req, res) => {
       "UPDATE_EMERGENCY_CONTACT",
       "RELEASE_DEVICE",
       "REFRESH_SYNC",
+      "ENABLE_BACKGROUND_SERVICE",
+      "DISABLE_BACKGROUND_SERVICE",
     ];
     if (!deviceId || !allowed.includes(commandType)) {
       return res.status(400).json({ ok: false, error: "Valid deviceId and commandType required." });
