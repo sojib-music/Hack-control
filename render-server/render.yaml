@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: expart-root-backend
+    runtime: node
+    plan: free
+    rootDir: render-server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MAIN_ADMIN_EMAIL
+        value: sojib.music09@gmail.com
+      - key: FIRESTORE_DATABASE_ID
+        value: ai-studio-android-expartro-8b883bfd-f913-44c4-bcd7-8222eecb369d
+      - key: FIREBASE_PROJECT_ID
+        value: l2-fdd35
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
