@@ -4,6 +4,8 @@ const crypto = require("node:crypto");
 const path = require("node:path");
 const fs = require("node:fs");
 const admin = require("firebase-admin");
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+const { getAuth } = require("firebase-admin/auth");
 
 const PROJECT_ID = process.env.FIREBASE_PROJECT_ID || "l2-fdd35";
 const DATABASE_ID =
@@ -14,13 +16,21 @@ const MAIN_ADMIN_EMAIL = (process.env.MAIN_ADMIN_EMAIL || "sojib.music09@gmail.c
   .toLowerCase();
 const PORT = Number(process.env.PORT || 10000);
 
+function parseServiceAccountJson(raw) {
+  const cred = JSON.parse(raw);
+  if (typeof cred.private_key === "string") {
+    cred.private_key = cred.private_key.replace(/\\n/g, "\n");
+  }
+  return cred;
+}
+
 function initFirebaseAdmin() {
   if (admin.apps.length > 0) return admin.app();
 
   const rawJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   const rawBase64 = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64;
   if (rawJson && rawJson.trim().startsWith("{")) {
-    const cred = JSON.parse(rawJson);
+    const cred = parseServiceAccountJson(rawJson);
     return admin.initializeApp({
       credential: admin.credential.cert(cred),
       projectId: cred.project_id || PROJECT_ID,
@@ -28,7 +38,7 @@ function initFirebaseAdmin() {
   }
   if (rawBase64 && rawBase64.trim().length > 0) {
     const decoded = Buffer.from(rawBase64.trim(), "base64").toString("utf8");
-    const cred = JSON.parse(decoded);
+    const cred = parseServiceAccountJson(decoded);
     return admin.initializeApp({
       credential: admin.credential.cert(cred),
       projectId: cred.project_id || PROJECT_ID,
@@ -40,10 +50,9 @@ function initFirebaseAdmin() {
   });
 }
 
-initFirebaseAdmin();
-const db = admin.firestore(DATABASE_ID);
-const auth = admin.auth();
-const FieldValue = admin.firestore.FieldValue;
+const firebaseApp = initFirebaseAdmin();
+const db = getFirestore(firebaseApp, DATABASE_ID);
+const auth = getAuth(firebaseApp);
 
 const app = express();
 app.use(cors({ origin: process.env.ALLOWED_ORIGINS || "*" }));
