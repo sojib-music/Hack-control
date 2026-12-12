@@ -1883,10 +1883,10 @@ async function executeMainAdminSubAdminAction(subAdminId, action) {
       if (sub.approvalStatus !== "APPROVED") {
         throw new Error("Sub Admin must be approved before generating a Referral Code.");
       }
+      const allocated = await allocateUniqueReferralCode(tx);
       if (oldCodeSnap?.exists()) {
         tx.update(oldCodeRef, { status: "REVOKED", updatedAt: serverTimestamp() });
       }
-      const allocated = await allocateUniqueReferralCode(tx);
       tx.set(allocated.ref, {
         codeId: allocated.code,
         code: allocated.code,
@@ -2289,8 +2289,8 @@ btnSaveNotif.addEventListener("click", async () => {
 
   btnSaveNotif.disabled = true;
   try {
-    const existingSnap = await getDoc(doc(db, "notifications", id));
-    const nextVer = existingSnap.exists() ? (existingSnap.data().version || 1) + 1 : 1;
+    const existingItem = latestNotifications.find((item) => item.notificationId === id);
+    const nextVer = existingItem ? (existingItem.version || 1) + 1 : 1;
 
     await setDoc(
       doc(db, "notifications", id),
@@ -2307,7 +2307,7 @@ btnSaveNotif.addEventListener("click", async () => {
         createdBy: currentUser.uid,
         createdByRole: currentRole,
         version: nextVer,
-        createdAt: existingSnap.exists() && existingSnap.data().createdAt ? existingSnap.data().createdAt : serverTimestamp(),
+        createdAt: existingItem?.createdAt ? existingItem.createdAt : serverTimestamp(),
         updatedAt: serverTimestamp()
       },
       { merge: true }
