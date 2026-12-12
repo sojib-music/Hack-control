@@ -3,481 +3,471 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EXPART ROOT — Admin Control Center</title>
+  <title>EXPART ROOT CONTROL CENTER</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #000000;
-      --surface: #0b0d11;
-      --card: #12151b;
-      --elevated: #1a1e26;
-      --border: #262b36;
-      --red: #ff1e38;
-      --red-dim: #2a0910;
-      --green: #00e676;
-      --green-dim: rgba(0, 230, 118, 0.14);
-      --amber: #ffb300;
-      --amber-dim: rgba(255, 179, 0, 0.14);
-      --cyan: #00d2ff;
-      --cyan-dim: rgba(0, 210, 255, 0.14);
-      --text: #f4f6fa;
-      --muted: #9ba4b5;
-    }
+:root {
+  --bg: #000000;
+  --surface: #0b0d11;
+  --card: #12151b;
+  --elevated: #1a1e26;
+  --border: #262b36;
+  --red: #ff1e38;
+  --red-dim: #2a0910;
+  --green: #00e676;
+  --amber: #ffb300;
+  --cyan: #00d2ff;
+  --text: #f4f6fa;
+  --muted: #9ba4b5;
+}
 
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Space Grotesk", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
-    }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", "Noto Sans Bengali", system-ui, sans-serif;
+}
 
-    .hidden { display: none !important; }
+.hidden { display: none !important; }
 
-    .auth-gate {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: radial-gradient(circle at top, rgba(255, 30, 56, 0.2), #000 60%);
-    }
+.auth-gate {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at top, rgba(255,30,56,0.18), #000 60%);
+}
 
-    .auth-card {
-      width: 100%;
-      max-width: 470px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-    }
+.auth-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+}
 
-    .daemon-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--elevated);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      color: var(--green);
-    }
+.daemon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--elevated);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--green);
+}
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      display: inline-block;
-      flex-shrink: 0;
-    }
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  display: inline-block;
+}
 
-    .shield-emblem {
-      width: 82px;
-      height: 82px;
-      margin: 18px auto 12px;
-      border-radius: 50%;
-      background: var(--red-dim);
-      border: 2px solid var(--red);
-      color: var(--red);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 24px rgba(255, 30, 56, 0.35);
-    }
+.shield-emblem {
+  width: 84px;
+  height: 84px;
+  margin: 18px auto 12px;
+  border-radius: 50%;
+  background: var(--red-dim);
+  border: 2px solid var(--red);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 24px rgba(255, 30, 56, 0.35);
+}
 
-    .subtitle {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      color: var(--red);
-      letter-spacing: 1px;
-      margin-top: 4px;
-    }
+.subtitle {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--red);
+  letter-spacing: 1px;
+}
 
-    .auth-desc {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
-      margin: 14px 0 20px;
-    }
+.auth-desc {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 16px 22px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
 
-    .brand-cluster { display: flex; align-items: center; gap: 12px; }
-    .brand-title { font-weight: 700; font-size: 18px; letter-spacing: 0.7px; }
-    .brand-sub { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--red); }
+.brand-cluster { display: flex; align-items: center; gap: 12px; }
+.brand-title { font-weight: 700; font-size: 18px; letter-spacing: 0.8px; }
+.brand-sub { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--red); }
 
-    .session-cluster { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.session-cluster { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .mono-pill {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      padding: 5px 9px;
-      border-radius: 6px;
-      background: var(--elevated);
-      border: 1px solid var(--border);
-      color: var(--cyan);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .mono-pill.red { background: var(--red-dim); border-color: var(--red); color: #ff6b7c; }
-    .mono-pill.green { background: var(--green-dim); border-color: var(--green); color: var(--green); }
-    .mono-pill.amber { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+.mono-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 
-    .main-grid {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+.pill-green { color: var(--green); border-color: rgba(0, 230, 118, 0.45); }
+.pill-red { color: var(--red); border-color: rgba(255, 30, 56, 0.55); }
+.pill-amber { color: var(--amber); border-color: rgba(255, 179, 0, 0.55); }
 
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 12px;
-    }
+.main-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
 
-    .stat-card, .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
 
-    .stat-label {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      color: var(--muted);
-    }
+.stat-card, .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
 
-    .stat-value {
-      font-size: 28px;
-      font-weight: 700;
-      margin-top: 6px;
-    }
-    .stat-value.green { color: var(--green); }
-    .stat-value.amber { color: var(--amber); }
-    .stat-value.red { color: var(--red); }
-    .stat-value.cyan { color: var(--cyan); }
+.stat-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
 
-    .panel-two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 18px;
-    }
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 6px;
+}
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
+.stat-value.green { color: var(--green); }
+.stat-value.amber { color: var(--amber); }
+.stat-value.red { color: var(--red); }
+.stat-value.cyan { color: var(--cyan); }
 
-    .card-header h2 {
-      margin: 0;
-      font-size: 14px;
-      font-family: "JetBrains Mono", monospace;
-      letter-spacing: 0.6px;
-    }
+.panel-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 18px;
+}
 
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
 
-    .device-search-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+.card-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.6px;
+}
 
-    .device-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 540px;
-      overflow-y: auto;
-    }
+.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .device-item {
-      background: var(--elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.1s;
-    }
-    .device-item:hover { border-color: var(--cyan); }
-    .device-item.selected {
-      border-color: var(--red);
-      box-shadow: 0 0 14px rgba(255, 30, 56, 0.22);
-    }
+.subadmin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 12px;
+}
 
-    .device-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-weight: 700;
-    }
+.subadmin-card {
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
-    .device-id-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
+.subadmin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
 
-    .device-meta {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 8px;
-      line-height: 1.5;
-    }
+.subadmin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+.referral-banner {
+  background: linear-gradient(135deg, rgba(0, 210, 255, 0.12), rgba(255, 30, 56, 0.12));
+  border: 1px solid rgba(0, 210, 255, 0.45);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
-    .kv-box {
-      background: var(--elevated);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-    .kv-key { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); }
-    .kv-val { font-family: "JetBrains Mono", monospace; font-size: 12px; margin-top: 3px; word-break: break-word; }
+.referral-code-text {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 2px;
+}
 
-    .command-actions {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+.device-list { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; }
+.device-item {
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.device-item.selected { border-color: var(--red); box-shadow: 0 0 12px rgba(255,30,56,0.2); }
+.device-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
+.device-meta { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
 
-    .inline-form { margin-top: 10px; }
-    .inline-form label, .field label {
-      display: block;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
 
-    .input-row { display: flex; gap: 8px; }
+.kv-box {
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.kv-key { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); }
+.kv-val { font-family: "JetBrains Mono", monospace; font-size: 12px; margin-top: 2px; word-break: break-word; }
 
-    input:not([type="checkbox"]), textarea {
-      width: 100%;
-      background: var(--elevated);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-family: "Space Grotesk", "Noto Sans Bengali", sans-serif;
-      font-size: 14px;
-    }
-    input:focus, textarea:focus { outline: none; border-color: var(--red); }
+.command-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
 
-    .checkbox-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-      margin-top: 6px;
-    }
+.inline-form { margin-top: 10px; }
+.inline-form label, .field label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
 
-    .checkbox-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--elevated);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      color: var(--text);
-      cursor: pointer;
-    }
+.input-row { display: flex; gap: 8px; }
 
-    .checkbox-item input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--red);
-      cursor: pointer;
-    }
+input:not([type="checkbox"]), textarea, select {
+  width: 100%;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-family: "Space Grotesk", "Noto Sans Bengali", sans-serif;
+  font-size: 14px;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--red); }
 
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.08s;
-      white-space: nowrap;
-    }
-    .btn:active { transform: scale(0.99); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-full { width: 100%; padding: 14px; }
-    .btn-sm { padding: 5px 9px; font-size: 11px; }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-green { background: var(--green); color: #000; }
-    .btn-amber { background: var(--amber); color: #000; }
-    .btn-cyan { background: var(--cyan); color: #000; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--text);
+  cursor: pointer;
+}
+.checkbox-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--red);
+  cursor: pointer;
+}
 
-    .customizer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 18px;
-    }
-    .editor-fields { display: flex; flex-direction: column; gap: 10px; }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-full { width: 100%; padding: 14px; font-size: 12px; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-green { background: var(--green); color: #000; }
+.btn-amber { background: var(--amber); color: #000; }
+.btn-cyan { background: var(--cyan); color: #000; }
+.btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
 
-    .live-preview-frame {
-      background: #060709;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .preview-label {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      color: var(--cyan);
-      margin-bottom: 10px;
-    }
+.customizer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 18px;
+}
+.editor-fields { display: flex; flex-direction: column; gap: 10px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .phone-preview {
-      background: radial-gradient(circle at top, rgba(255, 30, 56, 0.28), #000 58%);
-      border: 1px solid rgba(255, 30, 56, 0.5);
-      border-radius: 16px;
-      padding: 20px 16px;
-      text-align: center;
-    }
-    .preview-shield { font-size: 34px; margin-bottom: 6px; }
-    .prev-heading { color: var(--red); font-weight: 700; font-size: 20px; letter-spacing: 1.5px; }
-    .prev-bn-main { font-family: "Noto Sans Bengali", sans-serif; font-weight: 700; font-size: 19px; margin-top: 8px; }
-    .prev-bn-sub { font-family: "Noto Sans Bengali", sans-serif; font-size: 13px; color: var(--muted); margin-top: 4px; }
-    .prev-box {
-      background: var(--card);
-      border: 1px solid rgba(255, 30, 56, 0.4);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 14px 0;
-      text-align: left;
-    }
-    .prev-pass-lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--red); }
-    .prev-input {
-      background: var(--elevated);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px;
-      margin: 6px 0 10px;
-      color: var(--muted);
-    }
-    .prev-btn-red {
-      background: var(--red);
-      color: #fff;
-      text-align: center;
-      padding: 10px;
-      border-radius: 8px;
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-size: 12px;
-    }
-    .prev-util-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .prev-util {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px;
-      text-align: center;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-    }
-    .prev-util.red { border-color: var(--red); color: var(--red); }
-    .prev-notice { font-size: 11px; color: var(--muted); line-height: 1.4; }
-    .prev-footer { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--red); font-weight: 700; margin-top: 10px; }
+.live-preview-frame {
+  background: #060709;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+.preview-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
 
-    .log-list { display: flex; flex-direction: column; gap: 8px; max-height: 290px; overflow-y: auto; }
-    .log-row {
-      background: var(--elevated);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      line-height: 1.45;
-    }
+.phone-preview {
+  background: radial-gradient(circle at top, rgba(255,30,56,0.28), #000 58%);
+  border: 1px solid rgba(255,30,56,0.5);
+  border-radius: 16px;
+  padding: 20px 16px;
+  text-align: center;
+}
+.preview-shield { font-size: 34px; margin-bottom: 6px; }
+.prev-heading { color: var(--red); font-weight: 700; font-size: 20px; letter-spacing: 1.5px; }
+.prev-bn-main { font-family: "Noto Sans Bengali", sans-serif; font-weight: 700; font-size: 19px; margin-top: 8px; }
+.prev-bn-sub { font-family: "Noto Sans Bengali", sans-serif; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.prev-box {
+  background: var(--card);
+  border: 1px solid rgba(255,30,56,0.4);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 14px 0;
+  text-align: left;
+}
+.prev-pass-lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--red); }
+.prev-input {
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px;
+  margin: 6px 0 10px;
+  color: var(--muted);
+}
+.prev-btn-red {
+  background: var(--red);
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 12px;
+}
+.prev-util-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.prev-util {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+}
+.prev-util.red { border-color: var(--red); color: var(--red); }
+.prev-notice { font-size: 11px; color: var(--muted); line-height: 1.4; }
+.prev-footer { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--red); font-weight: 700; margin-top: 10px; }
 
-    .sub-section-title {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      color: var(--cyan);
-      margin: 14px 0 8px;
-      letter-spacing: 0.5px;
-    }
+.log-list { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; }
+.log-row {
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+}
 
-    .error-box, .feedback-bar {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      background: var(--red-dim);
-      border: 1px solid var(--red);
-      color: var(--text);
-    }
+.error-box, .feedback-bar {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  background: var(--red-dim);
+  border: 1px solid var(--red);
+  color: var(--text);
+}
 
-    .feedback-bar.success {
-      background: var(--green-dim);
-      border-color: var(--green);
-      color: var(--text);
-    }
+.success-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  background: rgba(0, 230, 118, 0.12);
+  border: 1px solid var(--green);
+  color: var(--green);
+}
 
-    .muted { color: var(--muted); font-size: 13px; }
+.muted { color: var(--muted); font-size: 13px; }
 
-    @media (max-width: 640px) {
-      .main-grid { padding: 12px; }
-      .field-row { grid-template-columns: 1fr; }
-      .input-row { flex-direction: column; }
-    }
   </style>
 </head>
 <body>
-  <!-- ADMIN AUTH GATE -->
+  <!-- 1. GOOGLE SIGN-IN GATE (MAIN ADMIN & SUB ADMINS ONLY) -->
   <div id="auth-gate" class="auth-gate">
     <div class="auth-card">
       <div class="daemon-badge">
         <span class="pulse-dot"></span>
-        <span>DAEMON ONLINE // FASTBOOT_V2.7</span>
+        <span>ADMIN CONSOLE // MAIN ADMIN &amp; SUB ADMINS</span>
       </div>
       <div class="shield-emblem">
         <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2">
@@ -485,37 +475,79 @@
         </svg>
       </div>
       <h1>EXPART ROOT</h1>
-      <div class="subtitle">ADMIN CONTROL CENTER // PROJECT l2-fdd35</div>
-      <p class="auth-desc">
-        Sign in with your verified Google Administrator account to view registered device IDs, send remote lock/unlock commands, configure lock-screen Bengali text, and audit security events.
-      </p>
+      <p class="subtitle">MULTI-TENANT CONTROL CENTER // l2-fdd35</p>
+      <p class="auth-desc">Sign in with any valid Google account to access Main Admin controls, apply for Sub Admin access, or manage your approved Sub Admin Referral Code &amp; device group.</p>
       <button id="btn-google-login" class="btn btn-red btn-full">SIGN IN WITH GOOGLE</button>
       <p id="auth-error" class="error-box hidden"></p>
     </div>
   </div>
 
-  <!-- ADMIN CONSOLE SHELL -->
+  <!-- 2. SUB ADMIN APPLICATION / PENDING / REJECTED / DEACTIVATED GATE -->
+  <div id="subadmin-gate" class="auth-gate hidden">
+    <div class="auth-card">
+      <div class="daemon-badge">
+        <span class="pulse-dot"></span>
+        <span id="subadmin-gate-badge">SUB ADMIN PORTAL</span>
+      </div>
+      <h1 id="subadmin-gate-title" style="margin-top:16px;">SUB ADMIN REGISTRATION</h1>
+      <p id="subadmin-gate-email" class="subtitle"></p>
+      <p id="subadmin-gate-desc" class="auth-desc"></p>
+
+      <div id="subadmin-apply-form" class="editor-fields hidden" style="text-align:left;margin-bottom:14px;">
+        <div class="field">
+          <label for="apply-name">YOUR FULL NAME</label>
+          <input id="apply-name" type="text" placeholder="Enter Sub Admin name" />
+        </div>
+        <div class="field">
+          <label for="apply-note">PURPOSE / GROUP NOTE</label>
+          <input id="apply-note" type="text" placeholder="Device management team / family group" />
+        </div>
+        <button id="btn-submit-subadmin-apply" class="btn btn-red btn-full">SUBMIT SUB ADMIN APPLICATION</button>
+      </div>
+
+      <div id="subadmin-gate-status" class="mono-pill hidden" style="width:100%;justify-content:center;padding:12px;margin-bottom:14px;"></div>
+      <button id="btn-subadmin-gate-signout" class="btn btn-outline btn-full">SIGN OUT</button>
+    </div>
+  </div>
+
+  <!-- 3. AUTHORIZED ADMIN SHELL (MAIN ADMIN OR ACTIVE APPROVED SUB ADMIN) -->
   <div id="admin-shell" class="admin-shell hidden">
     <header class="topbar">
       <div class="brand-cluster">
         <span class="pulse-dot"></span>
         <div>
           <div class="brand-title">EXPART ROOT CONTROL CENTER</div>
-          <div class="brand-sub">STANDALONE ADMIN CONSOLE // l2-fdd35</div>
+          <div id="role-subtitle" class="brand-sub">MAIN ADMIN AUTHORITY // l2-fdd35</div>
         </div>
       </div>
       <div class="session-cluster">
-        <span id="admin-role-badge" class="mono-pill green">VERIFIED ADMIN</span>
+        <span id="role-badge" class="mono-pill pill-green">MAIN ADMIN</span>
         <span id="admin-email" class="mono-pill"></span>
         <button id="btn-logout" class="btn btn-outline">SIGN OUT</button>
       </div>
     </header>
 
     <main class="main-grid">
+      <!-- SUB ADMIN REFERRAL CODE BANNER (Shown for Approved Active Sub Admins) -->
+      <section id="subadmin-referral-banner" class="referral-banner hidden">
+        <div>
+          <div class="stat-label">YOUR GROUP REFERRAL CODE</div>
+          <div id="subadmin-referral-code-display" class="referral-code-text">—</div>
+          <div id="subadmin-group-meta" class="device-meta">Share this Referral Code with normal users to connect devices to your group.</div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-copy-referral-code" class="btn btn-cyan">COPY REFERRAL CODE</button>
+        </div>
+      </section>
+
       <!-- A. DASHBOARD STATS -->
       <section class="stats-row">
         <div class="stat-card">
-          <div class="stat-label">TOTAL REGISTERED</div>
+          <div class="stat-label">CONNECTED USERS</div>
+          <div id="stat-users" class="stat-value cyan">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">TOTAL DEVICES</div>
           <div id="stat-total" class="stat-value">0</div>
         </div>
         <div class="stat-card">
@@ -523,56 +555,65 @@
           <div id="stat-online" class="stat-value green">0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">OFFLINE DEVICES</div>
-          <div id="stat-offline" class="stat-value amber">0</div>
-        </div>
-        <div class="stat-card">
           <div class="stat-label">LOCKED DEVICES</div>
           <div id="stat-locked" class="stat-value red">0</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">UNLOCKED DEVICES</div>
-          <div id="stat-unlocked" class="stat-value cyan">0</div>
+          <div id="stat-unlocked" class="stat-value amber">0</div>
         </div>
       </section>
 
-      <!-- B. DEVICE ID DIRECTORY + C. TARGET DEVICE REMOTE CONTROL -->
+      <!-- MAIN ADMIN ONLY: SUB ADMIN APPROVAL & REFERRAL CODE MANAGEMENT -->
+      <section id="main-admin-subadmins-section" class="card hidden">
+        <div class="card-header">
+          <h2>SUB ADMIN &amp; REFERRAL CODE MANAGEMENT</h2>
+          <div class="header-actions">
+            <span id="subadmin-count-badge" class="mono-pill">0 SUB ADMINS</span>
+          </div>
+        </div>
+        <div id="subadmin-list" class="subadmin-grid">
+          <p class="muted">No Sub Admin registrations found.</p>
+        </div>
+      </section>
+
+      <!-- B. CONNECTED USERS & DEVICES + C. REMOTE CONTROL & COMMAND LIFECYCLE -->
       <section class="panel-two-col">
         <div class="card">
           <div class="card-header">
-            <h2>DEVICE DIRECTORY (BY DEVICE ID)</h2>
+            <h2>DEVICES &amp; CONNECTED USERS</h2>
             <span id="device-count-badge" class="mono-pill">0 NODES</span>
           </div>
-
-          <div class="device-search-row">
-            <input id="device-search-input" type="text" placeholder="Search Device ID (dev_...), model, or email..." />
-            <button id="btn-select-by-id" class="btn btn-cyan">OPEN ID</button>
+          <div class="field-row" style="margin-bottom:10px;">
+            <input id="device-search-input" type="text" placeholder="Search Name, Gmail, Referral Code, Model..." />
+            <select id="group-filter-select">
+              <option value="ALL">ALL GROUPS</option>
+            </select>
           </div>
-
           <div id="device-list" class="device-list">
-            <p class="muted">Waiting for devices to connect from EXPART ROOT Android app...</p>
+            <p class="muted">Waiting for devices to connect...</p>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h2>TARGET DEVICE CONTROL</h2>
+            <h2>REMOTE CONTROL &amp; COMMAND LIFECYCLE</h2>
             <span id="selected-device-badge" class="mono-pill">NO DEVICE SELECTED</span>
           </div>
-
           <div id="selected-device-details" class="telemetry-grid">
-            <p class="muted">Select a Device ID from the directory to view telemetry and lock/unlock that device.</p>
+            <p class="muted">Select a device from the list to inspect telemetry, permissions, and dispatch commands.</p>
           </div>
 
           <div class="command-actions">
-            <button id="cmd-lock" class="btn btn-red" disabled>LOCK THIS DEVICE</button>
-            <button id="cmd-unlock" class="btn btn-green" disabled>UNLOCK THIS DEVICE</button>
+            <button id="cmd-lock" class="btn btn-red" disabled>LOCK DEVICE</button>
+            <button id="cmd-unlock" class="btn btn-green" disabled>UNLOCK DEVICE</button>
+            <button id="cmd-refresh-sync" class="btn btn-cyan" disabled>SYNC TELEMETRY</button>
             <button id="cmd-req-release" class="btn btn-amber" disabled>REQUEST RELEASE</button>
             <button id="cmd-confirm-release" class="btn btn-outline" disabled>CONFIRM RELEASE</button>
           </div>
 
           <div class="inline-form">
-            <label for="input-new-password">SET / UPDATE UNLOCK PASSWORD (PBKDF2-SHA256)</label>
+            <label for="input-new-password">UPDATE ADMIN PASSWORD (PBKDF2-SHA256)</label>
             <div class="input-row">
               <input id="input-new-password" type="password" placeholder="Min 6 chars..." />
               <button id="cmd-update-password" class="btn btn-red" disabled>UPDATE PASSWORD</button>
@@ -580,10 +621,10 @@
           </div>
 
           <div class="inline-form">
-            <label for="input-warning-msg">QUICK UPDATE LOCK MESSAGE (BENGALI)</label>
+            <label for="input-warning-msg">QUICK UPDATE LOCK WARNING (BENGALI)</label>
             <div class="input-row">
               <input id="input-warning-msg" type="text" placeholder="এই ফোনের মালিক আপনি নন!" />
-              <button id="cmd-update-warning" class="btn btn-outline" disabled>UPDATE MESSAGE</button>
+              <button id="cmd-update-warning" class="btn btn-outline" disabled>UPDATE WARNING</button>
             </div>
           </div>
 
@@ -597,21 +638,78 @@
 
           <div id="command-feedback" class="feedback-bar hidden"></div>
 
-          <div class="sub-section-title">LIVE COMMAND QUEUE FOR SELECTED DEVICE ID</div>
-          <div id="device-commands-list" class="log-list" style="max-height: 180px;">
-            <p class="muted">No commands dispatched to this device yet.</p>
+          <div style="margin-top:14px;">
+            <div class="stat-label" style="margin-bottom:6px;">LIVE COMMAND LIFECYCLE (CREATED → QUEUED → DELIVERED → ACKNOWLEDGED → EXECUTED / FAILED)</div>
+            <div id="command-lifecycle-list" class="log-list" style="max-height:200px;">
+              <p class="muted">No commands dispatched yet.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- D. DYNAMIC TEXT EDITOR & POLICY -->
+      <!-- D. WARNING MESSAGES & NOTIFICATIONS MANAGER -->
       <section class="card">
         <div class="card-header">
-          <h2>DYNAMIC LOCK SCREEN TEXT &amp; KIOSK POLICY EDITOR</h2>
+          <h2 id="warnings-section-title">WARNING MESSAGES &amp; NOTIFICATIONS</h2>
+          <span id="warnings-scope-badge" class="mono-pill">GLOBAL &amp; GROUP</span>
+        </div>
+        <div class="customizer-grid">
+          <div class="editor-fields">
+            <input id="notif-edit-id" type="hidden" />
+            <div class="field-row">
+              <div class="field">
+                <label for="notif-title">WARNING TITLE</label>
+                <input id="notif-title" type="text" placeholder="Security Policy Warning" />
+              </div>
+              <div class="field">
+                <label for="notif-severity">SEVERITY</label>
+                <select id="notif-severity">
+                  <option value="WARNING">WARNING</option>
+                  <option value="CRITICAL">CRITICAL</option>
+                  <option value="INFO">INFO</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="notif-content">WARNING CONTENT</label>
+              <textarea id="notif-content" rows="3" placeholder="Enter warning message displayed on connected Android devices..."></textarea>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="notif-expiry">OPTIONAL EXPIRATION (LOCAL DATE/TIME)</label>
+                <input id="notif-expiry" type="datetime-local" />
+              </div>
+              <div class="field">
+                <label for="notif-status">PUBLISH STATUS</label>
+                <select id="notif-status">
+                  <option value="PUBLISHED">PUBLISHED (LIVE)</option>
+                  <option value="DRAFT">DRAFT</option>
+                  <option value="DISABLED">DISABLED</option>
+                  <option value="ARCHIVED">ARCHIVED</option>
+                </select>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button id="btn-save-notif" class="btn btn-red">SAVE &amp; PUBLISH WARNING</button>
+              <button id="btn-clear-notif" class="btn btn-outline">CLEAR FORM</button>
+            </div>
+          </div>
+          <div>
+            <div class="preview-label">ACTIVE &amp; SAVED WARNINGS</div>
+            <div id="notifications-list" class="log-list" style="max-height:280px;">
+              <p class="muted">No warning messages created yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. LOCK SCREEN CUSTOMIZATION & KIOSK POLICIES -->
+      <section class="card">
+        <div class="card-header">
+          <h2 id="settings-section-title">LOCK SCREEN CUSTOMIZATION &amp; POLICIES</h2>
           <div class="header-actions">
             <button id="btn-reset-settings" class="btn btn-outline">RESET DEFAULT</button>
-            <button id="btn-save-settings" class="btn btn-outline">SAVE DRAFT</button>
-            <button id="btn-publish-settings" class="btn btn-red">PUBLISH TO ALL DEVICES</button>
+            <button id="btn-publish-settings" class="btn btn-red">PUBLISH POLICY CHANGES</button>
           </div>
         </div>
 
@@ -667,11 +765,11 @@
               <label>DEVELOPER BRANDING (LOCKED — NON-EDITABLE)</label>
               <div class="mono-pill" style="width:100%;justify-content:space-between;padding:10px 12px;">
                 <span>TikTok: @sojib_music</span>
-                <span>FIXED IN APP</span>
+                <span>FIXED IN APP &amp; RULES</span>
               </div>
             </div>
             <div class="field">
-              <label>KIOSK MANAGEMENT POLICIES</label>
+              <label>KIOSK DEVICE MANAGEMENT POLICIES</label>
               <div class="checkbox-grid">
                 <label class="checkbox-item"><input id="edit-kioskEnabled" type="checkbox" checked /> Enable Kiosk Lock Task</label>
                 <label class="checkbox-item"><input id="edit-disableStatusBarInKiosk" type="checkbox" checked /> Disable Status Bar in Kiosk</label>
@@ -682,7 +780,6 @@
             </div>
           </div>
 
-          <!-- LIVE LOCK SCREEN PREVIEW -->
           <div class="live-preview-frame">
             <div class="preview-label">LIVE LOCK SCREEN PREVIEW</div>
             <div class="phone-preview">
@@ -706,26 +803,11 @@
         </div>
       </section>
 
-      <!-- E. NETWORK MANAGEMENT -->
-      <section class="card">
-        <div class="card-header">
-          <h2>NETWORK TELEMETRY (SELECTED DEVICE)</h2>
-          <span id="net-panel-badge" class="mono-pill">SELECT A DEVICE</span>
-        </div>
-        <div class="telemetry-grid">
-          <div class="kv-box"><div class="kv-key">WI-FI STATUS</div><div id="net-wifi" class="kv-val">—</div></div>
-          <div class="kv-box"><div class="kv-key">INTERNET STATUS</div><div id="net-internet" class="kv-val">—</div></div>
-          <div class="kv-box"><div class="kv-key">CONNECTION TYPE</div><div id="net-type" class="kv-val">—</div></div>
-          <div class="kv-box"><div class="kv-key">LAST CONNECTION / SYNC</div><div id="net-last-sync" class="kv-val">—</div></div>
-        </div>
-      </section>
-
       <!-- F. SECURITY LOGS, DEVICE LOGS & RELEASE REQUESTS -->
       <section class="panel-two-col">
         <div class="card">
           <div class="card-header">
-            <h2>SECURITY LOGS</h2>
-            <span id="logs-filter-badge" class="mono-pill">ALL DEVICES</span>
+            <h2>SECURITY EVENTS</h2>
           </div>
           <div id="security-logs-list" class="log-list">
             <p class="muted">No security events recorded yet.</p>
@@ -738,7 +820,6 @@
           <div id="device-logs-list" class="log-list" style="margin-bottom: 12px;">
             <p class="muted">No device logs recorded yet.</p>
           </div>
-          <div class="sub-section-title">RELEASE REQUESTS</div>
           <div id="release-requests-list" class="log-list">
             <p class="muted">No pending release requests.</p>
           </div>
@@ -748,588 +829,1707 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      initializeFirestore,
-      collection,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      onSnapshot,
-      query,
-      orderBy,
-      limit,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  setDoc,
+  addDoc,
+  updateDoc,
+  onSnapshot,
+  query,
+  where,
+  limit,
+  runTransaction,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+// Firebase configuration for EXPART ROOT Control Center (Project ID: l2-fdd35)
+// Note: Matches app/google-services.json and app/src/main/res/values/firebase_applet_config.xml.
+// Never store service-account private keys or plaintext admin passwords in frontend JS.
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyB_jG2ga1aU-WgZ2jTXntFv9n_kBWkZPNc",
-      authDomain: "l2-fdd35.firebaseapp.com",
-      databaseURL: "https://l2-fdd35-default-rtdb.firebaseio.com",
-      projectId: "l2-fdd35",
-      storageBucket: "l2-fdd35.firebasestorage.app",
-      messagingSenderId: "866990204327",
-      appId: "1:866990204327:web:8b883bfd-f913-44c4-bcd7-8222eecb369d"
-    };
-    const FIRESTORE_DATABASE_ID = "ai-studio-android-expartro-8b883bfd-f913-44c4-bcd7-8222eecb369d";
-    const OWNER_ADMIN_EMAIL = "sojib.music09@gmail.com";
-    const SESSION_TIMEOUT_MS = 60 * 60 * 1000; // 60 minutes inactivity timeout
+const firebaseConfig = {
+  apiKey: "AIzaSyB_jG2ga1aU-WgZ2jTXntFv9n_kBWkZPNc",
+  authDomain: "l2-fdd35.firebaseapp.com",
+  databaseURL: "https://l2-fdd35-default-rtdb.firebaseio.com",
+  projectId: "l2-fdd35",
+  storageBucket: "l2-fdd35.firebasestorage.app",
+  messagingSenderId: "866990204327",
+  appId: "1:866990204327:web:8b883bfd-f913-44c4-bcd7-8222eecb369d"
+};
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = initializeFirestore(app, {}, FIRESTORE_DATABASE_ID);
+const FIRESTORE_DATABASE_ID = "ai-studio-android-expartro-8b883bfd-f913-44c4-bcd7-8222eecb369d";
 
-    const DEFAULT_SETTINGS = {
-      appTitle: "EXPART ROOT",
-      mainHeading: "DEVICE LOCKED",
-      bengaliMainMessage: "এই ফোনের মালিক আপনি নন!",
-      bengaliSecondaryMessage: "ফোনের মালিকের অনুমতি ছাড়া ব্যবহার করা যাবে না।",
-      passwordLabel: "ADMIN PASSWORD",
-      unlockButtonText: "UNLOCK DEVICE",
-      wifiButtonText: "WI-FI NETWORKS",
-      emergencyCallText: "EMERGENCY CALL",
-      englishSecurityNotice: "This application operates under the device owner's authorized security policies. Unauthorized configuration changes may affect device operation. Consult the device owner or a qualified technician before making changes.",
-      footerText: "SECURED BY EXPART ROOT",
-      emergencyContact: "999",
-      tiktokUsername: "sojib_music",
-      tiktokProfileUrl: "https://www.tiktok.com/@sojib_music",
-      showBrandingInNormalMode: true,
-      kioskEnabled: true,
-      disableStatusBarInKiosk: true,
-      allowWifiPanelInKiosk: true,
-      allowEmergencyDialerInKiosk: true,
-      autoReLockOnBoot: true,
-      settingsVersion: 1
-    };
+const MAIN_ADMIN_EMAIL = "sojib.music09@gmail.com";
+const LOCKED_TIKTOK_USERNAME = "sojib_music";
+const LOCKED_TIKTOK_URL = "https://www.tiktok.com/@sojib_music";
 
-    let currentUser = null;
-    let devices = [];
-    let recentCommands = [];
-    let selectedDeviceId = null;
-    let searchFilter = "";
-    let currentSettings = { ...DEFAULT_SETTINGS };
-    let unsubscribers = [];
-    let inactivityTimer = null;
+const DEFAULT_SETTINGS = {
+  appTitle: "EXPART ROOT",
+  mainHeading: "DEVICE LOCKED",
+  bengaliMainMessage: "এই ফোনের মালিক আপনি নন!",
+  bengaliSecondaryMessage: "ফোনের মালিকের অনুমতি ছাড়া এই ডিভাইস ব্যবহার করা যাবে না।",
+  passwordLabel: "ADMIN PASSWORD",
+  unlockButtonText: "UNLOCK DEVICE",
+  wifiButtonText: "WI-FI NETWORKS",
+  emergencyCallText: "EMERGENCY CALL",
+  englishSecurityNotice:
+    "This device is protected under EXPART ROOT Mobile Security Administration. Unauthorized access or tampering is logged and restricted.",
+  footerText: "SECURED BY EXPART ROOT",
+  emergencyContact: "999",
+  themeAccentHex: "#FF1E38",
+  tiktokUsername: LOCKED_TIKTOK_USERNAME,
+  tiktokProfileUrl: LOCKED_TIKTOK_URL,
+  showBrandingInNormalMode: true,
+  kioskEnabled: true,
+  disableStatusBarInKiosk: true,
+  allowWifiPanelInKiosk: true,
+  allowEmergencyDialerInKiosk: true,
+  autoReLockOnBoot: true,
+  settingsVersion: 1
+};
 
-    const el = (id) => document.getElementById(id);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
 
-    function escapeHtml(value) {
-      return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+let currentUser = null;
+let currentRole = null; // "MAIN_ADMIN" | "SUB_ADMIN" | null
+let currentSubAdminProfile = null;
+let selectedDeviceId = null;
+let latestDevices = [];
+let latestUsers = [];
+let latestSubAdmins = [];
+let latestCommands = [];
+let latestNotifications = [];
+let currentSettingsVersion = 1;
+let currentGlobalSettings = { ...DEFAULT_SETTINGS };
+let currentGroupSettings = null;
+let activeUnsubscribers = [];
+let subAdminGateUnsubscriber = null;
+
+// DOM Elements
+const authGate = document.getElementById("auth-gate");
+const subadminGate = document.getElementById("subadmin-gate");
+const adminShell = document.getElementById("admin-shell");
+const btnGoogleLogin = document.getElementById("btn-google-login");
+const btnLogout = document.getElementById("btn-logout");
+const btnSubadminGateSignout = document.getElementById("btn-subadmin-gate-signout");
+const authError = document.getElementById("auth-error");
+const adminEmailEl = document.getElementById("admin-email");
+const roleBadgeEl = document.getElementById("role-badge");
+const roleSubtitleEl = document.getElementById("role-subtitle");
+
+// Sub Admin Gate DOM
+const subadminGateBadge = document.getElementById("subadmin-gate-badge");
+const subadminGateTitle = document.getElementById("subadmin-gate-title");
+const subadminGateEmail = document.getElementById("subadmin-gate-email");
+const subadminGateDesc = document.getElementById("subadmin-gate-desc");
+const subadminApplyForm = document.getElementById("subadmin-apply-form");
+const applyNameInput = document.getElementById("apply-name");
+const applyNoteInput = document.getElementById("apply-note");
+const btnSubmitSubadminApply = document.getElementById("btn-submit-subadmin-apply");
+const subadminGateStatus = document.getElementById("subadmin-gate-status");
+
+// Sub Admin Referral Banner DOM
+const subadminReferralBanner = document.getElementById("subadmin-referral-banner");
+const subadminReferralCodeDisplay = document.getElementById("subadmin-referral-code-display");
+const subadminGroupMeta = document.getElementById("subadmin-group-meta");
+const btnCopyReferralCode = document.getElementById("btn-copy-referral-code");
+
+// Main Admin Sub Admins DOM
+const mainAdminSubadminsSection = document.getElementById("main-admin-subadmins-section");
+const subadminCountBadge = document.getElementById("subadmin-count-badge");
+const subadminListEl = document.getElementById("subadmin-list");
+
+// Stats & Devices DOM
+const statUsers = document.getElementById("stat-users");
+const statTotal = document.getElementById("stat-total");
+const statOnline = document.getElementById("stat-online");
+const statLocked = document.getElementById("stat-locked");
+const statUnlocked = document.getElementById("stat-unlocked");
+const deviceCountBadge = document.getElementById("device-count-badge");
+const deviceSearchInput = document.getElementById("device-search-input");
+const groupFilterSelect = document.getElementById("group-filter-select");
+const deviceListEl = document.getElementById("device-list");
+
+// Remote Control & Command Lifecycle DOM
+const selectedDeviceBadge = document.getElementById("selected-device-badge");
+const selectedDeviceDetails = document.getElementById("selected-device-details");
+const cmdLock = document.getElementById("cmd-lock");
+const cmdUnlock = document.getElementById("cmd-unlock");
+const cmdRefreshSync = document.getElementById("cmd-refresh-sync");
+const cmdReqRelease = document.getElementById("cmd-req-release");
+const cmdConfirmRelease = document.getElementById("cmd-confirm-release");
+const cmdUpdatePassword = document.getElementById("cmd-update-password");
+const cmdUpdateWarning = document.getElementById("cmd-update-warning");
+const cmdUpdateEmergency = document.getElementById("cmd-update-emergency");
+const inputNewPassword = document.getElementById("input-new-password");
+const inputWarningMsg = document.getElementById("input-warning-msg");
+const inputEmergencyContact = document.getElementById("input-emergency-contact");
+const commandFeedback = document.getElementById("command-feedback");
+const commandLifecycleList = document.getElementById("command-lifecycle-list");
+
+// Warnings & Notifications DOM
+const warningsScopeBadge = document.getElementById("warnings-scope-badge");
+const notifEditId = document.getElementById("notif-edit-id");
+const notifTitle = document.getElementById("notif-title");
+const notifSeverity = document.getElementById("notif-severity");
+const notifContent = document.getElementById("notif-content");
+const notifExpiry = document.getElementById("notif-expiry");
+const notifStatus = document.getElementById("notif-status");
+const btnSaveNotif = document.getElementById("btn-save-notif");
+const btnClearNotif = document.getElementById("btn-clear-notif");
+const notificationsListEl = document.getElementById("notifications-list");
+
+// Settings & Preview DOM
+const settingsSectionTitle = document.getElementById("settings-section-title");
+const btnResetSettings = document.getElementById("btn-reset-settings");
+const btnPublishSettings = document.getElementById("btn-publish-settings");
+
+// Logs DOM
+const securityLogsList = document.getElementById("security-logs-list");
+const deviceLogsList = document.getElementById("device-logs-list");
+const releaseRequestsList = document.getElementById("release-requests-list");
+
+const SETTING_FIELD_IDS = [
+  "mainHeading",
+  "bengaliMainMessage",
+  "bengaliSecondaryMessage",
+  "passwordLabel",
+  "unlockButtonText",
+  "wifiButtonText",
+  "emergencyCallText",
+  "footerText",
+  "emergencyContact",
+  "englishSecurityNotice"
+];
+
+const KIOSK_CHECKBOX_IDS = [
+  "kioskEnabled",
+  "disableStatusBarInKiosk",
+  "allowWifiPanelInKiosk",
+  "allowEmergencyDialerInKiosk",
+  "autoReLockOnBoot"
+];
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function showAuthError(msg) {
+  authError.textContent = msg;
+  authError.classList.remove("hidden");
+}
+
+function clearAuthError() {
+  authError.textContent = "";
+  authError.classList.add("hidden");
+}
+
+function showFeedback(msg, isError = false) {
+  commandFeedback.textContent = msg;
+  commandFeedback.className = isError ? "feedback-bar" : "success-box";
+  commandFeedback.classList.remove("hidden");
+}
+
+function tsToMillis(ts) {
+  if (!ts) return 0;
+  if (typeof ts.toMillis === "function") return ts.toMillis();
+  if (typeof ts.seconds === "number") return ts.seconds * 1000;
+  if (typeof ts === "number") return ts;
+  return 0;
+}
+
+function formatTs(ts) {
+  const millis = tsToMillis(ts);
+  if (!millis) return "—";
+  return new Date(millis).toLocaleString();
+}
+
+function bytesToHex(bytes) {
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function hashPasswordPbkdf2Hex(password) {
+  const salt = new Uint8Array(16);
+  crypto.getRandomValues(salt);
+  const enc = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+  const derivedBits = await crypto.subtle.deriveBits(
+    {
+      name: "PBKDF2",
+      salt,
+      iterations: 10000,
+      hash: "SHA-256"
+    },
+    keyMaterial,
+    256
+  );
+  return {
+    hashHex: bytesToHex(new Uint8Array(derivedBits)),
+    saltHex: bytesToHex(salt)
+  };
+}
+
+function isOnlineDevice(device) {
+  const lastSeen = tsToMillis(device.lastSeen);
+  return device.connectionStatus === "CONNECTED" && Date.now() - lastSeen <= 120_000;
+}
+
+function generateCandidateReferralCode() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
+  let suffix = "";
+  for (let i = 0; i < 6; i++) {
+    suffix += alphabet[bytes[i] % alphabet.length];
+  }
+  return `EXP-${suffix}`;
+}
+
+async function allocateUniqueReferralCode(tx) {
+  for (let attempt = 0; attempt < 15; attempt++) {
+    const candidate = generateCandidateReferralCode();
+    const codeRef = doc(db, "referral_codes", candidate);
+    const snap = await tx.get(codeRef);
+    if (!snap.exists()) {
+      return { code: candidate, ref: codeRef };
     }
+  }
+  throw new Error("Could not allocate unique Referral Code without collision. Try again.");
+}
 
-    function clearListeners() {
-      unsubscribers.forEach((fn) => { try { fn(); } catch (_) {} });
-      unsubscribers = [];
-    }
+function clearAdminSubscriptions() {
+  activeUnsubscribers.forEach((unsub) => {
+    try {
+      unsub();
+    } catch (_) {}
+  });
+  activeUnsubscribers = [];
+}
 
-    function resetInactivityTimer() {
-      if (inactivityTimer) clearTimeout(inactivityTimer);
-      if (!currentUser) return;
-      inactivityTimer = setTimeout(async () => {
-        clearListeners();
-        await signOut(auth);
-        showAuthError("Session expired after 60 minutes of inactivity. Please sign in again.");
-      }, SESSION_TIMEOUT_MS);
-    }
+function clearSubAdminGateSubscription() {
+  if (subAdminGateUnsubscriber) {
+    try {
+      subAdminGateUnsubscriber();
+    } catch (_) {}
+    subAdminGateUnsubscriber = null;
+  }
+}
 
-    ["click", "keydown", "mousemove", "touchstart"].forEach((evt) => {
-      window.addEventListener(evt, resetInactivityTimer, { passive: true });
-    });
+function showView(view) {
+  authGate.classList.toggle("hidden", view !== "auth");
+  subadminGate.classList.toggle("hidden", view !== "subadmin_gate");
+  adminShell.classList.toggle("hidden", view !== "admin");
+}
 
-    function showAuthError(msg) {
-      const box = el("auth-error");
-      box.textContent = msg;
-      box.classList.remove("hidden");
-    }
+function formatGoogleAuthError(err) {
+  const code = err?.code || "";
+  if (code === "auth/unauthorized-domain") {
+    return `Domain "${window.location.hostname || "local file"}" is not in Firebase Authorized Domains. Host on Render/Firebase Hosting or add this domain in Firebase Console -> Authentication -> Settings -> Authorized domains.`;
+  }
+  if (code === "auth/popup-blocked") {
+    return "Popup blocked by browser. Switching to Google Redirect Sign-In...";
+  }
+  if (code === "auth/access-denied" || code === "auth/operation-not-allowed") {
+    return "Google Sign-In blocked by OAuth Consent Screen or provider settings. Set OAuth Consent Screen publishing status to 'In production' and enable Google provider in Firebase Console.";
+  }
+  return `Sign-In failed: ${err?.message || code || "Unknown error"}`;
+}
 
-    function showFeedback(msg, isSuccess = false) {
-      const bar = el("command-feedback");
-      bar.textContent = msg;
-      bar.classList.remove("hidden");
-      bar.classList.toggle("success", isSuccess);
-      setTimeout(() => bar.classList.add("hidden"), 5500);
-    }
+// Handle Google Redirect fallback result if page reloaded from redirect
+getRedirectResult(auth).catch((err) => {
+  if (err && err.code) {
+    showAuthError(formatGoogleAuthError(err));
+  }
+});
 
-    async function verifyAdminAuthorization(user) {
-      if (!user) return { ok: false, reason: "Not signed in." };
-      const email = (user.email || "").toLowerCase();
-      if (email === OWNER_ADMIN_EMAIL && user.emailVerified === true) {
-        return { ok: true, role: "SUPER_ADMIN" };
-      }
+btnGoogleLogin.addEventListener("click", async () => {
+  clearAuthError();
+  if (window.location.protocol === "file:") {
+    showAuthError(
+      "Opening admin.html via file:// blocks Firebase Auth & OAuth redirects. Serve it from your Render server URL, Firebase Hosting, or http://localhost."
+    );
+    return;
+  }
+  btnGoogleLogin.disabled = true;
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (err) {
+    if (err?.code === "auth/popup-blocked" || err?.code === "auth/cancelled-popup-request") {
       try {
-        const adminSnap = await getDoc(doc(db, "admins", user.uid));
-        if (adminSnap.exists()) {
-          return { ok: true, role: adminSnap.data().role || "OPERATOR" };
-        }
-      } catch (err) {
-        return { ok: false, reason: `Admin verification check failed: ${err.message}` };
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      } catch (redirErr) {
+        showAuthError(formatGoogleAuthError(redirErr));
       }
-      return {
-        ok: false,
-        reason: `Account ${user.email || user.uid} is not registered as an EXPART ROOT Administrator.`
-      };
+    } else {
+      showAuthError(formatGoogleAuthError(err));
     }
+  } finally {
+    btnGoogleLogin.disabled = false;
+  }
+});
 
-    async function derivePbkdf2Sha256(password) {
-      const salt = crypto.getRandomValues(new Uint8Array(16));
-      const enc = new TextEncoder();
-      const keyMaterial = await crypto.subtle.importKey(
-        "raw",
-        enc.encode(password),
-        { name: "PBKDF2" },
-        false,
-        ["deriveBits"]
-      );
-      const bits = await crypto.subtle.deriveBits(
-        { name: "PBKDF2", salt, iterations: 10000, hash: "SHA-256" },
-        keyMaterial,
-        256
-      );
-      const toHex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-      return { hashHex: toHex(bits), saltHex: toHex(salt.buffer) };
+async function handleSignOut() {
+  clearAdminSubscriptions();
+  clearSubAdminGateSubscription();
+  currentUser = null;
+  currentRole = null;
+  currentSubAdminProfile = null;
+  selectedDeviceId = null;
+  latestDevices = [];
+  latestUsers = [];
+  latestSubAdmins = [];
+  latestCommands = [];
+  latestNotifications = [];
+  await signOut(auth);
+  showView("auth");
+}
+
+btnLogout.addEventListener("click", handleSignOut);
+btnSubadminGateSignout.addEventListener("click", handleSignOut);
+
+onAuthStateChanged(auth, async (user) => {
+  clearAdminSubscriptions();
+  clearSubAdminGateSubscription();
+  selectedDeviceId = null;
+
+  if (!user) {
+    currentUser = null;
+    currentRole = null;
+    currentSubAdminProfile = null;
+    showView("auth");
+    return;
+  }
+
+  currentUser = user;
+  const normalizedEmail = (user.email || "").trim().toLowerCase();
+
+  if (normalizedEmail === MAIN_ADMIN_EMAIL && user.emailVerified === true) {
+    try {
+      await bootstrapMainAdmin(user);
+      currentRole = "MAIN_ADMIN";
+      currentSubAdminProfile = null;
+      enterMainAdminDashboard(user);
+    } catch (err) {
+      showAuthError(`Main Admin bootstrap failed: ${err.message}`);
+      showView("auth");
     }
+    return;
+  }
 
-    function isDeviceOnline(dev, nowMs) {
-      const ms = dev.lastSeen?.toMillis ? dev.lastSeen.toMillis() : 0;
-      return dev.networkStatus === "ONLINE" && (nowMs - ms) < 5 * 60 * 1000;
-    }
+  if (!user.emailVerified) {
+    await signOut(auth);
+    showAuthError("Your Google account email must be verified before applying as a Sub Admin.");
+    showView("auth");
+    return;
+  }
 
-    function renderDashboard() {
-      const now = Date.now();
-      const onlineCount = devices.filter((d) => isDeviceOnline(d, now)).length;
-      const lockedCount = devices.filter((d) => d.lockStatus === "LOCKED").length;
-
-      el("stat-total").textContent = String(devices.length);
-      el("stat-online").textContent = String(onlineCount);
-      el("stat-offline").textContent = String(Math.max(0, devices.length - onlineCount));
-      el("stat-locked").textContent = String(lockedCount);
-      el("stat-unlocked").textContent = String(Math.max(0, devices.length - lockedCount));
-      el("device-count-badge").textContent = `${devices.length} NODES`;
-
-      const term = searchFilter.trim().toLowerCase();
-      const filtered = term
-        ? devices.filter((d) =>
-            (d.deviceId || "").toLowerCase().includes(term) ||
-            (d.deviceName || "").toLowerCase().includes(term) ||
-            (d.model || "").toLowerCase().includes(term) ||
-            (d.ownerEmail || "").toLowerCase().includes(term)
-          )
-        : devices;
-
-      const list = el("device-list");
-      list.innerHTML = "";
-      if (filtered.length === 0) {
-        list.innerHTML = term
-          ? '<p class="muted">No device matches that ID, model, or email.</p>'
-          : '<p class="muted">No registered devices found yet. Open EXPART ROOT on the phone and tap CONNECT CLOUD to register its Device ID.</p>';
-      } else {
-        filtered.forEach((dev) => {
-          const online = isDeviceOnline(dev, now);
-          const locked = dev.lockStatus === "LOCKED";
-          const item = document.createElement("div");
-          item.className = `device-item ${dev.deviceId === selectedDeviceId ? "selected" : ""}`;
-          item.innerHTML = `
-            <div class="device-top">
-              <span>${escapeHtml(dev.deviceName || dev.model || "Android Device")}</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <span class="mono-pill ${online ? "green" : "amber"}">${online ? "ONLINE" : "OFFLINE"}</span>
-                <span class="mono-pill ${locked ? "red" : ""}">${escapeHtml(dev.lockStatus || "UNLOCKED")}</span>
-              </div>
-            </div>
-            <div class="device-id-row">
-              <span class="mono-pill">ID: ${escapeHtml(dev.deviceId)}</span>
-              ${dev.ownerEmail ? `<span class="mono-pill">${escapeHtml(dev.ownerEmail)}</span>` : ""}
-            </div>
-            <div class="device-meta">
-              ${escapeHtml(dev.manufacturer)} • Android ${escapeHtml(dev.androidVersion)} • Battery ${escapeHtml(dev.batteryPercentage)}% (${escapeHtml(dev.chargingStatus)}) • ${escapeHtml(dev.deviceOwnerStatus)}
-            </div>
-          `;
-          item.onclick = () => {
-            selectedDeviceId = dev.deviceId;
-            renderDashboard();
-          };
-          list.appendChild(item);
-        });
-      }
-
-      renderSelectedDevice();
-      renderDeviceCommands();
-    }
-
-    function renderSelectedDevice() {
-      const dev = devices.find((d) => d.deviceId === selectedDeviceId);
-      const controls = ["cmd-lock", "cmd-unlock", "cmd-req-release", "cmd-confirm-release", "cmd-update-password", "cmd-update-warning", "cmd-update-emergency"];
-      controls.forEach((id) => { el(id).disabled = !dev; });
-
-      if (!dev) {
-        el("selected-device-badge").textContent = "NO DEVICE SELECTED";
-        el("net-panel-badge").textContent = "NO DEVICE SELECTED";
-        el("logs-filter-badge").textContent = "ALL DEVICES";
-        el("net-wifi").textContent = "—";
-        el("net-internet").textContent = "—";
-        el("net-type").textContent = "—";
-        el("net-last-sync").textContent = "—";
-        el("selected-device-details").innerHTML = '<p class="muted">Select a Device ID from the directory or enter a Device ID and click OPEN ID.</p>';
+  // Subscribe live to sub_admins/{uid} so Main Admin approval/deactivation updates the gate or dashboard immediately
+  subAdminGateUnsubscriber = onSnapshot(
+    doc(db, "sub_admins", user.uid),
+    (snap) => {
+      if (!snap.exists()) {
+        clearAdminSubscriptions();
+        currentRole = null;
+        currentSubAdminProfile = null;
+        renderSubAdminRegistrationGate(user, null);
         return;
       }
 
-      el("selected-device-badge").textContent = `ID: ${dev.deviceId}`;
-      el("net-panel-badge").textContent = dev.deviceId;
-      el("logs-filter-badge").textContent = dev.deviceId;
+      const profile = snap.data();
+      currentSubAdminProfile = profile;
 
-      const lastSeenStr = dev.lastSeen?.toDate ? dev.lastSeen.toDate().toLocaleString() : "Pending";
-      el("net-wifi").textContent = dev.wifiStatus || "UNKNOWN";
-      el("net-internet").textContent = dev.networkStatus || "OFFLINE";
-      el("net-type").textContent = dev.connectionType || "NONE";
-      el("net-last-sync").textContent = lastSeenStr;
+      if (profile.approvalStatus === "APPROVED" && profile.accountStatus === "ACTIVE") {
+        if (currentRole !== "SUB_ADMIN") {
+          currentRole = "SUB_ADMIN";
+          enterSubAdminDashboard(user, profile);
+        } else {
+          updateSubAdminBanner(profile);
+        }
+      } else {
+        clearAdminSubscriptions();
+        currentRole = null;
+        renderSubAdminRegistrationGate(user, profile);
+      }
+    },
+    (err) => {
+      showAuthError(`Permission check error: ${err.message}`);
+      showView("auth");
+    }
+  );
+});
 
-      const fields = [
-        ["DEVICE ID", dev.deviceId],
-        ["ACCOUNT EMAIL", dev.ownerEmail || dev.ownerUid],
-        ["MODEL", `${dev.manufacturer || ""} ${dev.model || ""}`.trim()],
-        ["ANDROID", `${dev.androidVersion} (SDK ${dev.sdkVersion})`],
-        ["BATTERY", `${dev.batteryPercentage}% (${dev.chargingStatus})`],
-        ["STORAGE", dev.storageInformation],
-        ["NETWORK", `${dev.networkStatus} (${dev.connectionType || "NONE"})`],
-        ["DEVICE OWNER", dev.deviceOwnerStatus],
-        ["LOCK STATUS", `${dev.lockStatus} (Kiosk: ${dev.kioskStatus || "INACTIVE"})`],
-        ["LAST SEEN", lastSeenStr]
-      ];
-      el("selected-device-details").innerHTML = fields.map(([k, v]) => `
+async function bootstrapMainAdmin(user) {
+  const mainRef = doc(db, "main_admin", user.uid);
+  const snap = await getDoc(mainRef);
+  if (!snap.exists()) {
+    await setDoc(mainRef, {
+      uid: user.uid,
+      email: MAIN_ADMIN_EMAIL,
+      displayName: user.displayName || "Main Admin",
+      role: "MAIN_ADMIN",
+      immutable: true,
+      createdAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp()
+    });
+  } else {
+    await setDoc(
+      mainRef,
+      {
+        uid: user.uid,
+        email: MAIN_ADMIN_EMAIL,
+        role: "MAIN_ADMIN",
+        immutable: true,
+        lastLoginAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+  }
+}
+
+function renderSubAdminRegistrationGate(user, profile) {
+  showView("subadmin_gate");
+  subadminGateEmail.textContent = `${user.email} // UID: ${user.uid}`;
+  applyNameInput.value = applyNameInput.value || user.displayName || (user.email || "").split("@")[0];
+
+  if (!profile) {
+    subadminGateBadge.textContent = "NEW SUB ADMIN APPLICATION";
+    subadminGateTitle.textContent = "APPLY FOR SUB ADMIN ACCESS";
+    subadminGateDesc.textContent =
+      "Any valid Google account can request Sub Admin access. After submission, your account remains Pending until approved by the Main Admin.";
+    subadminApplyForm.classList.remove("hidden");
+    subadminGateStatus.classList.add("hidden");
+  } else if (profile.approvalStatus === "PENDING") {
+    subadminGateBadge.textContent = "APPROVAL PENDING";
+    subadminGateTitle.textContent = "AWAITING MAIN ADMIN APPROVAL";
+    subadminGateDesc.textContent =
+      "Your Sub Admin application has been submitted. Pending accounts do not have administrative permissions until Main Admin approves your request.";
+    subadminApplyForm.classList.add("hidden");
+    subadminGateStatus.textContent = "STATUS: PENDING REVIEW";
+    subadminGateStatus.className = "mono-pill pill-amber";
+    subadminGateStatus.classList.remove("hidden");
+  } else if (profile.approvalStatus === "REJECTED") {
+    subadminGateBadge.textContent = "APPLICATION REJECTED";
+    subadminGateTitle.textContent = "APPLICATION REJECTED";
+    subadminGateDesc.textContent =
+      "The Main Admin rejected your previous Sub Admin application. You may submit an updated request below.";
+    subadminApplyForm.classList.remove("hidden");
+    subadminGateStatus.textContent = "STATUS: REJECTED";
+    subadminGateStatus.className = "mono-pill pill-red";
+    subadminGateStatus.classList.remove("hidden");
+  } else {
+    subadminGateBadge.textContent = "ACCOUNT DEACTIVATED";
+    subadminGateTitle.textContent = "SUB ADMIN ACCESS DEACTIVATED";
+    subadminGateDesc.textContent =
+      "Your Sub Admin account has been deactivated by the Main Admin. Existing device records remain preserved, and your Referral Code cannot accept new devices until reactivated.";
+    subadminApplyForm.classList.add("hidden");
+    subadminGateStatus.textContent = `STATUS: ${profile.accountStatus || "DEACTIVATED"}`;
+    subadminGateStatus.className = "mono-pill pill-red";
+    subadminGateStatus.classList.remove("hidden");
+  }
+}
+
+btnSubmitSubadminApply.addEventListener("click", async () => {
+  if (!currentUser) return;
+  const name = (applyNameInput.value || "").trim().slice(0, 120);
+  const note = (applyNoteInput.value || "Sub Admin registration request").trim().slice(0, 300);
+  if (name.length < 2) {
+    alert("Please enter your full name (at least 2 characters).");
+    return;
+  }
+
+  btnSubmitSubadminApply.disabled = true;
+  try {
+    const uid = currentUser.uid;
+    const email = (currentUser.email || "").trim().toLowerCase();
+    const subRef = doc(db, "sub_admins", uid);
+    const reqRef = doc(db, "approval_requests", uid);
+    const existing = await getDoc(subRef);
+
+    await setDoc(subRef, {
+      subAdminId: uid,
+      name,
+      email,
+      registrationDate: existing.exists() && existing.data().registrationDate ? existing.data().registrationDate : serverTimestamp(),
+      approvalStatus: "PENDING",
+      accountStatus: "PENDING",
+      referralCodeId: "",
+      referralCode: "",
+      groupId: "",
+      connectedUserCount: 0,
+      connectedDeviceCount: 0,
+      lastActivity: serverTimestamp(),
+      approvedBy: "",
+      updatedAt: serverTimestamp()
+    });
+
+    await setDoc(reqRef, {
+      requestId: uid,
+      subAdminId: uid,
+      name,
+      email,
+      status: "PENDING",
+      note,
+      reviewedBy: "",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+  } catch (err) {
+    alert(`Failed to submit Sub Admin application: ${err.message}`);
+  } finally {
+    btnSubmitSubadminApply.disabled = false;
+  }
+});
+
+function enterMainAdminDashboard(user) {
+  showView("admin");
+  adminEmailEl.textContent = user.email;
+  roleBadgeEl.textContent = "MAIN ADMIN";
+  roleBadgeEl.className = "mono-pill pill-green";
+  roleSubtitleEl.textContent = "SINGLE PERMANENT MAIN ADMIN AUTHORITY // l2-fdd35";
+  warningsScopeBadge.textContent = "GLOBAL WARNINGS";
+  settingsSectionTitle.textContent = "GLOBAL LOCK SCREEN CUSTOMIZATION & KIOSK POLICIES";
+
+  mainAdminSubadminsSection.classList.remove("hidden");
+  subadminReferralBanner.classList.add("hidden");
+  groupFilterSelect.classList.remove("hidden");
+
+  subscribeMainAdminRealtime();
+}
+
+function updateSubAdminBanner(profile) {
+  subadminReferralCodeDisplay.textContent = profile.referralCode || "NOT ASSIGNED";
+  subadminGroupMeta.textContent = `Group ID: ${profile.groupId} • Share this REFERRAL CODE with users to connect their devices to your group.`;
+}
+
+function enterSubAdminDashboard(user, profile) {
+  showView("admin");
+  adminEmailEl.textContent = user.email;
+  roleBadgeEl.textContent = "SUB ADMIN (ACTIVE)";
+  roleBadgeEl.className = "mono-pill";
+  roleSubtitleEl.textContent = `GROUP ${profile.groupId} // SCOPED SUB ADMIN WORKSPACE`;
+  warningsScopeBadge.textContent = `GROUP ${profile.groupId}`;
+  settingsSectionTitle.textContent = `GROUP LOCK SCREEN CUSTOMIZATION (${profile.groupId})`;
+
+  mainAdminSubadminsSection.classList.add("hidden");
+  subadminReferralBanner.classList.remove("hidden");
+  groupFilterSelect.classList.add("hidden");
+  updateSubAdminBanner(profile);
+
+  subscribeSubAdminRealtime(user.uid, profile.groupId);
+}
+
+btnCopyReferralCode.addEventListener("click", async () => {
+  const code = (subadminReferralCodeDisplay.textContent || "").trim();
+  if (!code || code === "—" || code === "NOT ASSIGNED") return;
+  try {
+    await navigator.clipboard.writeText(code);
+    btnCopyReferralCode.textContent = "COPIED!";
+    setTimeout(() => {
+      btnCopyReferralCode.textContent = "COPY REFERRAL CODE";
+    }, 1800);
+  } catch (_) {
+    alert(`Referral Code: ${code}`);
+  }
+});
+
+function subscribeMainAdminRealtime() {
+  clearAdminSubscriptions();
+
+  activeUnsubscribers.push(
+    onSnapshot(collection(db, "sub_admins"), (snap) => {
+      latestSubAdmins = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => tsToMillis(b.registrationDate) - tsToMillis(a.registrationDate));
+      renderSubAdmins();
+      renderGroupFilterOptions();
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(collection(db, "users"), (snap) => {
+      latestUsers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderStats();
+      renderDevices();
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(collection(db, "devices"), (snap) => {
+      latestDevices = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => tsToMillis(b.lastSeen) - tsToMillis(a.lastSeen));
+      renderStats();
+      renderGroupFilterOptions();
+      renderDevices();
+      renderSelectedDevice();
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(query(collection(db, "commands"), limit(120)), (snap) => {
+      latestCommands = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => tsToMillis(b.createdAt) - tsToMillis(a.createdAt));
+      renderCommandLifecycle();
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(query(collection(db, "notifications"), limit(100)), (snap) => {
+      latestNotifications = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => tsToMillis(b.updatedAt) - tsToMillis(a.updatedAt));
+      renderNotificationsList();
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(doc(db, "app_settings", "global"), (snap) => {
+      if (snap.exists()) {
+        currentGlobalSettings = { ...DEFAULT_SETTINGS, ...snap.data() };
+        currentSettingsVersion = currentGlobalSettings.settingsVersion || 1;
+        applySettingsToEditor(currentGlobalSettings);
+      } else {
+        applySettingsToEditor(DEFAULT_SETTINGS);
+      }
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(query(collection(db, "security_events"), limit(60)), (snap) => {
+      const items = snap.docs
+        .map((d) => d.data())
+        .sort((a, b) => tsToMillis(b.createdAt) - tsToMillis(a.createdAt));
+      renderSecurityLogs(items);
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(query(collection(db, "device_logs"), limit(60)), (snap) => {
+      const items = snap.docs
+        .map((d) => d.data())
+        .sort((a, b) => tsToMillis(b.createdAt) - tsToMillis(a.createdAt));
+      renderDeviceLogs(items);
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(query(collection(db, "release_requests"), limit(40)), (snap) => {
+      const items = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => tsToMillis(b.createdAt) - tsToMillis(a.createdAt));
+      renderReleaseRequests(items);
+    })
+  );
+}
+
+function subscribeSubAdminRealtime(uid, groupId) {
+  clearAdminSubscriptions();
+
+  const scoped = (colName, maxRows = 120) =>
+    query(
+      collection(db, colName),
+      where("subAdminId", "==", uid),
+      where("groupId", "==", groupId),
+      limit(maxRows)
+    );
+
+  activeUnsubscribers.push(
+    onSnapshot(scoped("users", 200), (snap) => {
+      latestUsers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderStats();
+      renderDevices();
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(scoped("devices", 200), (snap) => {
+      latestDevices = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => tsToMillis(b.lastSeen) - tsToMillis(a.lastSeen));
+      renderStats();
+      renderDevices();
+      renderSelectedDevice();
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(scoped("commands", 100), (snap) => {
+      latestCommands = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => tsToMillis(b.createdAt) - tsToMillis(a.createdAt));
+      renderCommandLifecycle();
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(scoped("notifications", 100), (snap) => {
+      latestNotifications = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => tsToMillis(b.updatedAt) - tsToMillis(a.updatedAt));
+      renderNotificationsList();
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(doc(db, "app_settings", "global"), (snap) => {
+      if (snap.exists()) {
+        currentGlobalSettings = { ...DEFAULT_SETTINGS, ...snap.data() };
+      }
+      if (!currentGroupSettings) {
+        applySettingsToEditor(currentGlobalSettings);
+      }
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(doc(db, "app_settings", `group_${groupId}`), (snap) => {
+      if (snap.exists()) {
+        currentGroupSettings = snap.data();
+        const merged = { ...currentGlobalSettings, ...currentGroupSettings };
+        currentSettingsVersion = merged.settingsVersion || 1;
+        applySettingsToEditor(merged);
+      } else {
+        currentGroupSettings = null;
+        applySettingsToEditor(currentGlobalSettings);
+      }
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(scoped("security_events", 50), (snap) => {
+      const items = snap.docs
+        .map((d) => d.data())
+        .sort((a, b) => tsToMillis(b.createdAt) - tsToMillis(a.createdAt));
+      renderSecurityLogs(items);
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(scoped("device_logs", 50), (snap) => {
+      const items = snap.docs
+        .map((d) => d.data())
+        .sort((a, b) => tsToMillis(b.createdAt) - tsToMillis(a.createdAt));
+      renderDeviceLogs(items);
+    })
+  );
+
+  activeUnsubscribers.push(
+    onSnapshot(scoped("release_requests", 40), (snap) => {
+      const items = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => tsToMillis(b.createdAt) - tsToMillis(a.createdAt));
+      renderReleaseRequests(items);
+    })
+  );
+}
+
+// =========================================================================
+// MAIN ADMIN: SUB ADMIN APPROVAL & REFERRAL CODE TRANSACTIONS
+// =========================================================================
+
+function renderSubAdmins() {
+  subadminCountBadge.textContent = `${latestSubAdmins.length} SUB ADMINS`;
+  if (!latestSubAdmins.length) {
+    subadminListEl.innerHTML = `<p class="muted">No Sub Admin registrations yet. Any Google user can apply from the login screen.</p>`;
+    return;
+  }
+
+  subadminListEl.innerHTML = latestSubAdmins
+    .map((sub) => {
+      const approval = sub.approvalStatus || "PENDING";
+      const status = sub.accountStatus || "PENDING";
+      const pillClass =
+        approval === "APPROVED" && status === "ACTIVE"
+          ? "pill-green"
+          : approval === "PENDING"
+            ? "pill-amber"
+            : "pill-red";
+
+      const groupDevices = latestDevices.filter((d) => d.subAdminId === sub.subAdminId);
+      const groupUsers = latestUsers.filter((u) => u.subAdminId === sub.subAdminId);
+      const userCount = groupUsers.length || sub.connectedUserCount || 0;
+      const deviceCount = groupDevices.length || sub.connectedDeviceCount || 0;
+
+      return `
+        <div class="subadmin-card">
+          <div class="subadmin-head">
+            <div>
+              <strong>${escapeHtml(sub.name || "Unnamed Sub Admin")}</strong>
+              <div class="device-meta">${escapeHtml(sub.email || "")}</div>
+            </div>
+            <span class="mono-pill ${pillClass}">${escapeHtml(approval)} / ${escapeHtml(status)}</span>
+          </div>
+          <div class="device-meta">
+            REFERRAL CODE: <strong style="color:var(--cyan);">${escapeHtml(sub.referralCode || "NOT ASSIGNED")}</strong><br/>
+            GROUP: ${escapeHtml(sub.groupId || "—")} • USERS: ${userCount} • DEVICES: ${deviceCount}<br/>
+            REGISTERED: ${escapeHtml(formatTs(sub.registrationDate))} • LAST ACTIVITY: ${escapeHtml(formatTs(sub.lastActivity))}
+          </div>
+          <div class="subadmin-actions">
+            ${
+              approval !== "APPROVED"
+                ? `<button class="btn btn-green" data-sub-action="APPROVE" data-sub-id="${escapeHtml(sub.subAdminId)}">APPROVE</button>`
+                : ""
+            }
+            ${
+              approval === "PENDING"
+                ? `<button class="btn btn-red" data-sub-action="REJECT" data-sub-id="${escapeHtml(sub.subAdminId)}">REJECT</button>`
+                : ""
+            }
+            ${
+              approval === "APPROVED" && status === "ACTIVE"
+                ? `<button class="btn btn-amber" data-sub-action="DEACTIVATE" data-sub-id="${escapeHtml(sub.subAdminId)}">DEACTIVATE</button>`
+                : ""
+            }
+            ${
+              approval === "APPROVED" && status !== "ACTIVE"
+                ? `<button class="btn btn-green" data-sub-action="REACTIVATE" data-sub-id="${escapeHtml(sub.subAdminId)}">REACTIVATE</button>`
+                : ""
+            }
+            ${
+              approval === "APPROVED" && !sub.referralCode
+                ? `<button class="btn btn-cyan" data-sub-action="GENERATE_REFERRAL_CODE" data-sub-id="${escapeHtml(sub.subAdminId)}">GENERATE REFERRAL CODE</button>`
+                : ""
+            }
+            ${
+              approval === "APPROVED" && sub.referralCode
+                ? `<button class="btn btn-cyan" data-sub-action="REGENERATE_REFERRAL_CODE" data-sub-id="${escapeHtml(sub.subAdminId)}">REGENERATE REFERRAL CODE</button>
+                   <button class="btn btn-outline" data-sub-action="DISABLE_REFERRAL_CODE" data-sub-id="${escapeHtml(sub.subAdminId)}">DISABLE REFERRAL CODE</button>
+                   <button class="btn btn-outline" data-sub-action="REACTIVATE_REFERRAL_CODE" data-sub-id="${escapeHtml(sub.subAdminId)}">REACTIVATE CODE</button>`
+                : ""
+            }
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  subadminListEl.querySelectorAll("button[data-sub-action]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const action = btn.dataset.subAction;
+      const subAdminId = btn.dataset.subId;
+      btn.disabled = true;
+      try {
+        await executeMainAdminSubAdminAction(subAdminId, action);
+      } catch (err) {
+        alert(`Action ${action} failed: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+}
+
+async function executeMainAdminSubAdminAction(subAdminId, action) {
+  if (currentRole !== "MAIN_ADMIN" || !currentUser) {
+    throw new Error("Only the permanent Main Admin can perform this action.");
+  }
+
+  const subRef = doc(db, "sub_admins", subAdminId);
+  const reqRef = doc(db, "approval_requests", subAdminId);
+  let resolvedGroupId = "";
+
+  await runTransaction(db, async (tx) => {
+    const subSnap = await tx.get(subRef);
+    if (!subSnap.exists()) throw new Error("Sub Admin record not found.");
+    const sub = subSnap.data();
+    const groupId = sub.groupId || `grp_${subAdminId}`;
+    resolvedGroupId = groupId;
+    const groupRef = doc(db, "user_groups", groupId);
+    const groupSnap = await tx.get(groupRef);
+    const oldCode = sub.referralCode || "";
+    const oldCodeRef = oldCode ? doc(db, "referral_codes", oldCode) : null;
+    const oldCodeSnap = oldCodeRef ? await tx.get(oldCodeRef) : null;
+
+    if (action === "APPROVE") {
+      let activeCode = oldCode;
+      if (!activeCode || !oldCodeSnap?.exists()) {
+        const allocated = await allocateUniqueReferralCode(tx);
+        activeCode = allocated.code;
+        tx.set(allocated.ref, {
+          codeId: activeCode,
+          code: activeCode,
+          subAdminId,
+          subAdminName: sub.name || "",
+          subAdminEmail: sub.email || "",
+          groupId,
+          status: "ACTIVE",
+          usageCount: 0,
+          createdBy: currentUser.uid,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      } else {
+        tx.update(oldCodeRef, { status: "ACTIVE", updatedAt: serverTimestamp() });
+      }
+
+      if (!groupSnap.exists()) {
+        tx.set(groupRef, {
+          groupId,
+          subAdminId,
+          subAdminName: sub.name || "",
+          subAdminEmail: sub.email || "",
+          referralCode: activeCode,
+          status: "ACTIVE",
+          userCount: sub.connectedUserCount || 0,
+          deviceCount: sub.connectedDeviceCount || 0,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      } else {
+        tx.update(groupRef, { status: "ACTIVE", referralCode: activeCode, updatedAt: serverTimestamp() });
+      }
+
+      tx.update(subRef, {
+        approvalStatus: "APPROVED",
+        accountStatus: "ACTIVE",
+        groupId,
+        referralCodeId: activeCode,
+        referralCode: activeCode,
+        approvedBy: currentUser.uid,
+        approvedAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+
+      tx.set(
+        reqRef,
+        {
+          requestId: subAdminId,
+          subAdminId,
+          status: "APPROVED",
+          reviewedBy: currentUser.uid,
+          reviewedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+    } else if (action === "REJECT") {
+      tx.update(subRef, {
+        approvalStatus: "REJECTED",
+        accountStatus: "DEACTIVATED",
+        updatedAt: serverTimestamp()
+      });
+      if (oldCodeSnap?.exists()) {
+        tx.update(oldCodeRef, { status: "DISABLED", updatedAt: serverTimestamp() });
+      }
+      if (groupSnap.exists()) {
+        tx.update(groupRef, { status: "DEACTIVATED", updatedAt: serverTimestamp() });
+      }
+      tx.set(
+        reqRef,
+        {
+          requestId: subAdminId,
+          subAdminId,
+          status: "REJECTED",
+          reviewedBy: currentUser.uid,
+          reviewedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+    } else if (action === "DEACTIVATE") {
+      tx.update(subRef, {
+        accountStatus: "DEACTIVATED",
+        updatedAt: serverTimestamp()
+      });
+      if (groupSnap.exists()) {
+        tx.update(groupRef, { status: "DEACTIVATED", updatedAt: serverTimestamp() });
+      }
+      if (oldCodeSnap?.exists() && oldCodeSnap.data().status === "ACTIVE") {
+        tx.update(oldCodeRef, { status: "DISABLED", updatedAt: serverTimestamp() });
+      }
+    } else if (action === "ACTIVATE" || action === "REACTIVATE") {
+      if (sub.approvalStatus !== "APPROVED") {
+        throw new Error("Approve the Sub Admin application before activating.");
+      }
+      tx.update(subRef, {
+        accountStatus: "ACTIVE",
+        updatedAt: serverTimestamp()
+      });
+      if (groupSnap.exists()) {
+        tx.update(groupRef, { status: "ACTIVE", updatedAt: serverTimestamp() });
+      }
+      if (oldCodeSnap?.exists() && oldCodeSnap.data().status === "DISABLED") {
+        tx.update(oldCodeRef, { status: "ACTIVE", updatedAt: serverTimestamp() });
+      }
+    } else if (action === "GENERATE_REFERRAL_CODE" || action === "REGENERATE_REFERRAL_CODE") {
+      if (sub.approvalStatus !== "APPROVED") {
+        throw new Error("Sub Admin must be approved before generating a Referral Code.");
+      }
+      if (oldCodeSnap?.exists()) {
+        tx.update(oldCodeRef, { status: "REVOKED", updatedAt: serverTimestamp() });
+      }
+      const allocated = await allocateUniqueReferralCode(tx);
+      tx.set(allocated.ref, {
+        codeId: allocated.code,
+        code: allocated.code,
+        subAdminId,
+        subAdminName: sub.name || "",
+        subAdminEmail: sub.email || "",
+        groupId,
+        status: sub.accountStatus === "ACTIVE" ? "ACTIVE" : "DISABLED",
+        usageCount: 0,
+        createdBy: currentUser.uid,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      tx.update(subRef, {
+        referralCodeId: allocated.code,
+        referralCode: allocated.code,
+        updatedAt: serverTimestamp()
+      });
+      if (groupSnap.exists()) {
+        tx.update(groupRef, { referralCode: allocated.code, updatedAt: serverTimestamp() });
+      }
+    } else if (action === "DISABLE_REFERRAL_CODE") {
+      if (!oldCodeSnap?.exists()) throw new Error("No Referral Code assigned to this Sub Admin.");
+      tx.update(oldCodeRef, { status: "DISABLED", updatedAt: serverTimestamp() });
+    } else if (action === "REACTIVATE_REFERRAL_CODE") {
+      if (sub.approvalStatus !== "APPROVED" || sub.accountStatus !== "ACTIVE") {
+        throw new Error("Sub Admin must be APPROVED and ACTIVE to reactivate Referral Code.");
+      }
+      if (!oldCodeSnap?.exists()) throw new Error("No Referral Code assigned to this Sub Admin.");
+      tx.update(oldCodeRef, { status: "ACTIVE", updatedAt: serverTimestamp() });
+    }
+  });
+
+  await addDoc(collection(db, "security_events"), {
+    ownerUid: subAdminId,
+    deviceId: "MAIN_ADMIN_CONSOLE",
+    subAdminId,
+    groupId: resolvedGroupId,
+    eventType: `SUB_ADMIN_${action}`,
+    severity: action === "DEACTIVATE" || action === "REJECT" ? "HIGH" : "INFO",
+    description: `Main Admin executed ${action} for Sub Admin ${subAdminId}`,
+    actorUid: currentUser.uid,
+    createdAt: serverTimestamp()
+  });
+}
+
+// =========================================================================
+// DEVICES, STATS & FILTERING
+// =========================================================================
+
+function renderStats() {
+  const connectedUsers = latestUsers.filter((u) => u.connectionStatus !== "DISCONNECTED").length;
+  const total = latestDevices.length;
+  const online = latestDevices.filter(isOnlineDevice).length;
+  const locked = latestDevices.filter((d) => d.lockStatus === "LOCKED").length;
+  const unlocked = total - locked;
+
+  statUsers.textContent = connectedUsers;
+  statTotal.textContent = total;
+  statOnline.textContent = online;
+  statLocked.textContent = locked;
+  statUnlocked.textContent = unlocked;
+}
+
+function renderGroupFilterOptions() {
+  if (currentRole !== "MAIN_ADMIN") return;
+  const previous = groupFilterSelect.value || "ALL";
+  const groups = new Map();
+  latestSubAdmins.forEach((s) => {
+    if (s.groupId) {
+      groups.set(s.groupId, `${s.name || s.email} (${s.referralCode || s.groupId})`);
+    }
+  });
+  latestDevices.forEach((d) => {
+    if (d.groupId && !groups.has(d.groupId)) {
+      groups.set(d.groupId, d.subAdminName ? `${d.subAdminName} (${d.groupId})` : d.groupId);
+    }
+  });
+
+  let html = `<option value="ALL">ALL GROUPS</option>`;
+  groups.forEach((label, gid) => {
+    html += `<option value="${escapeHtml(gid)}">${escapeHtml(label)}</option>`;
+  });
+  groupFilterSelect.innerHTML = html;
+  if ([...groups.keys()].includes(previous)) {
+    groupFilterSelect.value = previous;
+  } else {
+    groupFilterSelect.value = "ALL";
+  }
+}
+
+deviceSearchInput.addEventListener("input", renderDevices);
+groupFilterSelect.addEventListener("change", renderDevices);
+
+function renderDevices() {
+  const search = (deviceSearchInput.value || "").trim().toLowerCase();
+  const groupFilter = currentRole === "MAIN_ADMIN" ? groupFilterSelect.value : "ALL";
+
+  const filtered = latestDevices.filter((d) => {
+    if (groupFilter && groupFilter !== "ALL" && d.groupId !== groupFilter) return false;
+    if (!search) return true;
+    const haystack = [
+      d.userName,
+      d.userGmail,
+      d.ownerEmail,
+      d.referralCode,
+      d.subAdminName,
+      d.deviceName,
+      d.model,
+      d.deviceId,
+      d.groupId
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(search);
+  });
+
+  deviceCountBadge.textContent = `${filtered.length} NODES`;
+  if (!filtered.length) {
+    deviceListEl.innerHTML = `<p class="muted">No matching devices found.</p>`;
+    return;
+  }
+
+  deviceListEl.innerHTML = filtered
+    .map((d) => {
+      const online = isOnlineDevice(d);
+      const locked = d.lockStatus === "LOCKED";
+      const conn = d.connectionStatus || "CONNECTED";
+      const selected = d.deviceId === selectedDeviceId ? "selected" : "";
+      return `
+        <div class="device-item ${selected}" data-id="${escapeHtml(d.deviceId)}">
+          <div class="device-top">
+            <span>${escapeHtml(d.userName || d.deviceName || d.deviceId)} (${escapeHtml(d.model || "Android")})</span>
+            <span class="mono-pill ${locked ? "pill-red" : online ? "pill-green" : "pill-amber"}">
+              ${locked ? "LOCKED" : online ? "ONLINE" : conn === "DISCONNECTED" ? "DISCONNECTED" : "OFFLINE"}
+            </span>
+          </div>
+          <div class="device-meta">
+            GMAIL: ${escapeHtml(d.userGmail || d.ownerEmail || "—")} • REFERRAL CODE: ${escapeHtml(d.referralCode || "—")}<br/>
+            SUB ADMIN: ${escapeHtml(d.subAdminName || d.subAdminId || "—")} • GROUP: ${escapeHtml(d.groupId || "—")}<br/>
+            ANDROID: ${escapeHtml(d.androidVersion || "—")} • BATT: ${Number.isFinite(d.batteryPercentage) ? d.batteryPercentage : 0}% • LAST SEEN: ${escapeHtml(formatTs(d.lastSeen))}
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  deviceListEl.querySelectorAll(".device-item").forEach((node) => {
+    node.addEventListener("click", () => {
+      selectedDeviceId = node.dataset.id;
+      renderDevices();
+      renderSelectedDevice();
+      renderCommandLifecycle();
+    });
+  });
+}
+
+function renderSelectedDevice() {
+  const device = latestDevices.find((d) => d.deviceId === selectedDeviceId);
+  const buttons = [
+    cmdLock,
+    cmdUnlock,
+    cmdRefreshSync,
+    cmdReqRelease,
+    cmdConfirmRelease,
+    cmdUpdatePassword,
+    cmdUpdateWarning,
+    cmdUpdateEmergency
+  ];
+
+  if (!device) {
+    selectedDeviceBadge.textContent = "NO DEVICE SELECTED";
+    selectedDeviceDetails.innerHTML = `<p class="muted">Select a device from the list to inspect telemetry, permissions, and dispatch commands.</p>`;
+    buttons.forEach((b) => (b.disabled = true));
+    return;
+  }
+
+  selectedDeviceBadge.textContent = device.deviceId;
+  buttons.forEach((b) => (b.disabled = false));
+
+  const fields = [
+    ["USER NAME", device.userName || "—"],
+    ["USER GMAIL", device.userGmail || device.ownerEmail || "—"],
+    ["REFERRAL CODE", device.referralCode || "—"],
+    ["SUB ADMIN / GROUP", `${device.subAdminName || device.subAdminId || "—"} (${device.groupId || "—"})`],
+    ["CONNECTION", device.connectionStatus || "CONNECTED"],
+    ["LOCK STATE", device.lockStatus || "UNLOCKED"],
+    ["DEVICE ADMIN", device.deviceAdminStatus || "INACTIVE"],
+    ["KIOSK MODE", device.kioskStatus || "INACTIVE"],
+    ["PERMISSIONS", device.permissionStatus || "—"],
+    ["MODEL / OS", `${device.manufacturer || ""} ${device.model || ""} (Android ${device.androidVersion || ""})`],
+    ["BATTERY", `${device.batteryPercentage ?? 0}% (${device.chargingStatus || "UNKNOWN"})`],
+    ["NETWORK / WI-FI", `${device.networkStatus || "—"} / ${device.wifiStatus || "—"}`],
+    ["STORAGE", device.storageInformation || "—"],
+    ["RELEASE APPROVED", device.releaseApproved ? "YES" : "NO"]
+  ];
+
+  selectedDeviceDetails.innerHTML = fields
+    .map(
+      ([k, v]) => `
         <div class="kv-box">
           <div class="kv-key">${escapeHtml(k)}</div>
           <div class="kv-val">${escapeHtml(v)}</div>
         </div>
-      `).join("");
-    }
+      `
+    )
+    .join("");
+}
 
-    function renderDeviceCommands() {
-      const container = el("device-commands-list");
-      if (!selectedDeviceId) {
-        container.innerHTML = '<p class="muted">Select a Device ID to view its live command queue.</p>';
-        return;
-      }
-      const list = recentCommands.filter((c) => c.deviceId === selectedDeviceId);
-      if (list.length === 0) {
-        container.innerHTML = '<p class="muted">No commands dispatched to this Device ID yet.</p>';
-        return;
-      }
-      container.innerHTML = list.slice(0, 10).map((cmd) => {
-        const statusColor = cmd.executionStatus === "EXECUTED" ? "green" : cmd.executionStatus === "PENDING" ? "amber" : "red";
-        const ts = cmd.createdAt?.toDate ? cmd.createdAt.toDate().toLocaleTimeString() : "just now";
-        return `
-          <div class="log-row">
-            <span class="mono-pill ${statusColor}">${escapeHtml(cmd.executionStatus)}</span>
-            <strong>${escapeHtml(cmd.commandType)}</strong> (v${escapeHtml(cmd.commandVersion)}) • ${escapeHtml(ts)}
-          </div>
-        `;
-      }).join("");
-    }
+// =========================================================================
+// COMMAND DISPATCH & LIFECYCLE
+// =========================================================================
 
-    async function dispatchCommand(commandType, extra = {}) {
-      const dev = devices.find((d) => d.deviceId === selectedDeviceId);
-      if (!dev || !currentUser) return;
-      const cmdId = `cmd_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      const nextVersion = Math.max(Number(dev.commandVersion || 0) + 1, Date.now());
-      try {
-        await setDoc(doc(db, "commands", cmdId), {
-          ownerUid: dev.ownerUid,
-          commandId: cmdId,
-          deviceId: dev.deviceId,
-          commandType,
-          payloadText: extra.payloadText || "",
-          passwordHash: extra.passwordHash || "",
-          passwordSalt: extra.passwordSalt || "",
-          authorizedBy: currentUser.uid,
-          commandVersion: nextVersion,
-          verificationStatus: "AUTHORIZED",
-          executionStatus: "PENDING",
-          expiresAtMillis: Date.now() + 24 * 60 * 60 * 1000,
-          createdAt: serverTimestamp()
-        });
-        showFeedback(`Command ${commandType} sent to Device ID ${dev.deviceId}.`, true);
-      } catch (err) {
-        showFeedback(`Failed to send ${commandType}: ${err.message}`, false);
-      }
-    }
+async function dispatchCommand(commandType, extras = {}) {
+  const device = latestDevices.find((d) => d.deviceId === selectedDeviceId);
+  if (!device || !currentUser) return;
 
-    function bindEditorToPreview() {
-      const keys = [
-        "mainHeading", "bengaliMainMessage", "bengaliSecondaryMessage",
-        "passwordLabel", "unlockButtonText", "wifiButtonText",
-        "emergencyCallText", "footerText", "englishSecurityNotice", "emergencyContact"
-      ];
-      keys.forEach((k) => {
-        const input = el(`edit-${k}`);
-        if (input) {
-          input.value = currentSettings[k] ?? DEFAULT_SETTINGS[k];
-          input.oninput = () => updatePreview();
-        }
-      });
-      const boolKeys = [
-        "kioskEnabled", "disableStatusBarInKiosk",
-        "allowWifiPanelInKiosk", "allowEmergencyDialerInKiosk", "autoReLockOnBoot"
-      ];
-      boolKeys.forEach((k) => {
-        const cb = el(`edit-${k}`);
-        if (cb) cb.checked = currentSettings[k] !== false;
-      });
-      updatePreview();
-    }
+  const cmdId = `cmd_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const nextVersion = Math.max((device.commandVersion || 0) + 1, Date.now());
+  const expiresAtMillis = Date.now() + 24 * 60 * 60 * 1000;
 
-    function updatePreview() {
-      const previewKeys = [
-        "mainHeading", "bengaliMainMessage", "bengaliSecondaryMessage",
-        "passwordLabel", "unlockButtonText", "wifiButtonText",
-        "emergencyCallText", "footerText", "englishSecurityNotice"
-      ];
-      previewKeys.forEach((k) => {
-        const target = el(`prev-${k}`);
-        const source = el(`edit-${k}`);
-        if (target && source) target.textContent = source.value;
-      });
-    }
-
-    function readSettingsForm() {
-      return {
-        appTitle: "EXPART ROOT",
-        mainHeading: el("edit-mainHeading").value.trim() || DEFAULT_SETTINGS.mainHeading,
-        bengaliMainMessage: el("edit-bengaliMainMessage").value.trim() || DEFAULT_SETTINGS.bengaliMainMessage,
-        bengaliSecondaryMessage: el("edit-bengaliSecondaryMessage").value.trim() || DEFAULT_SETTINGS.bengaliSecondaryMessage,
-        passwordLabel: el("edit-passwordLabel").value.trim() || DEFAULT_SETTINGS.passwordLabel,
-        unlockButtonText: el("edit-unlockButtonText").value.trim() || DEFAULT_SETTINGS.unlockButtonText,
-        wifiButtonText: el("edit-wifiButtonText").value.trim() || DEFAULT_SETTINGS.wifiButtonText,
-        emergencyCallText: el("edit-emergencyCallText").value.trim() || DEFAULT_SETTINGS.emergencyCallText,
-        englishSecurityNotice: el("edit-englishSecurityNotice").value.trim() || DEFAULT_SETTINGS.englishSecurityNotice,
-        footerText: el("edit-footerText").value.trim() || DEFAULT_SETTINGS.footerText,
-        emergencyContact: el("edit-emergencyContact").value.trim() || "999",
-        themeAccentHex: "#FF1E38",
-        tiktokUsername: "sojib_music",
-        tiktokProfileUrl: "https://www.tiktok.com/@sojib_music",
-        showBrandingInNormalMode: true,
-        kioskEnabled: el("edit-kioskEnabled")?.checked !== false,
-        disableStatusBarInKiosk: el("edit-disableStatusBarInKiosk")?.checked !== false,
-        allowWifiPanelInKiosk: el("edit-allowWifiPanelInKiosk")?.checked !== false,
-        allowEmergencyDialerInKiosk: el("edit-allowEmergencyDialerInKiosk")?.checked !== false,
-        autoReLockOnBoot: el("edit-autoReLockOnBoot")?.checked !== false,
-        settingsVersion: Number(currentSettings.settingsVersion || 0) + 1,
-        updatedAt: serverTimestamp()
-      };
-    }
-
-    function subscribeAll() {
-      clearListeners();
-
-      unsubscribers.push(
-        onSnapshot(collection(db, "devices"), (snap) => {
-          devices = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          if (!selectedDeviceId && devices.length > 0) {
-            selectedDeviceId = devices[0].deviceId;
-          }
-          renderDashboard();
-        }, (err) => {
-          showFeedback(`Device directory sync error: ${err.message}`, false);
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(query(collection(db, "commands"), orderBy("createdAt", "desc"), limit(40)), (snap) => {
-          recentCommands = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderDeviceCommands();
-        }, (err) => {
-          showFeedback(`Command queue sync error: ${err.message}`, false);
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(doc(db, "app_settings", "global"), (snap) => {
-          if (snap.exists()) {
-            currentSettings = { ...DEFAULT_SETTINGS, ...snap.data() };
-          } else {
-            currentSettings = { ...DEFAULT_SETTINGS };
-          }
-          bindEditorToPreview();
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(query(collection(db, "security_events"), orderBy("createdAt", "desc"), limit(30)), (snap) => {
-          const container = el("security-logs-list");
-          if (snap.empty) {
-            container.innerHTML = '<p class="muted">No security events recorded yet.</p>';
-            return;
-          }
-          container.innerHTML = snap.docs.map((d) => {
-            const ev = d.data();
-            return `<div class="log-row">[${escapeHtml(ev.severity)}] ${escapeHtml(ev.eventType)} • ${escapeHtml(ev.deviceId)}<br><span class="muted">${escapeHtml(ev.description)}</span></div>`;
-          }).join("");
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(query(collection(db, "device_logs"), orderBy("createdAt", "desc"), limit(25)), (snap) => {
-          const container = el("device-logs-list");
-          if (snap.empty) {
-            container.innerHTML = '<p class="muted">No device logs recorded yet.</p>';
-            return;
-          }
-          container.innerHTML = snap.docs.map((d) => {
-            const log = d.data();
-            return `<div class="log-row">[LOG] ${escapeHtml(log.eventType)} • ${escapeHtml(log.deviceId)}<br><span class="muted">${escapeHtml(log.message)}</span></div>`;
-          }).join("");
-        })
-      );
-
-      unsubscribers.push(
-        onSnapshot(query(collection(db, "release_requests"), orderBy("createdAt", "desc"), limit(20)), (snap) => {
-          const container = el("release-requests-list");
-          if (snap.empty) {
-            container.innerHTML = '<p class="muted">No pending release requests.</p>';
-            return;
-          }
-          container.innerHTML = snap.docs.map((d) => {
-            const req = d.data();
-            return `<div class="log-row">[${escapeHtml(req.status)}] ${escapeHtml(req.deviceId)} • ${escapeHtml(req.reason)}</div>`;
-          }).join("");
-        })
-      );
-    }
-
-    el("device-search-input").oninput = (e) => {
-      searchFilter = e.target.value;
-      renderDashboard();
-    };
-
-    el("btn-select-by-id").onclick = () => {
-      const targetId = el("device-search-input").value.trim();
-      if (!targetId) return showFeedback("Enter a Device ID (e.g. dev_...) first.");
-      const match = devices.find((d) => d.deviceId.toLowerCase() === targetId.toLowerCase());
-      if (!match) {
-        return showFeedback(`Device ID "${targetId}" is not registered in Firestore yet.`);
-      }
-      selectedDeviceId = match.deviceId;
-      renderDashboard();
-      showFeedback(`Selected Device ID ${match.deviceId}. Ready for Lock/Unlock commands.`, true);
-    };
-
-    el("btn-google-login").onclick = async () => {
-      try {
-        el("auth-error").classList.add("hidden");
-        await signInWithPopup(auth, new GoogleAuthProvider());
-      } catch (err) {
-        showAuthError(err.message);
-      }
-    };
-
-    el("btn-logout").onclick = async () => {
-      clearListeners();
-      await signOut(auth);
-    };
-
-    el("cmd-lock").onclick = () => dispatchCommand("LOCK");
-    el("cmd-unlock").onclick = () => dispatchCommand("UNLOCK");
-    el("cmd-update-warning").onclick = () => {
-      const txt = el("input-warning-msg").value.trim();
-      if (!txt) return showFeedback("Enter a warning message first.");
-      dispatchCommand("UPDATE_WARNING", { payloadText: txt });
-    };
-    el("cmd-update-emergency").onclick = () => {
-      const num = el("input-emergency-contact").value.trim();
-      if (!num) return showFeedback("Enter an emergency phone number first.");
-      dispatchCommand("UPDATE_EMERGENCY_CONTACT", { payloadText: num });
-    };
-    el("cmd-update-password").onclick = async () => {
-      const pwd = el("input-new-password").value;
-      if (pwd.length < 6) return showFeedback("Password must be at least 6 characters.");
-      const { hashHex, saltHex } = await derivePbkdf2Sha256(pwd);
-      await dispatchCommand("UPDATE_PASSWORD", { passwordHash: hashHex, passwordSalt: saltHex });
-      el("input-new-password").value = "";
-    };
-    el("cmd-req-release").onclick = async () => {
-      const dev = devices.find((d) => d.deviceId === selectedDeviceId);
-      if (!dev || !currentUser) return;
-      const reqId = `rel_${Date.now()}`;
-      await setDoc(doc(db, "release_requests", reqId), {
-        ownerUid: dev.ownerUid,
-        deviceId: dev.deviceId,
-        requestedBy: currentUser.uid,
-        status: "REQUESTED",
-        reason: "Admin initiated release request",
-        confirmedBy: "",
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      });
-      showFeedback(`Release request logged for ${dev.deviceId}. Click CONFIRM RELEASE to authorize.`, true);
-    };
-    el("cmd-confirm-release").onclick = async () => {
-      const dev = devices.find((d) => d.deviceId === selectedDeviceId);
-      if (!dev || !currentUser) return;
-      await updateDoc(doc(db, "devices", dev.deviceId), { releaseApproved: true, lastSeen: serverTimestamp() });
-      await dispatchCommand("RELEASE_DEVICE");
-    };
-
-    el("btn-reset-settings").onclick = () => {
-      currentSettings = { ...DEFAULT_SETTINGS };
-      bindEditorToPreview();
-      showFeedback("Reset form to default Bengali & English copy (click PUBLISH TO ALL DEVICES to push).", true);
-    };
-    el("btn-save-settings").onclick = () => {
-      try {
-        localStorage.setItem("expart_draft_settings", JSON.stringify(readSettingsForm()));
-        showFeedback("Draft saved locally in browser.", true);
-      } catch (err) {
-        showFeedback(err.message);
-      }
-    };
-    el("btn-publish-settings").onclick = async () => {
-      try {
-        await setDoc(doc(db, "app_settings", "global"), readSettingsForm());
-        showFeedback("Published Lock Screen, Branding & Kiosk Policies to Firestore.", true);
-      } catch (err) {
-        showFeedback(`Publish failed: ${err.message}`);
-      }
-    };
-
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        currentUser = null;
-        clearListeners();
-        el("admin-shell").classList.add("hidden");
-        el("auth-gate").classList.remove("hidden");
-        return;
-      }
-
-      const authCheck = await verifyAdminAuthorization(user);
-      if (!authCheck.ok) {
-        clearListeners();
-        await signOut(auth);
-        showAuthError(authCheck.reason);
-        return;
-      }
-
-      currentUser = user;
-      resetInactivityTimer();
-      el("auth-error").classList.add("hidden");
-      el("auth-gate").classList.add("hidden");
-      el("admin-shell").classList.remove("hidden");
-      el("admin-email").textContent = user.email || user.uid;
-      el("admin-role-badge").textContent = authCheck.role || "VERIFIED ADMIN";
-      bindEditorToPreview();
-      subscribeAll();
+  try {
+    await setDoc(doc(db, "commands", cmdId), {
+      commandId: cmdId,
+      deviceId: device.deviceId,
+      deviceUid: device.deviceUid || device.ownerUid || `device_${device.deviceId}`,
+      ownerUid: device.ownerUid || device.deviceUid || `device_${device.deviceId}`,
+      subAdminId: device.subAdminId || "",
+      groupId: device.groupId || "",
+      commandType,
+      payloadText: extras.payloadText || "",
+      passwordHash: extras.passwordHash || "",
+      passwordSalt: extras.passwordSalt || "",
+      authorizedBy: currentUser.uid,
+      authorizedRole: currentRole || "ADMIN",
+      commandVersion: nextVersion,
+      verificationStatus: "ADMIN_VERIFIED",
+      executionStatus: "CREATED",
+      failureReason: "",
+      expiresAtMillis,
+      createdAt: serverTimestamp()
     });
+
+    await addDoc(collection(db, "security_events"), {
+      ownerUid: device.ownerUid || device.deviceUid || `device_${device.deviceId}`,
+      deviceId: device.deviceId,
+      subAdminId: device.subAdminId || "",
+      groupId: device.groupId || "",
+      eventType: `COMMAND_${commandType}`,
+      severity: commandType === "LOCK" || commandType === "RELEASE_DEVICE" ? "HIGH" : "INFO",
+      description: `${currentRole} dispatched ${commandType} (v${nextVersion})`,
+      actorUid: currentUser.uid,
+      createdAt: serverTimestamp()
+    });
+
+    showFeedback(`Command ${commandType} created (v${nextVersion}). Live status updates as device receives and executes it.`);
+  } catch (err) {
+    showFeedback(`Failed to dispatch ${commandType}: ${err.message}`, true);
+  }
+}
+
+cmdLock.addEventListener("click", () => dispatchCommand("LOCK"));
+cmdUnlock.addEventListener("click", () => dispatchCommand("UNLOCK"));
+cmdRefreshSync.addEventListener("click", () => dispatchCommand("REFRESH_SYNC"));
+
+cmdReqRelease.addEventListener("click", async () => {
+  const device = latestDevices.find((d) => d.deviceId === selectedDeviceId);
+  if (!device || !currentUser) return;
+  try {
+    await addDoc(collection(db, "release_requests"), {
+      deviceId: device.deviceId,
+      ownerUid: device.ownerUid || device.deviceUid || `device_${device.deviceId}`,
+      subAdminId: device.subAdminId || "",
+      groupId: device.groupId || "",
+      requestedBy: currentUser.uid,
+      status: "REQUESTED",
+      createdAt: serverTimestamp()
+    });
+    showFeedback("Release request logged.");
+  } catch (err) {
+    showFeedback(`Release request failed: ${err.message}`, true);
+  }
+});
+
+cmdConfirmRelease.addEventListener("click", async () => {
+  const device = latestDevices.find((d) => d.deviceId === selectedDeviceId);
+  if (!device || !currentUser) return;
+  try {
+    await updateDoc(doc(db, "devices", device.deviceId), {
+      releaseApproved: true,
+      lastSeen: serverTimestamp()
+    });
+    await dispatchCommand("RELEASE_DEVICE");
+  } catch (err) {
+    showFeedback(`Confirm release failed: ${err.message}`, true);
+  }
+});
+
+cmdUpdatePassword.addEventListener("click", async () => {
+  const pw = (inputNewPassword.value || "").trim();
+  if (pw.length < 6) {
+    showFeedback("Admin password must be at least 6 characters.", true);
+    return;
+  }
+  const { hashHex, saltHex } = await hashPasswordPbkdf2Hex(pw);
+  await dispatchCommand("UPDATE_PASSWORD", {
+    passwordHash: hashHex,
+    passwordSalt: saltHex
+  });
+  inputNewPassword.value = "";
+});
+
+cmdUpdateWarning.addEventListener("click", async () => {
+  const msg = (inputWarningMsg.value || "").trim();
+  if (!msg) {
+    showFeedback("Enter a warning message first.", true);
+    return;
+  }
+  await dispatchCommand("UPDATE_WARNING", { payloadText: msg });
+});
+
+cmdUpdateEmergency.addEventListener("click", async () => {
+  const num = (inputEmergencyContact.value || "").trim();
+  if (!num) {
+    showFeedback("Enter an emergency contact number.", true);
+    return;
+  }
+  await dispatchCommand("UPDATE_EMERGENCY_CONTACT", { payloadText: num });
+});
+
+function renderCommandLifecycle() {
+  const filtered = selectedDeviceId
+    ? latestCommands.filter((c) => c.deviceId === selectedDeviceId)
+    : latestCommands;
+  if (!filtered.length) {
+    commandLifecycleList.innerHTML = `<p class="muted">No commands dispatched yet.</p>`;
+    return;
+  }
+
+  commandLifecycleList.innerHTML = filtered
+    .slice(0, 25)
+    .map((c) => {
+      const status = c.executionStatus || "CREATED";
+      const pill =
+        status === "EXECUTED"
+          ? "pill-green"
+          : status === "FAILED" || status.startsWith("REJECTED")
+            ? "pill-red"
+            : "pill-amber";
+      return `
+        <div class="log-row">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${escapeHtml(c.commandType)} // ${escapeHtml(c.deviceId)}</strong>
+            <span class="mono-pill ${pill}">${escapeHtml(status)}</span>
+          </div>
+          <div class="device-meta">
+            VER: v${escapeHtml(c.commandVersion)} • CREATED: ${escapeHtml(formatTs(c.createdAt))}
+            ${c.failureReason ? ` • REASON: ${escapeHtml(c.failureReason)}` : ""}
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+// =========================================================================
+// WARNING MESSAGES & NOTIFICATIONS
+// =========================================================================
+
+function clearNotificationForm() {
+  notifEditId.value = "";
+  notifTitle.value = "";
+  notifSeverity.value = "WARNING";
+  notifContent.value = "";
+  notifExpiry.value = "";
+  notifStatus.value = "PUBLISHED";
+}
+
+btnClearNotif.addEventListener("click", clearNotificationForm);
+
+btnSaveNotif.addEventListener("click", async () => {
+  if (!currentUser) return;
+  const title = (notifTitle.value || "").trim().slice(0, 120);
+  const content = (notifContent.value || "").trim().slice(0, 1000);
+  const severity = notifSeverity.value || "WARNING";
+  const status = notifStatus.value || "PUBLISHED";
+  const expiryVal = notifExpiry.value ? new Date(notifExpiry.value).getTime() : 0;
+  const expiresAtMillis = Number.isFinite(expiryVal) && expiryVal > 0 ? expiryVal : 0;
+
+  if (!title || !content) {
+    alert("Warning Title and Warning Content are required.");
+    return;
+  }
+
+  const isMain = currentRole === "MAIN_ADMIN";
+  const scope = isMain ? "GLOBAL" : "GROUP";
+  const groupId = isMain ? "GLOBAL" : currentSubAdminProfile.groupId;
+  const subAdminId = currentUser.uid;
+  const id = (notifEditId.value || "").trim() || `notif_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+  btnSaveNotif.disabled = true;
+  try {
+    const existingSnap = await getDoc(doc(db, "notifications", id));
+    const nextVer = existingSnap.exists() ? (existingSnap.data().version || 1) + 1 : 1;
+
+    await setDoc(
+      doc(db, "notifications", id),
+      {
+        notificationId: id,
+        scope,
+        groupId,
+        subAdminId,
+        title,
+        content,
+        severity,
+        status,
+        expiresAtMillis,
+        createdBy: currentUser.uid,
+        createdByRole: currentRole,
+        version: nextVer,
+        createdAt: existingSnap.exists() && existingSnap.data().createdAt ? existingSnap.data().createdAt : serverTimestamp(),
+        updatedAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+    clearNotificationForm();
+  } catch (err) {
+    alert(`Failed to save warning: ${err.message}`);
+  } finally {
+    btnSaveNotif.disabled = false;
+  }
+});
+
+function renderNotificationsList() {
+  if (!latestNotifications.length) {
+    notificationsListEl.innerHTML = `<p class="muted">No warning messages created yet.</p>`;
+    return;
+  }
+
+  notificationsListEl.innerHTML = latestNotifications
+    .map((n) => {
+      const status = n.status || "PUBLISHED";
+      const pill = status === "PUBLISHED" ? "pill-green" : status === "DISABLED" ? "pill-red" : "pill-amber";
+      const expText = n.expiresAtMillis ? `EXPIRES: ${new Date(n.expiresAtMillis).toLocaleString()}` : "NO EXPIRATION";
+      return `
+        <div class="log-row">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>[${escapeHtml(n.severity || "WARNING")}] ${escapeHtml(n.title || "")}</strong>
+            <span class="mono-pill ${pill}">${escapeHtml(status)} • ${escapeHtml(n.scope || "GROUP")}</span>
+          </div>
+          <div style="margin:6px 0;color:var(--text);">${escapeHtml(n.content || "")}</div>
+          <div class="device-meta">${escapeHtml(expText)} • VER: ${escapeHtml(n.version || 1)}</div>
+          <div class="header-actions" style="margin-top:8px;">
+            <button class="btn btn-outline" data-notif-edit="${escapeHtml(n.notificationId)}">EDIT</button>
+            ${
+              status !== "PUBLISHED"
+                ? `<button class="btn btn-green" data-notif-status="PUBLISHED" data-notif-id="${escapeHtml(n.notificationId)}">PUBLISH</button>`
+                : `<button class="btn btn-amber" data-notif-status="DISABLED" data-notif-id="${escapeHtml(n.notificationId)}">DISABLE</button>`
+            }
+            ${
+              status !== "ARCHIVED"
+                ? `<button class="btn btn-outline" data-notif-status="ARCHIVED" data-notif-id="${escapeHtml(n.notificationId)}">ARCHIVE</button>`
+                : ""
+            }
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  notificationsListEl.querySelectorAll("button[data-notif-edit]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const n = latestNotifications.find((item) => item.notificationId === btn.dataset.notifEdit);
+      if (!n) return;
+      notifEditId.value = n.notificationId;
+      notifTitle.value = n.title || "";
+      notifSeverity.value = n.severity || "WARNING";
+      notifContent.value = n.content || "";
+      notifStatus.value = n.status || "PUBLISHED";
+      if (n.expiresAtMillis) {
+        const dt = new Date(n.expiresAtMillis);
+        const pad = (x) => String(x).padStart(2, "0");
+        notifExpiry.value = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+      } else {
+        notifExpiry.value = "";
+      }
+    });
+  });
+
+  notificationsListEl.querySelectorAll("button[data-notif-status]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.notifId;
+      const nextStatus = btn.dataset.notifStatus;
+      try {
+        await updateDoc(doc(db, "notifications", id), {
+          status: nextStatus,
+          updatedAt: serverTimestamp()
+        });
+      } catch (err) {
+        alert(`Failed to update warning status: ${err.message}`);
+      }
+    });
+  });
+}
+
+// =========================================================================
+// LOCK SCREEN CUSTOMIZATION & POLICIES (NON-EDITABLE TIKTOK BRANDING)
+// =========================================================================
+
+function applySettingsToEditor(settings) {
+  SETTING_FIELD_IDS.forEach((key) => {
+    const input = document.getElementById(`edit-${key}`);
+    if (input) input.value = settings[key] ?? DEFAULT_SETTINGS[key];
+  });
+  KIOSK_CHECKBOX_IDS.forEach((key) => {
+    const cb = document.getElementById(`edit-${key}`);
+    if (cb) cb.checked = settings[key] !== false;
+  });
+  updateLivePreview();
+}
+
+function updateLivePreview() {
+  SETTING_FIELD_IDS.forEach((key) => {
+    const input = document.getElementById(`edit-${key}`);
+    const preview = document.getElementById(`prev-${key}`);
+    if (input && preview) {
+      preview.textContent = input.value || DEFAULT_SETTINGS[key];
+    }
+  });
+}
+
+SETTING_FIELD_IDS.forEach((key) => {
+  const input = document.getElementById(`edit-${key}`);
+  if (input) input.addEventListener("input", updateLivePreview);
+});
+
+btnResetSettings.addEventListener("click", () => {
+  applySettingsToEditor(DEFAULT_SETTINGS);
+});
+
+btnPublishSettings.addEventListener("click", async () => {
+  if (!currentUser) return;
+  const baseSettings =
+    currentRole === "MAIN_ADMIN"
+      ? currentGlobalSettings
+      : { ...currentGlobalSettings, ...(currentGroupSettings || {}) };
+
+  const payload = {
+    ...DEFAULT_SETTINGS,
+    ...baseSettings,
+    tiktokUsername: LOCKED_TIKTOK_USERNAME,
+    tiktokProfileUrl: LOCKED_TIKTOK_URL,
+    showBrandingInNormalMode: true,
+    settingsVersion: (currentSettingsVersion || 1) + 1,
+    updatedAt: serverTimestamp()
+  };
+
+  SETTING_FIELD_IDS.forEach((key) => {
+    const val = (document.getElementById(`edit-${key}`).value || "").trim();
+    payload[key] = val || DEFAULT_SETTINGS[key];
+  });
+  KIOSK_CHECKBOX_IDS.forEach((key) => {
+    payload[key] = Boolean(document.getElementById(`edit-${key}`).checked);
+  });
+
+  const targetDocId =
+    currentRole === "MAIN_ADMIN"
+      ? "global"
+      : `group_${currentSubAdminProfile.groupId}`;
+
+  if (currentRole === "SUB_ADMIN") {
+    payload.groupId = currentSubAdminProfile.groupId;
+    payload.subAdminId = currentUser.uid;
+  }
+
+  btnPublishSettings.disabled = true;
+  try {
+    await setDoc(doc(db, "app_settings", targetDocId), payload, { merge: true });
+    alert(`Policy changes published (v${payload.settingsVersion}) with locked developer branding (@${LOCKED_TIKTOK_USERNAME}).`);
+  } catch (err) {
+    alert(`Failed to publish policies: ${err.message}`);
+  } finally {
+    btnPublishSettings.disabled = false;
+  }
+});
+
+// =========================================================================
+// LOGS & RELEASE REQUESTS RENDERERS
+// =========================================================================
+
+function renderSecurityLogs(items) {
+  if (!items.length) {
+    securityLogsList.innerHTML = `<p class="muted">No security events recorded yet.</p>`;
+    return;
+  }
+  securityLogsList.innerHTML = items
+    .map(
+      (ev) => `
+      <div class="log-row">
+        <div><strong>[${escapeHtml(ev.severity || "INFO")}] ${escapeHtml(ev.eventType || "EVENT")}</strong></div>
+        <div>${escapeHtml(ev.description || "")}</div>
+        <div class="device-meta">${escapeHtml(ev.deviceId || "—")} • ${escapeHtml(formatTs(ev.createdAt))}</div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function renderDeviceLogs(items) {
+  if (!items.length) {
+    deviceLogsList.innerHTML = `<p class="muted">No device logs recorded yet.</p>`;
+    return;
+  }
+  deviceLogsList.innerHTML = items
+    .map(
+      (lg) => `
+      <div class="log-row">
+        <div><strong>${escapeHtml(lg.eventType || "LOG")}</strong> — ${escapeHtml(lg.deviceId || "—")}</div>
+        <div>${escapeHtml(lg.message || "")}</div>
+        <div class="device-meta">${escapeHtml(formatTs(lg.createdAt))}</div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function renderReleaseRequests(items) {
+  if (!items.length) {
+    releaseRequestsList.innerHTML = `<p class="muted">No pending release requests.</p>`;
+    return;
+  }
+  releaseRequestsList.innerHTML = items
+    .map(
+      (rr) => `
+      <div class="log-row">
+        <div><strong>RELEASE: ${escapeHtml(rr.status || "REQUESTED")}</strong> — ${escapeHtml(rr.deviceId || "—")}</div>
+        <div class="device-meta">Requested at ${escapeHtml(formatTs(rr.createdAt))}</div>
+      </div>
+    `
+    )
+    .join("");
+}
+
   </script>
 </body>
 </html>
