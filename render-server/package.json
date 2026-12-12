@@ -1,0 +1,17 @@
+{
+  "name": "expart-root-backend",
+  "version": "2.0.0",
+  "description": "EXPART ROOT Trusted Backend Server (Render / Node.js) for Main Admin, Sub Admin, Referral Codes, Multi-Device Registration, and Web Console",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.0.0"
+  }
+}
