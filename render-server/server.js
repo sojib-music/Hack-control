@@ -55,6 +55,7 @@ app.get(["/", "/admin", "/admin.html"], (_req, res) => {
     path.resolve(__dirname, "../WEB_ADMIN_DOWNLOAD/admin.html"),
     path.resolve(__dirname, "../web-admin/admin.html"),
     path.resolve(__dirname, "./public/admin.html"),
+    path.resolve(__dirname, "../index.html"),
   ];
   const found = candidates.find((p) => fs.existsSync(p));
   if (found) {
