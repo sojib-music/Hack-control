@@ -231,8 +231,17 @@
       flex-wrap: wrap;
     }
 
-    .stack { display: flex; flex-direction: column; gap: 12px; }
-    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
     .two-col {
       display: grid;
@@ -265,7 +274,11 @@
       border-color: var(--neon-red);
     }
 
-    .input-sm { width: auto; min-width: 180px; }
+    .input-sm {
+      width: auto;
+      min-width: 180px;
+    }
+
     .textarea { resize: vertical; }
 
     .btn {
@@ -283,6 +296,7 @@
 
     .btn:hover { opacity: 0.92; }
     .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-full { width: 100%; }
     .btn-sm { padding: 8px 12px; font-size: 11px; }
     .btn-red { background: var(--neon-red); }
@@ -345,21 +359,12 @@
     .text-amber { color: var(--amber); }
 
     .device-item,
-    .log-item {
+    .log-item,
+    .sub-admin-item {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
-    }
-
-    .device-item.selectable {
-      cursor: pointer;
-      transition: border-color 0.15s ease;
-    }
-
-    .device-item.selectable:hover,
-    .device-item.selected-device {
-      border-color: var(--neon-red);
     }
 
     .device-head {
@@ -368,14 +373,6 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .device-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
     }
 
     .kv-grid {
@@ -447,47 +444,12 @@
 
     .prev-field-wrap { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px; }
     .prev-pwd-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--slate); }
-    .prev-input {
-      background: var(--bg-card);
-      border: 1px solid var(--border-bright);
-      border-radius: 8px;
-      padding: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--dim);
-    }
-
-    .prev-unlock-btn {
-      background: var(--neon-red);
-      border-radius: 8px;
-      padding: 12px;
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
+    .prev-input { background: var(--bg-card); border: 1px solid var(--border-bright); border-radius: 8px; padding: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--dim); }
+    .prev-unlock-btn { background: var(--neon-red); border-radius: 8px; padding: 12px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }
     .prev-actions { display: flex; gap: 8px; width: 100%; }
-
-    .prev-action-btn {
-      flex: 1;
-      border: 1px solid var(--border-bright);
-      border-radius: 8px;
-      padding: 9px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
+    .prev-action-btn { flex: 1; border: 1px solid var(--border-bright); border-radius: 8px; padding: 9px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; }
     .prev-action-btn.danger { border-color: var(--neon-red); color: var(--neon-red-glow); }
-
-    .prev-footer {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: var(--dim);
-      letter-spacing: 1px;
-      margin-top: 4px;
-    }
+    .prev-footer { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--dim); letter-spacing: 1px; margin-top: 4px; }
 
     .alert-box,
     .toast-banner,
@@ -509,31 +471,13 @@
     .status-warning { background: #241900; border-color: var(--amber); color: var(--amber); }
     .status-error { background: #26080e; border-color: var(--neon-red); color: var(--neon-red-glow); }
 
-    .cmd-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--slate);
-      line-height: 1.5;
-      word-break: break-word;
-    }
-
+    .cmd-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--slate); line-height: 1.5; word-break: break-word; }
     .cmd-trail { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 6px; }
-
-    .cmd-step {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      padding: 3px 7px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      color: var(--dim);
-      background: var(--bg-black);
-    }
-
+    .cmd-step { font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 4px; border: 1px solid var(--border); color: var(--dim); background: var(--bg-black); }
     .cmd-step.done { border-color: #0b472b; color: var(--emerald); background: #072416; }
     .cmd-step.active { border-color: #0e4352; color: var(--cyan); background: #071e26; }
     .cmd-step.warn { border-color: #4d3500; color: var(--amber); background: #241900; }
     .cmd-step.fail { border-color: var(--crimson-dark); color: var(--neon-red-glow); background: #26080e; }
-
     .muted-note { font-size: 11px; color: var(--slate); line-height: 1.5; margin-top: 14px; }
 
     .auth-loading-box {
@@ -548,6 +492,10 @@
       font-size: 12px;
       color: var(--cyan);
     }
+
+    .device-item.selectable { cursor: pointer; transition: border-color 0.15s ease; }
+    .device-item.selectable:hover, .device-item.selected-device { border-color: var(--neon-red); }
+    .device-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .lock-tracker {
       margin-top: 12px;
@@ -566,48 +514,40 @@
       flex-wrap: wrap;
     }
 
-    .lock-tracker-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--white);
-    }
-
-    .lock-steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 8px;
-    }
-
-    .lock-step-box {
-      border: 1px solid var(--border);
-      background: var(--bg-black);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: var(--dim);
-    }
-
-    .lock-step-box strong {
-      display: block;
-      font-size: 11px;
-      margin-bottom: 3px;
-    }
-
+    .lock-tracker-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--white); }
+    .lock-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+    .lock-step-box { border: 1px solid var(--border); background: var(--bg-black); border-radius: 8px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--dim); }
+    .lock-step-box strong { display: block; font-size: 11px; margin-bottom: 3px; }
     .lock-step-box.done { border-color: #0b472b; background: #072416; color: var(--emerald); }
     .lock-step-box.active { border-color: #0e4352; background: #071e26; color: var(--cyan); }
     .lock-step-box.warn { border-color: #4d3500; background: #241900; color: var(--amber); }
     .lock-step-box.fail { border-color: var(--crimson-dark); background: #26080e; color: var(--neon-red-glow); }
+    .lock-tracker-result { margin-top: 10px; padding: 9px 11px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
 
-    .lock-tracker-result {
-      margin-top: 10px;
-      padding: 9px 11px;
-      border-radius: 8px;
+    .password-wrap { position: relative; display: flex; align-items: center; }
+    .password-wrap .input { padding-right: 68px; }
+    .toggle-pass-btn {
+      position: absolute;
+      right: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-bright);
+      border-radius: 6px;
+      color: var(--slate);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
+      padding: 5px 8px;
+      cursor: pointer;
     }
+    .toggle-pass-btn:hover { color: var(--white); border-color: var(--cyan); }
+    .auth-actions-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .btn-link { background: none; border: none; padding: 4px 0; color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 11px; cursor: pointer; text-decoration: underline; }
+    .btn-link:hover { color: var(--white); }
+    .auth-err-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .auth-err-msg { font-size: 12px; color: var(--white); word-break: break-word; }
+    .auth-err-fix { margin-top: 6px; font-size: 11px; color: var(--amber); }
+    .diag-box { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--bg-black); border: 1px solid var(--border-bright); font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--slate); line-height: 1.5; word-break: break-all; }
+    .admin-row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -622,24 +562,31 @@
 
       <div id="auth-loading" class="auth-loading-box">
         <span class="pulse-dot online"></span>
-        <span>RESTORING PERSISTENT ADMIN SESSION...</span>
+        <span id="auth-loading-text">RESTORING PERSISTENT ADMIN SESSION...</span>
       </div>
 
       <div id="auth-form-container" class="hidden">
-        <button id="google-login-btn" class="btn btn-red btn-full">SIGN IN WITH GOOGLE (ADMIN)</button>
+        <button id="google-login-btn" type="button" class="btn btn-red btn-full">SIGN IN WITH GOOGLE (ADMIN)</button>
 
         <div class="divider"><span>OR ADMIN EMAIL SIGN-IN</span></div>
 
-        <form id="email-login-form" class="stack">
+        <form id="email-login-form" class="stack" novalidate>
           <label class="field-label">ADMIN EMAIL
             <input type="email" id="login-email" class="input" required placeholder="admin@domain.com" autocomplete="username" />
           </label>
           <label class="field-label">PASSWORD
-            <input type="password" id="login-password" class="input" required placeholder="••••••••" autocomplete="current-password" />
+            <div class="password-wrap">
+              <input type="password" id="login-password" class="input" required placeholder="••••••••" autocomplete="current-password" />
+              <button type="button" id="toggle-password-btn" class="toggle-pass-btn" aria-label="Toggle password visibility">SHOW</button>
+            </div>
           </label>
-          <button type="submit" class="btn btn-outline btn-full">AUTHENTICATE</button>
+          <button type="submit" id="email-login-submit" class="btn btn-outline btn-full">AUTHENTICATE</button>
+          <div class="auth-actions-row">
+            <button type="button" id="reset-password-btn" class="btn-link">SEND PASSWORD RESET EMAIL</button>
+            <button type="button" id="request-access-btn" class="btn-link">REQUEST SUB-ADMIN ACCESS</button>
+          </div>
         </form>
-        <p class="muted-note">Role-based verification checks Firestore <code>admins/</code> or verified owner account. Persistent login stays active across page reloads until logout or 30m inactivity.</p>
+        <p class="muted-note">UID-verified authorization checks Firestore <code>main_admin/</code> and <code>sub_admins/</code>. Persistent login stays active across reloads until logout or 30m inactivity.</p>
       </div>
     </div>
   </section>
@@ -653,6 +600,7 @@
       </div>
       <div class="topbar-right">
         <span id="session-timer" class="badge badge-cyan">SESSION: 30:00</span>
+        <span id="admin-role-badge" class="badge badge-emerald">ROLE</span>
         <span id="admin-identity" class="badge badge-muted">ADMIN</span>
         <button id="logout-btn" class="btn btn-outline btn-sm">SECURE LOGOUT</button>
       </div>
@@ -664,6 +612,7 @@
       <button class="tab-btn" data-tab="customization">C. LOCK CUSTOMIZATION</button>
       <button class="tab-btn" data-tab="network">D. NETWORK</button>
       <button class="tab-btn" data-tab="logs">E. SECURITY LOGS</button>
+      <button class="tab-btn" data-tab="access">F. ADMIN &amp; ACCESS</button>
     </nav>
 
     <div id="toast-banner" class="toast-banner hidden"></div>
@@ -887,6 +836,58 @@
           <div id="logs-container" class="stack-sm"></div>
         </div>
       </section>
+
+      <!-- TAB F: ADMIN ACCESS, SUB-ADMINS, APPROVALS & ECOSYSTEM -->
+      <section id="tab-access" class="tab-panel">
+        <div class="split-grid">
+          <div class="card">
+            <h2 class="card-title">VERIFIED ADMIN SESSION &amp; DIAGNOSTICS</h2>
+            <div id="verified-session-card" class="stack-sm"></div>
+            <hr class="sep" />
+            <h3 class="sub-title" style="margin-bottom: 10px;">FIRESTORE COLLECTION HEALTH</h3>
+            <div id="collection-health-list" class="stack-sm"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">SUB-ADMIN MANAGEMENT (main_admin ONLY)</h2>
+            <div id="sub-admin-role-notice" class="inline-status status-warning hidden" style="margin-top:0; margin-bottom:12px;"></div>
+            <form id="add-sub-admin-form" class="stack">
+              <label class="field-label">FIREBASE AUTH UID
+                <input type="text" id="sub-admin-uid-input" class="input" required placeholder="Exact Firebase Auth UID" />
+              </label>
+              <div class="two-col">
+                <label class="field-label">SUB-ADMIN EMAIL
+                  <input type="email" id="sub-admin-email-input" class="input" required placeholder="subadmin@domain.com" />
+                </label>
+                <label class="field-label">DISPLAY NAME
+                  <input type="text" id="sub-admin-name-input" class="input" placeholder="Operator Name" />
+                </label>
+              </div>
+              <label class="field-label">INITIAL STATUS
+                <select id="sub-admin-status-select" class="input">
+                  <option value="ACTIVE">ACTIVE (APPROVED)</option>
+                  <option value="PENDING">PENDING APPROVAL</option>
+                </select>
+              </label>
+              <button type="submit" id="add-sub-admin-btn" class="btn btn-red">REGISTER / UPDATE SUB-ADMIN</button>
+            </form>
+            <hr class="sep" />
+            <div id="sub-admins-list" class="stack-sm"></div>
+          </div>
+        </div>
+
+        <div class="split-grid" style="margin-top: 18px;">
+          <div class="card">
+            <h2 class="card-title">APPROVAL REQUESTS (approval_requests)</h2>
+            <div id="approval-requests-list" class="stack-sm"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">USERS, GROUPS &amp; REFERRAL OVERVIEW</h2>
+            <div id="ecosystem-summary-list" class="stack-sm"></div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -898,7 +899,11 @@
       browserLocalPersistence,
       GoogleAuthProvider,
       signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      fetchSignInMethodsForEmail,
       signOut,
       onAuthStateChanged,
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -910,15 +915,17 @@
       setDoc,
       addDoc,
       updateDoc,
+      deleteDoc,
       getDoc,
+      getDocs,
       query,
+      where,
       orderBy,
       limit,
       serverTimestamp,
       Timestamp,
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // Firebase configuration for EXPART ROOT Control Center (Project: l2-fdd35)
     const firebaseConfig = {
       apiKey: "AIzaSyA_6AdDfUByScz2Jrwz2rBaj6uzpLrGcWg",
       authDomain: "l2-fdd35.firebaseapp.com",
@@ -957,6 +964,7 @@
     const OFFLINE_STALE_MS = 180 * 1000;
     const STORAGE_TAB_KEY = "expart_active_tab";
     const STORAGE_DEVICE_KEY = "expart_selected_device";
+    const STORAGE_PENDING_REQUEST_KEY = "expart_pending_access_request";
 
     let lastActivityAt = Date.now();
     let sessionInterval = null;
@@ -967,13 +975,23 @@
     let cachedSecurityEvents = [];
     let cachedDeviceLogs = [];
     let cachedReleaseRequests = [];
+    let cachedSubAdmins = [];
+    let cachedApprovalRequests = [];
+    let cachedUsers = [];
+    let cachedUserGroups = [];
+    let cachedReferralCodes = [];
+    let cachedCredentialsCount = 0;
+
+    let currentAdminSession = null;
     let currentAdminActor = "";
     let lastCommandDispatchLock = false;
+    let suppressNextNullAuthClear = false;
     const knownCommandStatuses = new Map();
+    const collectionHealth = new Map();
 
-    // Elements
     const authScreen = document.getElementById("auth-screen");
     const authLoading = document.getElementById("auth-loading");
+    const authLoadingText = document.getElementById("auth-loading-text");
     const authFormContainer = document.getElementById("auth-form-container");
     const adminShell = document.getElementById("admin-shell");
     const authError = document.getElementById("auth-error");
@@ -982,6 +1000,7 @@
     const commandInlineStatus = document.getElementById("command-inline-status");
     const sessionTimerEl = document.getElementById("session-timer");
     const adminIdentityEl = document.getElementById("admin-identity");
+    const adminRoleBadgeEl = document.getElementById("admin-role-badge");
 
     function applyStatusClasses(el, tone) {
       el.classList.remove("status-info", "status-success", "status-warning", "status-error");
@@ -995,7 +1014,7 @@
       toastBanner.textContent = msg;
       applyStatusClasses(toastBanner, tone);
       toastBanner.classList.remove("hidden");
-      setTimeout(() => toastBanner.classList.add("hidden"), 5500);
+      setTimeout(() => toastBanner.classList.add("hidden"), 6000);
     }
 
     function showInlineCommandStatus(msg, tone = "info") {
@@ -1005,13 +1024,135 @@
       commandInlineStatus.classList.remove("hidden");
     }
 
-    function showAuthError(msg) {
-      authError.textContent = msg;
+    function showAuthError(payload) {
+      const info = typeof payload === "string"
+        ? { category: "AUTH ERROR", message: payload, fix: "", tone: "error", diag: null }
+        : payload;
+
+      authError.replaceChildren();
+      applyStatusClasses(authError, info.tone || "error");
+
+      const head = document.createElement("div");
+      head.className = "auth-err-head";
+
+      const catBadge = document.createElement("span");
+      catBadge.className = info.tone === "success"
+        ? "badge badge-emerald"
+        : info.tone === "warning"
+          ? "badge badge-amber"
+          : "badge badge-red";
+      catBadge.textContent = info.category || "AUTHENTICATION ERROR";
+      head.appendChild(catBadge);
+
+      if (info.code) {
+        const codeBadge = document.createElement("span");
+        codeBadge.className = "badge badge-muted";
+        codeBadge.textContent = info.code;
+        head.appendChild(codeBadge);
+      }
+
+      const msgEl = document.createElement("div");
+      msgEl.className = "auth-err-msg";
+      msgEl.textContent = info.message || "Authentication failed.";
+
+      authError.append(head, msgEl);
+
+      if (info.fix) {
+        const fixEl = document.createElement("div");
+        fixEl.className = "auth-err-fix";
+        fixEl.textContent = "NEXT STEP: " + info.fix;
+        authError.appendChild(fixEl);
+      }
+
+      if (info.diag) {
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "btn-link";
+        toggleBtn.textContent = "SHOW AUTH DIAGNOSTICS";
+
+        const diagBox = document.createElement("div");
+        diagBox.className = "diag-box hidden";
+
+        const lines = [
+          `PROJECT: ${firebaseConfig.projectId}`,
+          `HOST: ${window.location.hostname || "local"}`,
+          `CATEGORY: ${info.category}`,
+        ];
+        if (info.code) lines.push(`CODE: ${info.code}`);
+        if (info.diag.email) lines.push(`EMAIL: ${info.diag.email}`);
+        if (info.diag.uid) lines.push(`FIREBASE UID: ${info.diag.uid}`);
+        if (info.diag.providers) lines.push(`PROVIDERS: ${info.diag.providers}`);
+        if (info.diag.checked) lines.push(`CHECKED: ${info.diag.checked}`);
+        if (info.diag.detail) lines.push(`DETAIL: ${info.diag.detail}`);
+        diagBox.textContent = lines.join(" | ");
+
+        toggleBtn.addEventListener("click", () => {
+          const hidden = diagBox.classList.toggle("hidden");
+          toggleBtn.textContent = hidden ? "SHOW AUTH DIAGNOSTICS" : "HIDE AUTH DIAGNOSTICS";
+        });
+
+        authError.append(toggleBtn, diagBox);
+      }
+
       authError.classList.remove("hidden");
     }
 
     function clearAuthError() {
       authError.classList.add("hidden");
+      authError.replaceChildren();
+    }
+
+    function setLoadingText(msg) {
+      if (authLoadingText) authLoadingText.textContent = msg;
+    }
+
+    function classifyFirebaseAuthError(err, email = "", extraDiag = {}) {
+      const code = err?.code || "";
+      const raw = err?.message || "Unknown authentication error";
+      const host = window.location.hostname || "this domain";
+      const baseDiag = { email: email || undefined, ...extraDiag };
+
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+        return {
+          category: "FIREBASE AUTH // INVALID CREDENTIAL",
+          code,
+          tone: "error",
+          message: "Email/Password sign-in rejected by Firebase Auth (auth/invalid-credential). Either the password is incorrect, this email was registered only via Google Sign-In, or no Email/Password credential exists for this account.",
+          fix: "If your admin account uses Google, click 'SIGN IN WITH GOOGLE (ADMIN)'. If using Email/Password, verify spelling with SHOW or click 'SEND PASSWORD RESET EMAIL'.",
+          diag: { ...baseDiag, detail: extraDiag.signInMethodsNote || raw },
+        };
+      }
+      if (code === "auth/invalid-email") {
+        return { category: "INPUT VALIDATION ERROR", code, tone: "warning", message: "The email address format is invalid.", fix: "Enter a valid administrator email address.", diag: baseDiag };
+      }
+      if (code === "auth/user-disabled") {
+        return { category: "FIREBASE AUTH // ACCOUNT DISABLED", code, tone: "error", message: "This Firebase Auth user account is disabled in Firebase Authentication.", fix: "Re-enable the user in Firebase Console → Authentication → Users.", diag: baseDiag };
+      }
+      if (code === "auth/too-many-requests") {
+        return { category: "RATE LIMITED", code, tone: "warning", message: "Too many failed sign-in attempts. Firebase temporarily rate-limited this account.", fix: "Wait a few minutes or sign in using Google Admin Sign-In.", diag: baseDiag };
+      }
+      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+        return { category: "GOOGLE OAUTH // CANCELLED", code, tone: "warning", message: "Google Sign-In popup was closed before completing authentication.", fix: "Click 'SIGN IN WITH GOOGLE (ADMIN)' and select your authorized admin Google account.", diag: baseDiag };
+      }
+      if (code === "auth/popup-blocked") {
+        return { category: "GOOGLE OAUTH // POPUP BLOCKED", code, tone: "warning", message: "Browser blocked the Google Sign-In popup window.", fix: "Allow popups or wait for redirect sign-in to complete.", diag: baseDiag };
+      }
+      if (code === "auth/unauthorized-domain") {
+        return { category: "FIREBASE CONFIG // UNAUTHORIZED DOMAIN", code, tone: "error", message: `Domain '${host}' is not authorized for Firebase OAuth Sign-In on project '${firebaseConfig.projectId}'.`, fix: `Open Firebase Console → Authentication → Settings → Authorized domains and add '${host}'.`, diag: { ...baseDiag, detail: `origin=${window.location.origin}` } };
+      }
+      if (code === "auth/operation-not-allowed") {
+        return { category: "FIREBASE CONFIG // PROVIDER DISABLED", code, tone: "error", message: "This sign-in provider is disabled in Firebase Authentication.", fix: "Enable Google and/or Email/Password under Firebase Console → Authentication → Sign-in method.", diag: baseDiag };
+      }
+      if (code === "auth/account-exists-with-different-credential") {
+        return { category: "GOOGLE OAUTH // PROVIDER CONFLICT", code, tone: "error", message: "An account already exists with this email using a different sign-in provider.", fix: "Sign in with the original provider (Google vs Email/Password) linked to your UID.", diag: baseDiag };
+      }
+      if (code === "auth/network-request-failed" || code === "unavailable") {
+        return { category: "NETWORK FAILURE", code: code || "network-error", tone: "warning", message: "Network request failed while reaching Firebase Authentication or Firestore.", fix: "Check internet connectivity, VPN/ad-blockers, and retry.", diag: baseDiag };
+      }
+      if (code === "auth/invalid-api-key" || code === "auth/app-not-authorized") {
+        return { category: "FIREBASE CONFIG ERROR", code, tone: "error", message: "Firebase API key or web app configuration mismatch.", fix: "Verify firebaseConfig matches Firebase Console Project l2-fdd35.", diag: baseDiag };
+      }
+      return { category: "AUTHENTICATION FAILURE", code: code || "unknown", tone: "error", message: raw, fix: "Inspect diagnostics below and verify Firebase Auth + Firestore settings.", diag: baseDiag };
     }
 
     function timestampToMillis(ts) {
@@ -1042,16 +1183,11 @@
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
       targetBtn.classList.add("active");
       targetPanel.classList.add("active");
-      try {
-        localStorage.setItem(STORAGE_TAB_KEY, tabName);
-      } catch (_) {}
+      try { localStorage.setItem(STORAGE_TAB_KEY, tabName); } catch (_) {}
     }
 
-    // Track admin inactivity for session expiration
     ["click", "keydown", "mousemove", "touchstart"].forEach((evt) => {
-      window.addEventListener(evt, () => {
-        lastActivityAt = Date.now();
-      }, { passive: true });
+      window.addEventListener(evt, () => { lastActivityAt = Date.now(); }, { passive: true });
     });
 
     function startSessionTimer() {
@@ -1062,7 +1198,12 @@
         const remaining = SESSION_TIMEOUT_MS - (Date.now() - lastActivityAt);
         if (remaining <= 0) {
           clearInterval(sessionInterval);
-          await performLogout("Session expired due to 30 minutes of inactivity.");
+          await performLogout({
+            category: "SESSION EXPIRED",
+            tone: "warning",
+            message: "Admin session expired after 30 minutes of inactivity.",
+            fix: "Sign in again to resume console control.",
+          });
           return;
         }
         const mins = Math.floor(remaining / 60000);
@@ -1078,42 +1219,267 @@
       }, 15000);
     }
 
-    async function performLogout(reason) {
+    async function performLogout(reasonPayload) {
       unsubscribers.forEach((u) => u());
       unsubscribers = [];
       clearInterval(sessionInterval);
       clearInterval(freshnessInterval);
-      await signOut(auth);
-      if (reason) showAuthError(reason);
-    }
-
-    // Verify role-based authorization against admins/{uid} without creating duplicate admin docs
-    async function verifyAdminAccess(user) {
-      const adminDoc = await getDoc(doc(db, "admins", user.uid));
-      if (adminDoc.exists() && adminDoc.data().active === true) {
-        return true;
+      currentAdminSession = null;
+      currentAdminActor = "";
+      if (reasonPayload) {
+        suppressNextNullAuthClear = true;
+        showAuthError(reasonPayload);
       }
-      return user.emailVerified === true && user.email === "kazisakibul637@gmail.com";
+      await signOut(auth);
     }
 
-    // Web Crypto PBKDF2-HMAC-SHA256 (matches Android AuthenticationManager.kt 1:1)
+    function evaluateRecordStatus(data) {
+      if (!data || typeof data !== "object") return { active: false, stateLabel: "EMPTY_RECORD" };
+      if (data.active === false || data.isActive === false || data.enabled === false) return { active: false, stateLabel: "INACTIVE" };
+      if (data.disabled === true || data.revoked === true) return { active: false, stateLabel: "DISABLED_OR_REVOKED" };
+      if (data.approved === false) return { active: false, stateLabel: "PENDING_APPROVAL" };
+      const rawStatus = String(data.status || data.approvalStatus || data.accountStatus || data.state || "").trim().toUpperCase();
+      if (["PENDING", "PENDING_APPROVAL"].includes(rawStatus)) return { active: false, stateLabel: "PENDING_APPROVAL" };
+      if (["INACTIVE", "DISABLED", "SUSPENDED", "REVOKED", "REJECTED", "DENIED", "BLOCKED"].includes(rawStatus)) {
+        return { active: false, stateLabel: rawStatus };
+      }
+      return { active: true, stateLabel: rawStatus || "ACTIVE" };
+    }
+
+    function extractRecordUid(data) {
+      if (!data || typeof data !== "object") return "";
+      return String(data.uid || data.authUid || data.userId || data.firebaseUid || "").trim();
+    }
+
+    async function inspectRoleCollection(collectionName, user, roleLabel) {
+      const checkedNotes = [];
+      let permissionDenied = false;
+      let networkError = null;
+
+      try {
+        const directSnap = await getDoc(doc(db, collectionName, user.uid));
+        checkedNotes.push(`${collectionName}/${user.uid}`);
+        if (directSnap.exists()) {
+          const data = directSnap.data() || {};
+          const fieldUid = extractRecordUid(data);
+          if (fieldUid && fieldUid !== user.uid) {
+            return { status: "UID_MISMATCH", collection: collectionName, docId: directSnap.id, expectedUid: fieldUid, data, checkedNotes };
+          }
+          const evalRes = evaluateRecordStatus(data);
+          return {
+            status: evalRes.active ? "AUTHORIZED" : evalRes.stateLabel,
+            role: roleLabel,
+            collection: collectionName,
+            docId: directSnap.id,
+            docIdMatchesUid: true,
+            data,
+            checkedNotes,
+          };
+        }
+      } catch (err) {
+        if (err?.code === "permission-denied") permissionDenied = true;
+        else if (err?.code === "unavailable") networkError = err;
+      }
+
+      for (const uidField of ["uid", "authUid", "userId", "firebaseUid"]) {
+        try {
+          const qs = await getDocs(query(collection(db, collectionName), where(uidField, "==", user.uid), limit(5)));
+          checkedNotes.push(`${collectionName}?${uidField}=${user.uid}`);
+          if (!qs.empty) {
+            const snap = qs.docs[0];
+            const data = snap.data() || {};
+            const evalRes = evaluateRecordStatus(data);
+            return {
+              status: evalRes.active ? "AUTHORIZED" : evalRes.stateLabel,
+              role: roleLabel,
+              collection: collectionName,
+              docId: snap.id,
+              docIdMatchesUid: snap.id === user.uid,
+              data,
+              checkedNotes,
+            };
+          }
+        } catch (err) {
+          if (err?.code === "permission-denied") permissionDenied = true;
+          else if (err?.code === "unavailable") networkError = err;
+        }
+      }
+
+      if (user.email && user.emailVerified) {
+        const emailCandidates = Array.from(new Set([user.email, user.email.toLowerCase()]));
+        for (const candidateEmail of emailCandidates) {
+          try {
+            const qs = await getDocs(query(collection(db, collectionName), where("email", "==", candidateEmail), limit(3)));
+            checkedNotes.push(`${collectionName}?email=${candidateEmail}`);
+            if (!qs.empty) {
+              const snap = qs.docs[0];
+              const data = snap.data() || {};
+              const fieldUid = extractRecordUid(data);
+              return {
+                status: fieldUid ? "UID_MISMATCH" : "UID_UNBOUND",
+                collection: collectionName,
+                docId: snap.id,
+                expectedUid: fieldUid || "(missing uid field)",
+                data,
+                checkedNotes,
+              };
+            }
+          } catch (err) {
+            if (err?.code === "permission-denied") permissionDenied = true;
+            else if (err?.code === "unavailable") networkError = err;
+          }
+        }
+      }
+
+      if (networkError) return { status: "NETWORK_ERROR", collection: collectionName, error: networkError, checkedNotes };
+      if (permissionDenied) return { status: "PERMISSION_DENIED", collection: collectionName, checkedNotes };
+      return { status: "NOT_FOUND", collection: collectionName, checkedNotes };
+    }
+
+    async function verifyAdminAccess(user) {
+      const checkedSummary = [];
+      let tokenClaims = {};
+      try {
+        const tokenRes = await user.getIdTokenResult();
+        tokenClaims = tokenRes?.claims || {};
+      } catch (_) {}
+
+      const mainRes = await inspectRoleCollection("main_admin", user, "MAIN_ADMIN");
+      checkedSummary.push(...(mainRes.checkedNotes || []));
+      if (mainRes.status === "AUTHORIZED") {
+        return {
+          authorized: true,
+          role: "MAIN_ADMIN",
+          collection: "main_admin",
+          docId: mainRes.docId,
+          docIdMatchesUid: mainRes.docIdMatchesUid,
+          viaClaims: Boolean(tokenClaims.mainAdmin || tokenClaims.role === "MAIN_ADMIN" || tokenClaims.role === "SUPER_ADMIN"),
+          data: mainRes.data,
+        };
+      }
+      if (["UID_MISMATCH", "UID_UNBOUND", "INACTIVE", "DISABLED_OR_REVOKED", "PENDING_APPROVAL", "SUSPENDED", "REVOKED", "REJECTED", "DENIED", "BLOCKED"].includes(mainRes.status)) {
+        return { authorized: false, failure: mainRes, checkedSummary };
+      }
+
+      const subRes = await inspectRoleCollection("sub_admins", user, "SUB_ADMIN");
+      checkedSummary.push(...(subRes.checkedNotes || []));
+      if (subRes.status === "AUTHORIZED") {
+        return {
+          authorized: true,
+          role: "SUB_ADMIN",
+          collection: "sub_admins",
+          docId: subRes.docId,
+          docIdMatchesUid: subRes.docIdMatchesUid,
+          viaClaims: Boolean(tokenClaims.subAdmin || tokenClaims.role === "SUB_ADMIN"),
+          data: subRes.data,
+        };
+      }
+      if (["UID_MISMATCH", "UID_UNBOUND", "INACTIVE", "DISABLED_OR_REVOKED", "PENDING_APPROVAL", "SUSPENDED", "REVOKED", "REJECTED", "DENIED", "BLOCKED"].includes(subRes.status)) {
+        return { authorized: false, failure: subRes, checkedSummary };
+      }
+
+      try {
+        const legacySnap = await getDoc(doc(db, "admins", user.uid));
+        checkedSummary.push(`admins/${user.uid}`);
+        if (legacySnap.exists() && legacySnap.data()?.active === true) {
+          const rawRole = String(legacySnap.data().role || "ADMIN").toUpperCase();
+          const mappedRole = rawRole === "SUPER_ADMIN" || rawRole === "MAIN_ADMIN" ? "MAIN_ADMIN" : "SUB_ADMIN";
+          return {
+            authorized: true,
+            role: mappedRole,
+            collection: "admins",
+            docId: legacySnap.id,
+            docIdMatchesUid: true,
+            viaClaims: false,
+            data: legacySnap.data(),
+          };
+        }
+      } catch (_) {}
+
+      if (tokenClaims.mainAdmin === true || tokenClaims.role === "MAIN_ADMIN" || tokenClaims.role === "SUPER_ADMIN") {
+        return { authorized: true, role: "MAIN_ADMIN", collection: "auth_claims", docId: user.uid, docIdMatchesUid: true, viaClaims: true, data: {} };
+      }
+      if (tokenClaims.subAdmin === true || tokenClaims.role === "SUB_ADMIN") {
+        return { authorized: true, role: "SUB_ADMIN", collection: "auth_claims", docId: user.uid, docIdMatchesUid: true, viaClaims: true, data: {} };
+      }
+
+      let isOrdinaryUser = false;
+      try {
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+        if (userDoc.exists()) isOrdinaryUser = true;
+      } catch (_) {}
+
+      if (mainRes.status === "NETWORK_ERROR" || subRes.status === "NETWORK_ERROR") {
+        return { authorized: false, failure: { status: "NETWORK_ERROR", error: mainRes.error || subRes.error }, checkedSummary };
+      }
+      if (mainRes.status === "PERMISSION_DENIED" && subRes.status === "PERMISSION_DENIED") {
+        return { authorized: false, failure: { status: "PERMISSION_DENIED" }, checkedSummary };
+      }
+
+      return {
+        authorized: false,
+        failure: { status: isOrdinaryUser ? "ORDINARY_USER_DENIED" : "MISSING_ADMIN_RECORD" },
+        checkedSummary,
+      };
+    }
+
+    function buildRejectionPayload(user, result) {
+      const failure = result.failure || {};
+      const providers = (user.providerData || []).map((p) => p.providerId).join(", ") || "password";
+      const diag = {
+        email: user.email || "(no email)",
+        uid: user.uid,
+        providers,
+        checked: (result.checkedSummary || []).join(", "),
+      };
+
+      switch (failure.status) {
+        case "PERMISSION_DENIED":
+          return { category: "FIRESTORE PERMISSION DENIED", code: "permission-denied", tone: "error", message: "Signed into Firebase Auth, but Firestore Security Rules denied reading main_admin/ and sub_admins/.", fix: "Deploy the updated firestore.rules to project l2-fdd35 and ensure your admin document uses your Firebase Auth UID.", diag };
+        case "UID_MISMATCH":
+          return { category: "ADMIN UID MISMATCH", code: `${failure.collection}/${failure.docId}`, tone: "error", message: `Admin record found in ${failure.collection}/${failure.docId} for ${user.email}, but its stored UID (${failure.expectedUid}) does not match your signed-in Firebase UID (${user.uid}).`, fix: "In Firebase Console → Firestore, update the document ID and uid field to match your real Firebase Authentication UID.", diag: { ...diag, detail: `expectedUid=${failure.expectedUid}` } };
+        case "UID_UNBOUND":
+          return { category: "UID NOT BOUND IN RECORD", code: `${failure.collection}/${failure.docId}`, tone: "error", message: `Email matched ${failure.collection}/${failure.docId}, but email alone is never trusted without Firebase Auth UID verification.`, fix: `In Firestore Console, set Document ID or 'uid' field on ${failure.collection}/${failure.docId} to '${user.uid}'.`, diag };
+        case "PENDING_APPROVAL":
+          return { category: "SUB-ADMIN PENDING APPROVAL", code: `${failure.collection}/${failure.docId}`, tone: "warning", message: "Your Sub-Admin account exists, but approval status is still PENDING.", fix: "Ask the Main Admin to approve your account in Tab F (ADMIN & ACCESS) or Firestore.", diag };
+        case "INACTIVE":
+        case "DISABLED_OR_REVOKED":
+        case "SUSPENDED":
+        case "REVOKED":
+        case "REJECTED":
+        case "DENIED":
+        case "BLOCKED":
+          return { category: `ADMIN RECORD ${failure.status}`, code: `${failure.collection}/${failure.docId}`, tone: "error", message: `Your admin record in ${failure.collection}/${failure.docId} is marked ${failure.status}.`, fix: "Contact the Main Admin to re-activate your admin record.", diag };
+        case "ORDINARY_USER_DENIED":
+          return { category: "UNAUTHORIZED // STANDARD USER", code: "users/" + user.uid, tone: "error", message: "This account is registered as a standard user in users/, not as a Main Admin or approved Sub-Admin.", fix: "Sign in with an authorized Main Admin account, or click 'REQUEST SUB-ADMIN ACCESS' below.", diag };
+        case "NETWORK_ERROR":
+          return { category: "NETWORK FAILURE", code: "unavailable", tone: "warning", message: "Could not reach Firestore to verify admin authorization.", fix: "Check internet connectivity and retry.", diag };
+        default:
+          return { category: "MISSING ADMIN RECORD", code: "not-authorized", tone: "error", message: `Firebase Auth succeeded for ${user.email || user.uid}, but no authorized record was found in main_admin/ or sub_admins/.`, fix: `Verify in Firebase Console → Firestore that main_admin/${user.uid} or sub_admins/${user.uid} exists and is active.`, diag };
+      }
+    }
+
+    async function submitSubAdminAccessRequest(user) {
+      const reqId = `req_${user.uid}_${Date.now()}`;
+      await setDoc(doc(db, "approval_requests", reqId), {
+        requestId: reqId,
+        uid: user.uid,
+        requestedByUid: user.uid,
+        email: user.email || "",
+        displayName: user.displayName || "",
+        requestedRole: "SUB_ADMIN",
+        status: "PENDING",
+        reason: "Requested via EXPART ROOT Admin Console login",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
+
     async function derivePbkdf2Hex(password, saltBytes) {
       const enc = new TextEncoder();
-      const keyMaterial = await crypto.subtle.importKey(
-        "raw",
-        enc.encode(password),
-        { name: "PBKDF2" },
-        false,
-        ["deriveBits"]
-      );
-      const bits = await crypto.subtle.deriveBits(
-        { name: "PBKDF2", salt: saltBytes, iterations: 100000, hash: "SHA-256" },
-        keyMaterial,
-        256
-      );
-      return Array.from(new Uint8Array(bits))
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
+      const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(password), { name: "PBKDF2" }, false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: saltBytes, iterations: 100000, hash: "SHA-256" }, keyMaterial, 256);
+      return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
 
     function randomSaltBytesHex() {
@@ -1123,15 +1489,37 @@
       return { bytes, hex };
     }
 
-    // Auth Listeners
+    const togglePasswordBtn = document.getElementById("toggle-password-btn");
+    const passwordInputEl = document.getElementById("login-password");
+    if (togglePasswordBtn && passwordInputEl) {
+      togglePasswordBtn.addEventListener("click", () => {
+        const isPassword = passwordInputEl.type === "password";
+        passwordInputEl.type = isPassword ? "text" : "password";
+        togglePasswordBtn.textContent = isPassword ? "HIDE" : "SHOW";
+      });
+    }
+
     document.getElementById("google-login-btn").addEventListener("click", async () => {
       clearAuthError();
       try {
+        try { localStorage.removeItem(STORAGE_PENDING_REQUEST_KEY); } catch (_) {}
         await persistenceReady;
         const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
         await signInWithPopup(auth, provider);
       } catch (err) {
-        showAuthError(err.message || "Google Sign-In failed");
+        if (err?.code === "auth/popup-blocked") {
+          showAuthError(classifyFirebaseAuthError(err));
+          try {
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: "select_account" });
+            await signInWithRedirect(auth, provider);
+          } catch (redirErr) {
+            showAuthError(classifyFirebaseAuthError(redirErr));
+          }
+          return;
+        }
+        showAuthError(classifyFirebaseAuthError(err));
       }
     });
 
@@ -1140,63 +1528,275 @@
       clearAuthError();
       const email = document.getElementById("login-email").value.trim();
       const password = document.getElementById("login-password").value;
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showAuthError({ category: "INPUT VALIDATION", tone: "warning", message: "Enter a valid administrator email address.", fix: "Example: owner@domain.com" });
+        return;
+      }
+      if (!password) {
+        showAuthError({ category: "INPUT VALIDATION", tone: "warning", message: "Password cannot be empty.", fix: "Enter your Firebase Auth password or use Google Sign-In." });
+        return;
+      }
+
       try {
+        try { localStorage.removeItem(STORAGE_PENDING_REQUEST_KEY); } catch (_) {}
         await persistenceReady;
         await signInWithEmailAndPassword(auth, email, password);
       } catch (err) {
-        showAuthError(err.message || "Authentication failed");
+        let signInMethodsNote = "";
+        try {
+          const methods = await fetchSignInMethodsForEmail(auth, email);
+          if (Array.isArray(methods) && methods.length > 0) {
+            signInMethodsNote = `registeredProviders=[${methods.join(", ")}]`;
+            if (!methods.includes("password") && methods.includes("google.com")) {
+              showAuthError({
+                category: "WRONG SIGN-IN PROVIDER",
+                code: err?.code || "auth/invalid-credential",
+                tone: "warning",
+                message: `${email} is registered with Google Sign-In, not Email/Password.`,
+                fix: "Click 'SIGN IN WITH GOOGLE (ADMIN)' at the top instead of typing a password.",
+                diag: { email, detail: signInMethodsNote },
+              });
+              return;
+            }
+          }
+        } catch (_) {}
+        showAuthError(classifyFirebaseAuthError(err, email, { signInMethodsNote }));
       }
     });
 
-    document.getElementById("logout-btn").addEventListener("click", () => performLogout(""));
+    const resetPasswordBtn = document.getElementById("reset-password-btn");
+    if (resetPasswordBtn) {
+      resetPasswordBtn.addEventListener("click", async () => {
+        clearAuthError();
+        const email = document.getElementById("login-email").value.trim();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showAuthError({ category: "PASSWORD RESET", tone: "warning", message: "Enter your Admin Email above first before requesting a password reset link.", fix: "Type your registered admin email and click 'SEND PASSWORD RESET EMAIL'." });
+          return;
+        }
+        try {
+          await sendPasswordResetEmail(auth, email);
+          showAuthError({ category: "PASSWORD RESET SENT", tone: "success", message: `If an Email/Password account exists for ${email}, Firebase sent a password reset link to that inbox.`, fix: "Check Inbox/Spam. If you originally signed up with Google, use 'SIGN IN WITH GOOGLE (ADMIN)' instead." });
+        } catch (err) {
+          showAuthError(classifyFirebaseAuthError(err, email));
+        }
+      });
+    }
 
-    persistenceReady.finally(() => {
+    const requestAccessBtn = document.getElementById("request-access-btn");
+    if (requestAccessBtn) {
+      requestAccessBtn.addEventListener("click", async () => {
+        clearAuthError();
+        try {
+          try { localStorage.setItem(STORAGE_PENDING_REQUEST_KEY, "1"); } catch (_) {}
+          await persistenceReady;
+          const provider = new GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: "select_account" });
+          await signInWithPopup(auth, provider);
+        } catch (err) {
+          try { localStorage.removeItem(STORAGE_PENDING_REQUEST_KEY); } catch (_) {}
+          if (err?.code === "auth/popup-blocked") {
+            try { localStorage.setItem(STORAGE_PENDING_REQUEST_KEY, "1"); } catch (_) {}
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: "select_account" });
+            await signInWithRedirect(auth, provider);
+            return;
+          }
+          showAuthError(classifyFirebaseAuthError(err));
+        }
+      });
+    }
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      clearAuthError();
+      performLogout("");
+    });
+
+    async function bootstrapAuth() {
+      await persistenceReady;
+
+      try {
+        const redirectResult = await getRedirectResult(auth);
+        if (redirectResult?.user) {
+          setLoadingText("VERIFYING REDIRECT SIGN-IN...");
+        }
+      } catch (err) {
+        showAuthError(classifyFirebaseAuthError(err));
+      }
+
       onAuthStateChanged(auth, async (user) => {
-        if (authLoading) authLoading.classList.add("hidden");
-
         if (!user) {
+          if (authLoading) authLoading.classList.add("hidden");
           if (authFormContainer) authFormContainer.classList.remove("hidden");
           authScreen.classList.remove("hidden");
           adminShell.classList.add("hidden");
+          if (suppressNextNullAuthClear) suppressNextNullAuthClear = false;
           return;
         }
 
+        setLoadingText("VERIFYING UID IN main_admin / sub_admins...");
+        if (authLoading) authLoading.classList.remove("hidden");
+        if (authFormContainer) authFormContainer.classList.add("hidden");
+
+        const wantSubAdminRequest = (() => {
+          try { return localStorage.getItem(STORAGE_PENDING_REQUEST_KEY) === "1"; } catch (_) { return false; }
+        })();
+
         try {
-          const allowed = await verifyAdminAccess(user);
-          if (!allowed) {
+          const access = await verifyAdminAccess(user);
+          if (wantSubAdminRequest) {
+            try { localStorage.removeItem(STORAGE_PENDING_REQUEST_KEY); } catch (_) {}
+            if (!access.authorized) {
+              await submitSubAdminAccessRequest(user);
+              if (authLoading) authLoading.classList.add("hidden");
+              if (authFormContainer) authFormContainer.classList.remove("hidden");
+              await performLogout({
+                category: "SUB-ADMIN REQUEST SUBMITTED",
+                tone: "success",
+                message: `Pending Sub-Admin access request submitted for ${user.email || user.uid}.`,
+                fix: "Ask the Main Admin to approve your request in Tab F (ADMIN & ACCESS).",
+                diag: { email: user.email, uid: user.uid, detail: "Created approval_requests doc (PENDING)" },
+              });
+              return;
+            }
+          }
+
+          if (!access.authorized) {
+            if (authLoading) authLoading.classList.add("hidden");
             if (authFormContainer) authFormContainer.classList.remove("hidden");
-            await performLogout("Access denied: your account is not authorized in admins/.");
+            await performLogout(buildRejectionPayload(user, access));
             return;
           }
+
+          clearAuthError();
+          currentAdminSession = {
+            uid: user.uid,
+            email: user.email || "",
+            role: access.role,
+            collection: access.collection,
+            docId: access.docId,
+            docIdMatchesUid: access.docIdMatchesUid,
+            viaClaims: access.viaClaims,
+            data: access.data || {},
+          };
           currentAdminActor = user.email || user.uid;
           adminIdentityEl.textContent = currentAdminActor;
+          if (adminRoleBadgeEl) {
+            adminRoleBadgeEl.textContent = access.role === "MAIN_ADMIN" ? "MAIN ADMIN" : "SUB ADMIN";
+            adminRoleBadgeEl.className = access.role === "MAIN_ADMIN" ? "badge badge-emerald" : "badge badge-cyan";
+          }
+
+          if (authLoading) authLoading.classList.add("hidden");
           authScreen.classList.add("hidden");
           adminShell.classList.remove("hidden");
+
+          applyRoleUiRestrictions();
+          renderVerifiedSessionCard();
+
           const savedTab = (() => {
             try { return localStorage.getItem(STORAGE_TAB_KEY); } catch (_) { return null; }
           })();
           if (savedTab) setActiveTab(savedTab);
+
           startSessionTimer();
           attachFirestoreListeners();
         } catch (err) {
+          if (authLoading) authLoading.classList.add("hidden");
           if (authFormContainer) authFormContainer.classList.remove("hidden");
           authScreen.classList.remove("hidden");
-          showAuthError("Role verification error: " + err.message);
+          showAuthError(classifyFirebaseAuthError(err, user?.email || "", { uid: user?.uid }));
         }
       });
-    });
+    }
 
-    // Tab Switching
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setActiveTab(btn.dataset.tab);
+    bootstrapAuth();
+
+    function applyRoleUiRestrictions() {
+      const isMain = currentAdminSession?.role === "MAIN_ADMIN";
+      const addSubForm = document.getElementById("add-sub-admin-form");
+      const noticeEl = document.getElementById("sub-admin-role-notice");
+      if (addSubForm) {
+        addSubForm.querySelectorAll("input, select, button").forEach((el) => { el.disabled = !isMain; });
+      }
+      if (noticeEl) {
+        if (!isMain) {
+          noticeEl.textContent = "READ-ONLY (SUB ADMIN): Only MAIN ADMIN can register, approve, suspend, or remove Sub Admins and Approval Requests.";
+          noticeEl.classList.remove("hidden");
+        } else {
+          noticeEl.classList.add("hidden");
+        }
+      }
+    }
+
+    function setCollectionHealth(name, status, detail = "") {
+      collectionHealth.set(name, { status, detail, updatedAt: new Date() });
+      renderCollectionHealth();
+    }
+
+    function renderCollectionHealth() {
+      const container = document.getElementById("collection-health-list");
+      if (!container) return;
+      container.replaceChildren();
+      collectionHealth.forEach((info, name) => {
+        const row = document.createElement("div");
+        row.className = "log-item";
+        const head = document.createElement("div");
+        head.className = "device-head";
+        const title = document.createElement("strong");
+        title.textContent = name;
+        const badge = document.createElement("span");
+        badge.className = info.status === "OK"
+          ? "badge badge-emerald"
+          : info.status === "PERMISSION_DENIED"
+            ? "badge badge-red"
+            : "badge badge-amber";
+        badge.textContent = info.status;
+        head.append(title, badge);
+        row.appendChild(head);
+        if (info.detail) {
+          const sub = document.createElement("div");
+          sub.className = "cmd-meta";
+          sub.textContent = info.detail;
+          row.appendChild(sub);
+        }
+        container.appendChild(row);
       });
+    }
+
+    function renderVerifiedSessionCard() {
+      const container = document.getElementById("verified-session-card");
+      if (!container || !currentAdminSession) return;
+      container.replaceChildren();
+
+      const card = document.createElement("div");
+      card.className = "device-item";
+      const kv = document.createElement("div");
+      kv.className = "kv-grid";
+      kv.append(
+        makeKv("ROLE", currentAdminSession.role),
+        makeKv("FIREBASE UID", currentAdminSession.uid),
+        makeKv("EMAIL", currentAdminSession.email || "N/A"),
+        makeKv("VERIFIED RECORD", `${currentAdminSession.collection}/${currentAdminSession.docId}`),
+        makeKv("DOC ID == UID", currentAdminSession.docIdMatchesUid ? "YES (OPTIMAL)" : "NO (CUSTOM DOC ID)"),
+        makeKv("PROJECT / HOST", `${firebaseConfig.projectId} // ${window.location.hostname || "local"}`)
+      );
+      card.appendChild(kv);
+
+      if (!currentAdminSession.docIdMatchesUid && !currentAdminSession.viaClaims) {
+        const warn = document.createElement("div");
+        warn.className = "inline-status status-warning";
+        warn.textContent = `Notice: Your ${currentAdminSession.collection} record uses custom ID '${currentAdminSession.docId}' instead of UID '${currentAdminSession.uid}'. If Firestore Rules deny reading devices/, ensure Doc ID matches UID or deploy Cloud Functions syncAdminClaims.`;
+        card.appendChild(warn);
+      }
+      container.appendChild(card);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => { setActiveTab(btn.dataset.tab); });
     });
 
     document.getElementById("control-device-select").addEventListener("change", (e) => {
-      try {
-        localStorage.setItem(STORAGE_DEVICE_KEY, e.target.value);
-      } catch (_) {}
+      try { localStorage.setItem(STORAGE_DEVICE_KEY, e.target.value); } catch (_) {}
       renderDevices();
       renderLockLiveTracker();
       renderCommandsLifecycle();
@@ -1210,14 +1810,19 @@
     function attachFirestoreListeners() {
       unsubscribers.forEach((u) => u());
       unsubscribers = [];
+      collectionHealth.clear();
 
       unsubscribers.push(
         onSnapshot(collection(db, "devices"), (snapshot) => {
           cachedDevices = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          setCollectionHealth("devices", "OK", `${cachedDevices.length} device(s) synced`);
           renderDevices();
           renderNetworkTable();
           renderLockLiveTracker();
-        }, (err) => showToast("Devices sync error: " + err.message, "error"))
+        }, (err) => {
+          setCollectionHealth("devices", err.code === "permission-denied" ? "PERMISSION_DENIED" : "ERROR", err.message);
+          showToast("Devices sync error: " + err.message, "error");
+        })
       );
 
       unsubscribers.push(
@@ -1225,6 +1830,7 @@
           query(collection(db, "commands"), orderBy("createdAt", "desc"), limit(80)),
           (snapshot) => {
             cachedCommands = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            setCollectionHealth("commands", "OK", `${cachedCommands.length} recent command(s)`);
             cachedCommands.forEach((cmd) => {
               const cid = cmd.commandId || cmd.id;
               const prev = knownCommandStatuses.get(cid);
@@ -1247,10 +1853,7 @@
                   showToast(msg, "error");
                   showInlineCommandStatus(msg, "error");
                 } else if (curr === "COMMAND_RECEIVED" || curr === "LOCK_UI_LAUNCHING" || curr === "ACKNOWLEDGED" || curr === "DELIVERED") {
-                  showInlineCommandStatus(
-                    `[${cmd.deviceId}] ${cmd.commandType} (${cid}): ${curr}...`,
-                    "info"
-                  );
+                  showInlineCommandStatus(`[${cmd.deviceId}] ${cmd.commandType} (${cid}): ${curr}...`, "info");
                 }
               }
               knownCommandStatuses.set(cid, curr);
@@ -1258,15 +1861,19 @@
             renderLockLiveTracker();
             renderCommandsLifecycle();
           },
-          (err) => showToast("Commands listener error: " + err.message, "error")
+          (err) => {
+            setCollectionHealth("commands", err.code === "permission-denied" ? "PERMISSION_DENIED" : "ERROR", err.message);
+            showToast("Commands listener error: " + err.message, "error");
+          }
         )
       );
 
       unsubscribers.push(
         onSnapshot(doc(db, "app_settings", "global"), (snap) => {
+          setCollectionHealth("app_settings", "OK", snap.exists() ? "global loaded" : "using defaults");
           const data = snap.exists() ? { ...DEFAULT_SETTINGS, ...snap.data() } : DEFAULT_SETTINGS;
           populateCustomizationFields(data);
-        })
+        }, (err) => setCollectionHealth("app_settings", err.code === "permission-denied" ? "PERMISSION_DENIED" : "ERROR", err.message))
       );
 
       unsubscribers.push(
@@ -1274,8 +1881,10 @@
           query(collection(db, "security_events"), orderBy("createdAt", "desc"), limit(50)),
           (snapshot) => {
             cachedSecurityEvents = snapshot.docs.map((d) => ({ id: d.id, source: "SECURITY", ...d.data() }));
+            setCollectionHealth("security_events", "OK", `${cachedSecurityEvents.length} event(s)`);
             renderLogs();
-          }
+          },
+          (err) => setCollectionHealth("security_events", err.code === "permission-denied" ? "PERMISSION_DENIED" : "ERROR", err.message)
         )
       );
 
@@ -1284,8 +1893,10 @@
           query(collection(db, "device_logs"), orderBy("createdAt", "desc"), limit(50)),
           (snapshot) => {
             cachedDeviceLogs = snapshot.docs.map((d) => ({ id: d.id, source: "DEVICE", ...d.data() }));
+            setCollectionHealth("device_logs", "OK", `${cachedDeviceLogs.length} log(s)`);
             renderLogs();
-          }
+          },
+          (err) => setCollectionHealth("device_logs", err.code === "permission-denied" ? "PERMISSION_DENIED" : "ERROR", err.message)
         )
       );
 
@@ -1294,16 +1905,76 @@
           query(collection(db, "release_requests"), orderBy("createdAt", "desc"), limit(20)),
           (snapshot) => {
             cachedReleaseRequests = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            setCollectionHealth("release_requests", "OK", `${cachedReleaseRequests.length} request(s)`);
             renderReleaseRequests();
+          },
+          (err) => setCollectionHealth("release_requests", err.code === "permission-denied" ? "PERMISSION_DENIED" : "ERROR", err.message)
+        )
+      );
+
+      unsubscribers.push(
+        onSnapshot(
+          collection(db, "sub_admins"),
+          (snapshot) => {
+            cachedSubAdmins = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            setCollectionHealth("sub_admins", "OK", `${cachedSubAdmins.length} record(s)`);
+            renderSubAdmins();
+          },
+          (err) => {
+            setCollectionHealth("sub_admins", err.code === "permission-denied" ? "PERMISSION_DENIED" : "ERROR", err.message);
+            renderSubAdmins();
           }
         )
       );
+
+      if (currentAdminSession?.role === "MAIN_ADMIN") {
+        unsubscribers.push(
+          onSnapshot(
+            collection(db, "approval_requests"),
+            (snapshot) => {
+              cachedApprovalRequests = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+              setCollectionHealth("approval_requests", "OK", `${cachedApprovalRequests.length} request(s)`);
+              renderApprovalRequests();
+            },
+            (err) => {
+              setCollectionHealth("approval_requests", err.code === "permission-denied" ? "PERMISSION_DENIED" : "ERROR", err.message);
+              renderApprovalRequests();
+            }
+          )
+        );
+      } else {
+        setCollectionHealth("approval_requests", "MAIN_ADMIN_ONLY", "Restricted to Main Admin");
+        renderApprovalRequests();
+      }
+
+      const ecoSpecs = [
+        ["users", (docs) => { cachedUsers = docs; }],
+        ["user_groups", (docs) => { cachedUserGroups = docs; }],
+        ["referral_codes", (docs) => { cachedReferralCodes = docs; }],
+        ["device_credentials", (docs) => { cachedCredentialsCount = docs.length; }],
+      ];
+      ecoSpecs.forEach(([colName, setter]) => {
+        unsubscribers.push(
+          onSnapshot(
+            query(collection(db, colName), limit(50)),
+            (snapshot) => {
+              setter(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
+              setCollectionHealth(colName, "OK", `${snapshot.size} record(s)`);
+              renderEcosystemSummary();
+            },
+            (err) => {
+              setCollectionHealth(colName, err.code === "permission-denied" ? "PERMISSION_DENIED" : "ERROR", err.message);
+              renderEcosystemSummary();
+            }
+          )
+        );
+      });
     }
 
     function formatTs(ts) {
       if (!ts) return "N/A";
       const d = ts.toDate ? ts.toDate() : new Date(ts);
-      return d.toLocaleString();
+      return Number.isNaN(d.getTime()) ? "N/A" : d.toLocaleString();
     }
 
     function makeKv(label, val) {
@@ -1314,6 +1985,299 @@
       b.textContent = val ?? "N/A";
       div.append(s, b);
       return div;
+    }
+
+    function renderSubAdmins() {
+      const container = document.getElementById("sub-admins-list");
+      if (!container) return;
+      container.replaceChildren();
+
+      if (cachedSubAdmins.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "muted-note";
+        empty.textContent = "No sub_admins records found yet.";
+        container.appendChild(empty);
+        return;
+      }
+
+      const isMain = currentAdminSession?.role === "MAIN_ADMIN";
+      cachedSubAdmins.forEach((sa) => {
+        const item = document.createElement("div");
+        item.className = "sub-admin-item";
+        const statusEval = evaluateRecordStatus(sa);
+
+        const head = document.createElement("div");
+        head.className = "device-head";
+        const left = document.createElement("strong");
+        left.textContent = `${sa.name || sa.displayName || sa.email || sa.id}`;
+        const badge = document.createElement("span");
+        badge.className = statusEval.active ? "badge badge-emerald" : "badge badge-amber";
+        badge.textContent = statusEval.stateLabel;
+        head.append(left, badge);
+
+        const kv = document.createElement("div");
+        kv.className = "kv-grid";
+        kv.append(
+          makeKv("DOC ID", sa.id),
+          makeKv("UID", extractRecordUid(sa) || sa.id),
+          makeKv("EMAIL", sa.email || "N/A"),
+          makeKv("ROLE", sa.role || "SUB_ADMIN")
+        );
+
+        item.append(head, kv);
+
+        if (isMain) {
+          const actions = document.createElement("div");
+          actions.className = "admin-row-actions";
+
+          const activateBtn = document.createElement("button");
+          activateBtn.type = "button";
+          activateBtn.className = "btn btn-emerald btn-sm";
+          activateBtn.textContent = statusEval.active ? "RE-CONFIRM ACTIVE" : "APPROVE / ACTIVATE";
+          activateBtn.addEventListener("click", async () => {
+            try {
+              await setDoc(doc(db, "sub_admins", sa.id), {
+                active: true,
+                approved: true,
+                status: "ACTIVE",
+                approvedByUid: currentAdminSession.uid,
+                updatedAt: serverTimestamp(),
+              }, { merge: true });
+              showToast(`Sub-Admin ${sa.email || sa.id} activated.`, "success");
+            } catch (err) {
+              showToast("Failed to activate Sub-Admin: " + err.message, "error");
+            }
+          });
+
+          const suspendBtn = document.createElement("button");
+          suspendBtn.type = "button";
+          suspendBtn.className = "btn btn-amber btn-sm";
+          suspendBtn.textContent = "SUSPEND";
+          suspendBtn.addEventListener("click", async () => {
+            try {
+              await setDoc(doc(db, "sub_admins", sa.id), {
+                active: false,
+                approved: false,
+                status: "SUSPENDED",
+                updatedByUid: currentAdminSession.uid,
+                updatedAt: serverTimestamp(),
+              }, { merge: true });
+              showToast(`Sub-Admin ${sa.email || sa.id} suspended.`, "warning");
+            } catch (err) {
+              showToast("Failed to suspend Sub-Admin: " + err.message, "error");
+            }
+          });
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "btn btn-outline btn-sm";
+          removeBtn.textContent = "REMOVE";
+          removeBtn.addEventListener("click", async () => {
+            try {
+              await deleteDoc(doc(db, "sub_admins", sa.id));
+              showToast(`Sub-Admin ${sa.id} removed.`, "info");
+            } catch (err) {
+              showToast("Failed to remove Sub-Admin: " + err.message, "error");
+            }
+          });
+
+          actions.append(activateBtn, suspendBtn, removeBtn);
+          item.appendChild(actions);
+        }
+
+        container.appendChild(item);
+      });
+    }
+
+    function renderApprovalRequests() {
+      const container = document.getElementById("approval-requests-list");
+      if (!container) return;
+      container.replaceChildren();
+
+      if (currentAdminSession?.role !== "MAIN_ADMIN") {
+        const note = document.createElement("p");
+        note.className = "muted-note";
+        note.textContent = "Approval requests can only be viewed and approved by Main Admin.";
+        container.appendChild(note);
+        return;
+      }
+
+      if (cachedApprovalRequests.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "muted-note";
+        empty.textContent = "No approval requests found in approval_requests/.";
+        container.appendChild(empty);
+        return;
+      }
+
+      cachedApprovalRequests.forEach((req) => {
+        const item = document.createElement("div");
+        item.className = "sub-admin-item";
+        const statusStr = String(req.status || "PENDING").toUpperCase();
+
+        const head = document.createElement("div");
+        head.className = "device-head";
+        const title = document.createElement("strong");
+        title.textContent = `${req.email || req.uid || req.requestedByUid || req.id}`;
+        const badge = document.createElement("span");
+        badge.className = statusStr === "APPROVED" ? "badge badge-emerald" : statusStr === "REJECTED" ? "badge badge-red" : "badge badge-amber";
+        badge.textContent = statusStr;
+        head.append(title, badge);
+
+        const kv = document.createElement("div");
+        kv.className = "kv-grid";
+        kv.append(
+          makeKv("REQUEST ID", req.id),
+          makeKv("UID", req.uid || req.requestedByUid || req.requesterUid || "N/A"),
+          makeKv("TYPE / ROLE", req.requestedRole || req.type || "SUB_ADMIN"),
+          makeKv("CREATED", formatTs(req.createdAt))
+        );
+        item.append(head, kv);
+
+        if (req.reason) {
+          const reasonEl = document.createElement("div");
+          reasonEl.className = "cmd-meta";
+          reasonEl.style.marginTop = "6px";
+          reasonEl.textContent = `REASON: ${req.reason}`;
+          item.appendChild(reasonEl);
+        }
+
+        if (statusStr === "PENDING" || statusStr === "PENDING_APPROVAL") {
+          const actions = document.createElement("div");
+          actions.className = "admin-row-actions";
+
+          const approveBtn = document.createElement("button");
+          approveBtn.type = "button";
+          approveBtn.className = "btn btn-emerald btn-sm";
+          approveBtn.textContent = "APPROVE SUB-ADMIN";
+          approveBtn.addEventListener("click", async () => {
+            try {
+              const targetUid = String(req.uid || req.requestedByUid || req.requesterUid || "").trim();
+              await setDoc(doc(db, "approval_requests", req.id), {
+                status: "APPROVED",
+                reviewedByUid: currentAdminSession.uid,
+                reviewedByEmail: currentAdminSession.email,
+                updatedAt: serverTimestamp(),
+              }, { merge: true });
+
+              if (targetUid) {
+                await setDoc(doc(db, "sub_admins", targetUid), {
+                  uid: targetUid,
+                  email: req.email || "",
+                  name: req.displayName || req.name || "",
+                  role: "SUB_ADMIN",
+                  active: true,
+                  approved: true,
+                  status: "ACTIVE",
+                  approvedByUid: currentAdminSession.uid,
+                  updatedAt: serverTimestamp(),
+                }, { merge: true });
+              }
+              showToast(`Approved request ${req.id}.`, "success");
+            } catch (err) {
+              showToast("Approval failed: " + err.message, "error");
+            }
+          });
+
+          const rejectBtn = document.createElement("button");
+          rejectBtn.type = "button";
+          rejectBtn.className = "btn btn-red btn-sm";
+          rejectBtn.textContent = "REJECT";
+          rejectBtn.addEventListener("click", async () => {
+            try {
+              await setDoc(doc(db, "approval_requests", req.id), {
+                status: "REJECTED",
+                reviewedByUid: currentAdminSession.uid,
+                reviewedByEmail: currentAdminSession.email,
+                updatedAt: serverTimestamp(),
+              }, { merge: true });
+              showToast(`Rejected request ${req.id}.`, "warning");
+            } catch (err) {
+              showToast("Rejection failed: " + err.message, "error");
+            }
+          });
+
+          actions.append(approveBtn, rejectBtn);
+          item.appendChild(actions);
+        }
+
+        container.appendChild(item);
+      });
+    }
+
+    function renderEcosystemSummary() {
+      const container = document.getElementById("ecosystem-summary-list");
+      if (!container) return;
+      container.replaceChildren();
+
+      const summaryCard = document.createElement("div");
+      summaryCard.className = "device-item";
+      const kv = document.createElement("div");
+      kv.className = "kv-grid";
+      kv.append(
+        makeKv("USERS (users/)", String(cachedUsers.length)),
+        makeKv("USER GROUPS", String(cachedUserGroups.length)),
+        makeKv("REFERRAL CODES", String(cachedReferralCodes.length)),
+        makeKv("DEVICE CREDENTIALS", String(cachedCredentialsCount))
+      );
+      summaryCard.appendChild(kv);
+      container.appendChild(summaryCard);
+
+      cachedUsers.slice(0, 10).forEach((u) => {
+        const row = document.createElement("div");
+        row.className = "log-item";
+        const head = document.createElement("div");
+        head.className = "device-head";
+        const title = document.createElement("strong");
+        title.textContent = `${u.email || u.displayName || u.id}`;
+        const badge = document.createElement("span");
+        badge.className = "badge badge-muted";
+        badge.textContent = String(u.role || "USER").toUpperCase();
+        head.append(title, badge);
+        const meta = document.createElement("div");
+        meta.className = "cmd-meta";
+        meta.textContent = `UID: ${u.uid || u.id} • STATUS: ${u.status || "ACTIVE"}`;
+        row.append(head, meta);
+        container.appendChild(row);
+      });
+    }
+
+    const addSubAdminForm = document.getElementById("add-sub-admin-form");
+    if (addSubAdminForm) {
+      addSubAdminForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (currentAdminSession?.role !== "MAIN_ADMIN") {
+          showToast("Only Main Admin can register or modify Sub Admins.", "error");
+          return;
+        }
+        const uid = document.getElementById("sub-admin-uid-input").value.trim();
+        const email = document.getElementById("sub-admin-email-input").value.trim();
+        const name = document.getElementById("sub-admin-name-input").value.trim();
+        const status = document.getElementById("sub-admin-status-select").value;
+
+        if (!uid || !/^[a-zA-Z0-9_-]{6,128}$/.test(uid)) {
+          showToast("Enter the exact Firebase Auth UID of the Sub Admin.", "warning");
+          return;
+        }
+        try {
+          const isActive = status === "ACTIVE";
+          await setDoc(doc(db, "sub_admins", uid), {
+            uid,
+            email,
+            name: name || email,
+            role: "SUB_ADMIN",
+            active: isActive,
+            approved: isActive,
+            status,
+            approvedByUid: currentAdminSession.uid,
+            updatedAt: serverTimestamp(),
+          }, { merge: true });
+          addSubAdminForm.reset();
+          showToast(`Sub-Admin ${email || uid} saved as ${status}.`, "success");
+        } catch (err) {
+          showToast("Failed to save Sub-Admin: " + err.message, "error");
+        }
+      });
     }
 
     function createDeviceCard(d, selectedId, interactive) {
@@ -1458,9 +2422,7 @@
         return;
       }
       const device = cachedDevices.find((d) => (d.deviceId || d.id) === deviceId);
-      const latestLockCmd = cachedCommands.find(
-        (c) => c.deviceId === deviceId && c.commandType === "LOCK"
-      );
+      const latestLockCmd = cachedCommands.find((c) => c.deviceId === deviceId && c.commandType === "LOCK");
 
       if (!latestLockCmd && !device) {
         lockLiveTracker.classList.add("hidden");
@@ -1514,28 +2476,10 @@
         Boolean(latestLockCmd?.launchingAt) || isVerifiedActive;
 
       const stepConfigs = [
-        {
-          label: "1. Command Sent",
-          state: sentReached ? "done" : "pending",
-          sub: latestLockCmd?.createdAt ? formatTs(latestLockCmd.createdAt) : "Ready",
-        },
-        {
-          label: "2. Device Received",
-          state: recvReached ? "done" : (offline && latestLockCmd ? "warn" : (latestLockCmd && !isFailure ? "active" : "pending")),
-          sub: latestLockCmd?.receivedAt ? formatTs(latestLockCmd.receivedAt) : (offline && latestLockCmd ? "Offline" : "Waiting..."),
-        },
-        {
-          label: "3. Activating Lock Screen",
-          state: launchingReached ? "done" : (cmdStatus === "COMMAND_RECEIVED" && !isFailure ? "active" : (isFailure && !launchingReached ? "fail" : "pending")),
-          sub: latestLockCmd?.launchingAt ? formatTs(latestLockCmd.launchingAt) : (isFailure ? cmdStatus : "Waiting..."),
-        },
-        {
-          label: "4. Lock Screen Active",
-          state: isVerifiedActive ? "done" : (isFailure ? "fail" : (cmdStatus === "LOCK_UI_LAUNCHING" ? "active" : "pending")),
-          sub: isVerifiedActive
-            ? formatTs(latestLockCmd?.activatedAt || device?.lockActivatedAt || latestLockCmd?.executedAt)
-            : (isFailure ? "Failed" : "Verifying render..."),
-        },
+        { label: "1. Command Sent", state: sentReached ? "done" : "pending", sub: latestLockCmd?.createdAt ? formatTs(latestLockCmd.createdAt) : "Ready" },
+        { label: "2. Device Received", state: recvReached ? "done" : (offline && latestLockCmd ? "warn" : (latestLockCmd && !isFailure ? "active" : "pending")), sub: latestLockCmd?.receivedAt ? formatTs(latestLockCmd.receivedAt) : (offline && latestLockCmd ? "Offline" : "Waiting...") },
+        { label: "3. Activating Lock Screen", state: launchingReached ? "done" : (cmdStatus === "COMMAND_RECEIVED" && !isFailure ? "active" : (isFailure && !launchingReached ? "fail" : "pending")), sub: latestLockCmd?.launchingAt ? formatTs(latestLockCmd.launchingAt) : (isFailure ? cmdStatus : "Waiting...") },
+        { label: "4. Lock Screen Active", state: isVerifiedActive ? "done" : (isFailure ? "fail" : (cmdStatus === "LOCK_UI_LAUNCHING" ? "active" : "pending")), sub: isVerifiedActive ? formatTs(latestLockCmd?.activatedAt || device?.lockActivatedAt || latestLockCmd?.executedAt) : (isFailure ? "Failed" : "Verifying render...") },
       ];
 
       stepConfigs.forEach((sc) => {
@@ -1657,11 +2601,8 @@
           const chip = document.createElement("span");
           chip.className = "cmd-step";
           chip.textContent = stage;
-          if (isTerminalSuccess || idx < statusIdx) {
-            chip.classList.add("done");
-          } else if (idx === statusIdx) {
-            chip.classList.add("active");
-          }
+          if (isTerminalSuccess || idx < statusIdx) chip.classList.add("done");
+          else if (idx === statusIdx) chip.classList.add("active");
           trail.appendChild(chip);
         });
 
@@ -1679,11 +2620,7 @@
 
         const meta = document.createElement("div");
         meta.className = "cmd-meta";
-        const parts = [
-          `ID: ${cmd.commandId || cmd.id}`,
-          `VER: v${cmd.commandVersion ?? "?"}`,
-          `CREATED: ${formatTs(cmd.createdAt)}`,
-        ];
+        const parts = [`ID: ${cmd.commandId || cmd.id}`, `VER: v${cmd.commandVersion ?? "?"}`, `CREATED: ${formatTs(cmd.createdAt)}`];
         if (cmd.receivedAt) parts.push(`RECEIVED: ${formatTs(cmd.receivedAt)}`);
         if (cmd.launchingAt) parts.push(`LAUNCHING: ${formatTs(cmd.launchingAt)}`);
         if (cmd.deliveredAt && !cmd.receivedAt) parts.push(`DELIVERED: ${formatTs(cmd.deliveredAt)}`);
@@ -1861,9 +2798,7 @@
         showToast(errMsg, "error");
         showInlineCommandStatus(errMsg, "error");
       } finally {
-        setTimeout(() => {
-          lastCommandDispatchLock = false;
-        }, 600);
+        setTimeout(() => { lastCommandDispatchLock = false; }, 600);
       }
     }
 
@@ -1945,7 +2880,6 @@
       await dispatchCommand("RELEASE_DEVICE", { confirmedBy: currentAdminActor });
     });
 
-    // Lock Screen Customization & Live Preview
     const custFields = {
       mainHeading: document.getElementById("cust-main-heading"),
       bengaliMainMessage: document.getElementById("cust-bengali-main"),
