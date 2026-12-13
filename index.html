@@ -548,6 +548,9 @@
     .auth-err-fix { margin-top: 6px; font-size: 11px; color: var(--amber); }
     .diag-box { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--bg-black); border: 1px solid var(--border-bright); font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--slate); line-height: 1.5; word-break: break-all; }
     .admin-row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .save-session-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border); color: var(--white); font-size: 13px; cursor: pointer; user-select: none; }
+    .save-session-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--emerald); cursor: pointer; }
+    .auth-footer-row { display: flex; justify-content: center; margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -566,27 +569,17 @@
       </div>
 
       <div id="auth-form-container" class="hidden">
-        <button id="google-login-btn" type="button" class="btn btn-red btn-full">SIGN IN WITH GOOGLE (ADMIN)</button>
+        <button id="google-login-btn" type="button" class="btn btn-red btn-full">SIGN IN WITH GMAIL</button>
 
-        <div class="divider"><span>OR ADMIN EMAIL SIGN-IN</span></div>
+        <label class="save-session-row">
+          <input type="checkbox" id="remember-session-checkbox" checked />
+          <span>Keep me logged in (Save Session)</span>
+        </label>
 
-        <form id="email-login-form" class="stack" novalidate>
-          <label class="field-label">ADMIN EMAIL
-            <input type="email" id="login-email" class="input" required placeholder="admin@domain.com" autocomplete="username" />
-          </label>
-          <label class="field-label">PASSWORD
-            <div class="password-wrap">
-              <input type="password" id="login-password" class="input" required placeholder="••••••••" autocomplete="current-password" />
-              <button type="button" id="toggle-password-btn" class="toggle-pass-btn" aria-label="Toggle password visibility">SHOW</button>
-            </div>
-          </label>
-          <button type="submit" id="email-login-submit" class="btn btn-outline btn-full">AUTHENTICATE</button>
-          <div class="auth-actions-row">
-            <button type="button" id="reset-password-btn" class="btn-link">SEND PASSWORD RESET EMAIL</button>
-            <button type="button" id="request-access-btn" class="btn-link">REQUEST SUB-ADMIN ACCESS</button>
-          </div>
-        </form>
-        <p class="muted-note">UID-verified authorization checks Firestore <code>main_admin/</code> and <code>sub_admins/</code>. Persistent login stays active across reloads until logout or 30m inactivity.</p>
+        <div class="auth-footer-row">
+          <button type="button" id="request-access-btn" class="btn-link">REQUEST SUB-ADMIN ACCESS (GMAIL)</button>
+        </div>
+        <p class="muted-note">Simple Gmail-only authentication for EXPART ROOT Admin Control. Saved session stays active across reloads and browser restarts until logout.</p>
       </div>
     </div>
   </section>
@@ -599,7 +592,7 @@
         <h1 class="topbar-title">EXPART ROOT CONTROL CENTER</h1>
       </div>
       <div class="topbar-right">
-        <span id="session-timer" class="badge badge-cyan">SESSION: 30:00</span>
+        <span id="session-timer" class="badge badge-emerald">SESSION: SAVED</span>
         <span id="admin-role-badge" class="badge badge-emerald">ROLE</span>
         <span id="admin-identity" class="badge badge-muted">ADMIN</span>
         <button id="logout-btn" class="btn btn-outline btn-sm">SECURE LOGOUT</button>
@@ -897,13 +890,11 @@
       getAuth,
       setPersistence,
       browserLocalPersistence,
+      browserSessionPersistence,
       GoogleAuthProvider,
       signInWithPopup,
       signInWithRedirect,
       getRedirectResult,
-      signInWithEmailAndPassword,
-      sendPasswordResetEmail,
-      fetchSignInMethodsForEmail,
       signOut,
       onAuthStateChanged,
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -926,6 +917,17 @@
       Timestamp,
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    const MAIN_ADMIN_OWNER_UID = "tlkPb8zcg3NdvGAJv8rG3qSQQwy2";
+    const STORAGE_KEEP_LOGGED_IN_KEY = "expart_keep_logged_in";
+
+    function isKeepLoggedInEnabled() {
+      try {
+        return localStorage.getItem(STORAGE_KEEP_LOGGED_IN_KEY) !== "0";
+      } catch (_) {
+        return true;
+      }
+    }
+
     const firebaseConfig = {
       apiKey: "AIzaSyA_6AdDfUByScz2Jrwz2rBaj6uzpLrGcWg",
       authDomain: "l2-fdd35.firebaseapp.com",
@@ -940,7 +942,10 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const persistenceReady = setPersistence(auth, browserLocalPersistence).catch((err) => {
+    let persistenceReady = setPersistence(
+      auth,
+      isKeepLoggedInEnabled() ? browserLocalPersistence : browserSessionPersistence
+    ).catch((err) => {
       console.warn("Firebase persistence setup warning:", err);
     });
 
@@ -1117,8 +1122,8 @@
           category: "FIREBASE AUTH // INVALID CREDENTIAL",
           code,
           tone: "error",
-          message: "Email/Password sign-in rejected by Firebase Auth (auth/invalid-credential). Either the password is incorrect, this email was registered only via Google Sign-In, or no Email/Password credential exists for this account.",
-          fix: "If your admin account uses Google, click 'SIGN IN WITH GOOGLE (ADMIN)'. If using Email/Password, verify spelling with SHOW or click 'SEND PASSWORD RESET EMAIL'.",
+          message: "Sign-in credential rejected by Firebase Auth.",
+          fix: "Click 'SIGN IN WITH GMAIL' and select your authorized Gmail account.",
           diag: { ...baseDiag, detail: extraDiag.signInMethodsNote || raw },
         };
       }
@@ -1132,7 +1137,7 @@
         return { category: "RATE LIMITED", code, tone: "warning", message: "Too many failed sign-in attempts. Firebase temporarily rate-limited this account.", fix: "Wait a few minutes or sign in using Google Admin Sign-In.", diag: baseDiag };
       }
       if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
-        return { category: "GOOGLE OAUTH // CANCELLED", code, tone: "warning", message: "Google Sign-In popup was closed before completing authentication.", fix: "Click 'SIGN IN WITH GOOGLE (ADMIN)' and select your authorized admin Google account.", diag: baseDiag };
+        return { category: "GOOGLE OAUTH // CANCELLED", code, tone: "warning", message: "Gmail Sign-In popup was closed before completing authentication.", fix: "Click 'SIGN IN WITH GMAIL' and select your authorized admin Gmail account.", diag: baseDiag };
       }
       if (code === "auth/popup-blocked") {
         return { category: "GOOGLE OAUTH // POPUP BLOCKED", code, tone: "warning", message: "Browser blocked the Google Sign-In popup window.", fix: "Allow popups or wait for redirect sign-in to complete.", diag: baseDiag };
@@ -1141,10 +1146,10 @@
         return { category: "FIREBASE CONFIG // UNAUTHORIZED DOMAIN", code, tone: "error", message: `Domain '${host}' is not authorized for Firebase OAuth Sign-In on project '${firebaseConfig.projectId}'.`, fix: `Open Firebase Console → Authentication → Settings → Authorized domains and add '${host}'.`, diag: { ...baseDiag, detail: `origin=${window.location.origin}` } };
       }
       if (code === "auth/operation-not-allowed") {
-        return { category: "FIREBASE CONFIG // PROVIDER DISABLED", code, tone: "error", message: "This sign-in provider is disabled in Firebase Authentication.", fix: "Enable Google and/or Email/Password under Firebase Console → Authentication → Sign-in method.", diag: baseDiag };
+        return { category: "FIREBASE CONFIG // PROVIDER DISABLED", code, tone: "error", message: "Google Sign-In provider is disabled in Firebase Authentication.", fix: "Enable Google Sign-In under Firebase Console → Authentication → Sign-in method.", diag: baseDiag };
       }
       if (code === "auth/account-exists-with-different-credential") {
-        return { category: "GOOGLE OAUTH // PROVIDER CONFLICT", code, tone: "error", message: "An account already exists with this email using a different sign-in provider.", fix: "Sign in with the original provider (Google vs Email/Password) linked to your UID.", diag: baseDiag };
+        return { category: "GOOGLE OAUTH // PROVIDER CONFLICT", code, tone: "error", message: "An account already exists with this email using a different sign-in provider.", fix: "Click 'SIGN IN WITH GMAIL' with the Google provider linked to your UID.", diag: baseDiag };
       }
       if (code === "auth/network-request-failed" || code === "unavailable") {
         return { category: "NETWORK FAILURE", code: code || "network-error", tone: "warning", message: "Network request failed while reaching Firebase Authentication or Firestore.", fix: "Check internet connectivity, VPN/ad-blockers, and retry.", diag: baseDiag };
@@ -1194,22 +1199,34 @@
       clearInterval(sessionInterval);
       clearInterval(freshnessInterval);
       lastActivityAt = Date.now();
-      sessionInterval = setInterval(async () => {
-        const remaining = SESSION_TIMEOUT_MS - (Date.now() - lastActivityAt);
-        if (remaining <= 0) {
-          clearInterval(sessionInterval);
-          await performLogout({
-            category: "SESSION EXPIRED",
-            tone: "warning",
-            message: "Admin session expired after 30 minutes of inactivity.",
-            fix: "Sign in again to resume console control.",
-          });
-          return;
+      if (isKeepLoggedInEnabled()) {
+        if (sessionTimerEl) {
+          sessionTimerEl.textContent = "SESSION: SAVED";
+          sessionTimerEl.className = "badge badge-emerald";
         }
-        const mins = Math.floor(remaining / 60000);
-        const secs = Math.floor((remaining % 60000) / 1000);
-        sessionTimerEl.textContent = `SESSION: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-      }, 1000);
+      } else {
+        if (sessionTimerEl) {
+          sessionTimerEl.className = "badge badge-cyan";
+        }
+        sessionInterval = setInterval(async () => {
+          const remaining = SESSION_TIMEOUT_MS - (Date.now() - lastActivityAt);
+          if (remaining <= 0) {
+            clearInterval(sessionInterval);
+            await performLogout({
+              category: "SESSION EXPIRED",
+              tone: "warning",
+              message: "Temporary session expired after 30 minutes of inactivity.",
+              fix: "Sign in with Gmail again to resume console control.",
+            });
+            return;
+          }
+          const mins = Math.floor(remaining / 60000);
+          const secs = Math.floor((remaining % 60000) / 1000);
+          if (sessionTimerEl) {
+            sessionTimerEl.textContent = `SESSION: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+          }
+        }, 1000);
+      }
       freshnessInterval = setInterval(() => {
         if (cachedDevices.length > 0) {
           renderDevices();
@@ -1357,8 +1374,36 @@
           data: mainRes.data,
         };
       }
-      if (["UID_MISMATCH", "UID_UNBOUND", "INACTIVE", "DISABLED_OR_REVOKED", "PENDING_APPROVAL", "SUSPENDED", "REVOKED", "REJECTED", "DENIED", "BLOCKED"].includes(mainRes.status)) {
+      const isVerifiedOwnerUid = user.uid === MAIN_ADMIN_OWNER_UID && user.emailVerified;
+      if (!isVerifiedOwnerUid && ["UID_MISMATCH", "UID_UNBOUND", "INACTIVE", "DISABLED_OR_REVOKED", "PENDING_APPROVAL", "SUSPENDED", "REVOKED", "REJECTED", "DENIED", "BLOCKED"].includes(mainRes.status)) {
         return { authorized: false, failure: mainRes, checkedSummary };
+      }
+
+      if (isVerifiedOwnerUid) {
+        checkedSummary.push(`verifiedOwnerUid/${user.uid}`);
+        const seedRecord = {
+          uid: user.uid,
+          email: user.email || "sojib.music09@gmail.com",
+          displayName: user.displayName || "EXPART ROOT Main Admin",
+          role: "MAIN_ADMIN",
+          active: true,
+          status: "ACTIVE",
+          updatedAt: serverTimestamp(),
+        };
+        try {
+          await setDoc(doc(db, "main_admin", user.uid), seedRecord, { merge: true });
+        } catch (seedErr) {
+          console.warn("Main Admin doc auto-sync skipped:", seedErr?.message || seedErr);
+        }
+        return {
+          authorized: true,
+          role: "MAIN_ADMIN",
+          collection: "main_admin",
+          docId: user.uid,
+          docIdMatchesUid: true,
+          viaClaims: false,
+          data: seedRecord,
+        };
       }
 
       const subRes = await inspectRoleCollection("sub_admins", user, "SUB_ADMIN");
@@ -1489,13 +1534,16 @@
       return { bytes, hex };
     }
 
-    const togglePasswordBtn = document.getElementById("toggle-password-btn");
-    const passwordInputEl = document.getElementById("login-password");
-    if (togglePasswordBtn && passwordInputEl) {
-      togglePasswordBtn.addEventListener("click", () => {
-        const isPassword = passwordInputEl.type === "password";
-        passwordInputEl.type = isPassword ? "text" : "password";
-        togglePasswordBtn.textContent = isPassword ? "HIDE" : "SHOW";
+    const rememberSessionCheckbox = document.getElementById("remember-session-checkbox");
+    if (rememberSessionCheckbox) {
+      rememberSessionCheckbox.checked = isKeepLoggedInEnabled();
+      rememberSessionCheckbox.addEventListener("change", () => {
+        const keep = Boolean(rememberSessionCheckbox.checked);
+        try { localStorage.setItem(STORAGE_KEEP_LOGGED_IN_KEY, keep ? "1" : "0"); } catch (_) {}
+        persistenceReady = setPersistence(
+          auth,
+          keep ? browserLocalPersistence : browserSessionPersistence
+        ).catch((err) => console.warn("Persistence update warning:", err));
       });
     }
 
@@ -1503,7 +1551,8 @@
       clearAuthError();
       try {
         try { localStorage.removeItem(STORAGE_PENDING_REQUEST_KEY); } catch (_) {}
-        await persistenceReady;
+        const keep = rememberSessionCheckbox ? Boolean(rememberSessionCheckbox.checked) : isKeepLoggedInEnabled();
+        await setPersistence(auth, keep ? browserLocalPersistence : browserSessionPersistence);
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ prompt: "select_account" });
         await signInWithPopup(auth, provider);
@@ -1522,66 +1571,6 @@
         showAuthError(classifyFirebaseAuthError(err));
       }
     });
-
-    document.getElementById("email-login-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      clearAuthError();
-      const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
-
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showAuthError({ category: "INPUT VALIDATION", tone: "warning", message: "Enter a valid administrator email address.", fix: "Example: owner@domain.com" });
-        return;
-      }
-      if (!password) {
-        showAuthError({ category: "INPUT VALIDATION", tone: "warning", message: "Password cannot be empty.", fix: "Enter your Firebase Auth password or use Google Sign-In." });
-        return;
-      }
-
-      try {
-        try { localStorage.removeItem(STORAGE_PENDING_REQUEST_KEY); } catch (_) {}
-        await persistenceReady;
-        await signInWithEmailAndPassword(auth, email, password);
-      } catch (err) {
-        let signInMethodsNote = "";
-        try {
-          const methods = await fetchSignInMethodsForEmail(auth, email);
-          if (Array.isArray(methods) && methods.length > 0) {
-            signInMethodsNote = `registeredProviders=[${methods.join(", ")}]`;
-            if (!methods.includes("password") && methods.includes("google.com")) {
-              showAuthError({
-                category: "WRONG SIGN-IN PROVIDER",
-                code: err?.code || "auth/invalid-credential",
-                tone: "warning",
-                message: `${email} is registered with Google Sign-In, not Email/Password.`,
-                fix: "Click 'SIGN IN WITH GOOGLE (ADMIN)' at the top instead of typing a password.",
-                diag: { email, detail: signInMethodsNote },
-              });
-              return;
-            }
-          }
-        } catch (_) {}
-        showAuthError(classifyFirebaseAuthError(err, email, { signInMethodsNote }));
-      }
-    });
-
-    const resetPasswordBtn = document.getElementById("reset-password-btn");
-    if (resetPasswordBtn) {
-      resetPasswordBtn.addEventListener("click", async () => {
-        clearAuthError();
-        const email = document.getElementById("login-email").value.trim();
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          showAuthError({ category: "PASSWORD RESET", tone: "warning", message: "Enter your Admin Email above first before requesting a password reset link.", fix: "Type your registered admin email and click 'SEND PASSWORD RESET EMAIL'." });
-          return;
-        }
-        try {
-          await sendPasswordResetEmail(auth, email);
-          showAuthError({ category: "PASSWORD RESET SENT", tone: "success", message: `If an Email/Password account exists for ${email}, Firebase sent a password reset link to that inbox.`, fix: "Check Inbox/Spam. If you originally signed up with Google, use 'SIGN IN WITH GOOGLE (ADMIN)' instead." });
-        } catch (err) {
-          showAuthError(classifyFirebaseAuthError(err, email));
-        }
-      });
-    }
 
     const requestAccessBtn = document.getElementById("request-access-btn");
     if (requestAccessBtn) {
